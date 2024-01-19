@@ -1,0 +1,86 @@
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:opalit_mobile/misc/constants.dart';
+import 'package:opalit_mobile/misc/themes.dart';
+
+class TodaysEventWidget extends StatelessWidget {
+  const TodaysEventWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: widthTodaysEvent,
+      height: heightTodaysEvent,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(radiusOfCardEvent),
+        color: white,
+      ),
+      child: Column(
+        children: [
+          Container(
+            alignment: Alignment.centerLeft,
+            child: const Text(
+              todaysEventText,
+              style: TextStyle(
+                color: brown,
+                fontWeight: FontWeight.bold,
+                fontSize: fontSizeEventHeader,
+              ),
+            ),
+          ),
+          const Gap(gapBetweenEventAndPlace),
+          Container(
+            alignment: Alignment.centerLeft,
+            child: const Row(
+              children: [
+                Gap(gapAdjustmentPositionNamePlace),
+                Text(
+                  eventNamePlaceHolder,
+                  style: TextStyle(
+                    color: charcoal,
+                    fontWeight: FontWeight.w500,
+                    fontSize: fontSizeEventNameAndPlace,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Gap(gapBetweenEventAndPlace),
+          Container(
+            alignment: Alignment.centerLeft,
+            child: const Row(
+              children: [
+                Gap(gapAdjustmentPositionNamePlace),
+                Text(
+                  eventPlacePlaceHolder,
+                  style: TextStyle(
+                    color: charcoal,
+                    fontWeight: FontWeight.w500,
+                    fontSize: fontSizeEventNameAndPlace,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Gap(gapBetweenViewMoreAndPlace),
+          Container(
+            alignment: Alignment.centerRight,
+            child: const Row(
+              children: [
+                Gap(gapViewMore),
+                Text(
+                  viewMoreText,
+                  style: TextStyle(
+                    color: brown,
+                    fontWeight: FontWeight.w500,
+                    fontSize: fontSizeViewMore,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
