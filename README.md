@@ -1,4 +1,4 @@
-# opalit_mobile
+# Cantemus-mobile-app
 
 A new Flutter project.
 
