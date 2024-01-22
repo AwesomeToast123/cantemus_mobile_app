@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:opalit_mobile/misc/constants.dart';
+import 'package:opalit_mobile/widgets/home_widgets/sub_widgets/header_card.dart';
+import 'package:opalit_mobile/widgets/home_widgets/sub_widgets/my_item_card_display.dart';
 
 class MyItemsWidget extends StatefulWidget {
   const MyItemsWidget({super.key});
@@ -7,9 +10,15 @@ class MyItemsWidget extends StatefulWidget {
   State<MyItemsWidget> createState() => _MyItemsWidgetState();
 }
 
+
 class _MyItemsWidgetState extends State<MyItemsWidget> {
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return  const Column(
+      children: [
+        HeaderCardWidget(title: myItemsText),
+        MyItemsCardDisplay(),
+      ],
+    );
   }
 }

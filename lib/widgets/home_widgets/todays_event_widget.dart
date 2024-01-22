@@ -9,7 +9,7 @@ class TodaysEventWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: widthTodaysEvent,
+      padding: const EdgeInsets.all(6),
       height: heightTodaysEvent,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(radiusOfCardEvent),
@@ -38,7 +38,7 @@ class TodaysEventWidget extends StatelessWidget {
                   eventNamePlaceHolder,
                   style: TextStyle(
                     color: charcoal,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: FontWeight.w600,
                     fontSize: fontSizeEventNameAndPlace,
                   ),
                 ),
@@ -55,7 +55,7 @@ class TodaysEventWidget extends StatelessWidget {
                   eventPlacePlaceHolder,
                   style: TextStyle(
                     color: charcoal,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: FontWeight.w600,
                     fontSize: fontSizeEventNameAndPlace,
                   ),
                 ),

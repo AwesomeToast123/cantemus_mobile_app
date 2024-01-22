@@ -18,20 +18,52 @@ const resendIn = 'Resend in';
 const otpHintText = '0';
 const homeHeaderText = "Home";
 const welcomePlaceholder = "Welcome Toast!";
-const todaysEventText = "Today's Event";
+const todaysEventText = "Todays Event";
 const emptyLabel = '';
 const eventNamePlaceHolder = "Event name - Choir Rehearsal";
 const eventPlacePlaceHolder = "Event place - Notre Dame";
 const viewMoreText = "View more";
 const profileText = "Profile";
+const upcomingEventsText = "Upcoming Events";
+const myItemsText = "My Items";
+const upcomingEventNamePlaceHolder = "Choir Rehearsal";
+const placeHolderDescription = "Final rehearsal for the angelic choir boys before the church event";
+const placeHolderDate = "13-02-2023";
+const archivedItemsText = "Archived Items";
+const noItemsHere = "No Items Here";
+const noItemsSuggestion = "You can check your recent and deleted files here";
+const myItemPlaceHolder = "Choir Rehearsal";
+
+//Empty Items widget
+const double fontSizeNoItems = 20;
+const double fontSizeSuggestion = 15;
+const double paddingEmptyWidget = 10;
+const double iconSize = 110;
+
+
+//Upcoming event card widget
+const int itemCountPlaceHolder = 4;
+const double sizedBoxWidth = 140;
+const double containerHeight = 70;
+const double eventNameFont = 15;
+const double eventDescriptionFont = 11;
+
 
 //Todays event widget
 const double widthTodaysEvent = 334;
 const double heightTodaysEvent = 154;
-const double radiusOfCardEvent = 10;
+const double radiusOfCardEvent = 12;
 const double fontSizeEventHeader = 20;
 const double fontSizeViewMore = 15;
 const double fontSizeEventNameAndPlace = 15;
+
+
+//Header
+const double radiusHeader = 10;
+const double titleFontHeader = 25;
+const double viewMoreFontHeader = 12;
+const double headerHeight = 50;
+const double paddingHeaderCard = 6;
 
 //bottom navbar
 const double iconSizeBotNav = 40;
@@ -83,11 +115,12 @@ const double gapBetweenButtons = 20;
 const double gapBetweenFormsAndButton = 30;
 const double gapForgotPasswordFormAndButton = 130;
 const double gapOtpAndHeader = 50;
-const double gapBetweenHomeScreenWidget = 10;
-const double gapViewMore = 250;
+const double gapBetweenHomeScreenWidget = 20;
+const double gapViewMore = 240;
 const double gapBetweenViewMoreAndPlace = 20;
 const double gapBetweenEventAndPlace = 10;
 const double gapAdjustmentPositionNamePlace = 12;
+const double gapHeaderCard = 50;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;

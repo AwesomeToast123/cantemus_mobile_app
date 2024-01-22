@@ -1,15 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:opalit_mobile/misc/constants.dart';
+import 'package:opalit_mobile/widgets/home_widgets/empty_widget.dart';
+import 'package:opalit_mobile/widgets/home_widgets/sub_widgets/header_card.dart';
 
-class ArchivedItems extends StatefulWidget {
-  const ArchivedItems({super.key});
+class ArchivedItemsWidget extends StatefulWidget {
+  const ArchivedItemsWidget({super.key});
 
   @override
-  State<ArchivedItems> createState() => _ArchivedItemsState();
+  State<ArchivedItemsWidget> createState() => _ArchivedItemsWidgetState();
 }
 
-class _ArchivedItemsState extends State<ArchivedItems> {
+class _ArchivedItemsWidgetState extends State<ArchivedItemsWidget> {
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return const Column(
+      children: [
+        HeaderCardWidget(title: archivedItemsText),
+        EmptyWidget(),
+      ],
+    );
   }
 }

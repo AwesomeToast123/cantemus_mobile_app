@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:opalit_mobile/misc/constants.dart';
+import 'package:opalit_mobile/misc/themes.dart';
+
+class EmptyWidget extends StatelessWidget {
+  const EmptyWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(paddingEmptyWidget),
+      width: MediaQuery.of(context).size.width,
+      decoration: const BoxDecoration(color: white),
+      child: const Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Icon(FontAwesomeIcons.boxOpen, size: iconSize, color: brown),
+          Text(
+            noItemsHere,
+            style: TextStyle(
+              color: brown,
+              fontSize: fontSizeNoItems,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          Text(
+            noItemsSuggestion,
+            style: TextStyle(
+              color: brown,
+              fontSize: fontSizeSuggestion,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

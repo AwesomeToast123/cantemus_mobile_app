@@ -1,0 +1,52 @@
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:opalit_mobile/misc/constants.dart';
+import 'package:opalit_mobile/misc/themes.dart';
+
+class HeaderCardWidget extends StatelessWidget {
+  const HeaderCardWidget({
+    required this.title,
+    super.key,
+  });
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        color: brown,
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(radiusHeader),
+          topRight: Radius.circular(radiusHeader),
+        ),
+      ),
+      height: headerHeight,
+      padding: const EdgeInsets.all(paddingHeaderCard),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              color: white,
+              fontSize: titleFontHeader,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const Gap(gapHeaderCard),
+          GestureDetector(
+            onTap: (){},
+            child: const Text(
+              viewMoreText,
+              style: TextStyle(
+                color: white,
+                fontSize: viewMoreFontHeader,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
