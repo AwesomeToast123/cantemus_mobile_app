@@ -36,7 +36,7 @@ class HeaderCardWidget extends StatelessWidget {
           ),
           const Gap(gapHeaderCard),
           GestureDetector(
-            onTap: (){},
+            onTap: () {},
             child: const Text(
               viewMoreText,
               style: TextStyle(

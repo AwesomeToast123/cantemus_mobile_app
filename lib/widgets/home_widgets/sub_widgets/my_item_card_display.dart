@@ -22,7 +22,7 @@ class _MyItemsCardDisplayState extends State<MyItemsCardDisplay> {
           return Container(
             height: containerHeight,
             decoration: const BoxDecoration(color: white),
-            child:  Row(
+            child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 const Row(
@@ -32,26 +32,26 @@ class _MyItemsCardDisplayState extends State<MyItemsCardDisplay> {
                     ),
                     Gap(10),
                     Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(
-                            width: sizedBoxWidth,
-                            child: Text(
-                              upcomingEventNamePlaceHolder,
-                              style: TextStyle(
-                                fontSize: eventNameFont,
-                                color: brown,
-                                fontWeight: FontWeight.bold,
-                              ),
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          width: sizedBoxWidth,
+                          child: Text(
+                            upcomingEventNamePlaceHolder,
+                            style: TextStyle(
+                              fontSize: eventNameFont,
+                              color: brown,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
-                          Text(placeHolderDate),
-                        ],
-                      ),
+                        ),
+                        Text(placeHolderDate),
+                      ],
+                    ),
                   ],
                 ),
-                Gap(10),
+                const Gap(10),
                 Row(
                   children: [
                     const SizedBox(

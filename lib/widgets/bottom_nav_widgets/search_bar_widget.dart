@@ -1,0 +1,59 @@
+import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:opalit_mobile/misc/constants.dart';
+import 'package:opalit_mobile/misc/themes.dart';
+
+class SearchBarWidget extends StatefulWidget {
+  const SearchBarWidget({
+    required this.searchText,
+    super.key,
+  });
+
+  @override
+  State<SearchBarWidget> createState() => _SearchBarWidgetState();
+
+  final TextEditingController searchText;
+}
+
+class _SearchBarWidgetState extends State<SearchBarWidget> {
+  bool empty = true;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: searchBarHeight,
+      child: TextField(
+        controller: widget.searchText,
+        onChanged: (text) {
+          setState(() => text.isEmpty ? empty = true : empty = false);
+        },
+        decoration: InputDecoration(
+          filled: true,
+          fillColor: white,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(radiusOfSearchBar),
+            borderSide: BorderSide.none,
+          ),
+          hintStyle: const TextStyle(color: grey),
+          prefixIcon: const Icon(
+            FontAwesomeIcons.magnifyingGlass,
+            color: brown,
+          ),
+          suffixIcon: empty
+              ? null
+              : IconButton(
+                  onPressed: () => setState(() {
+                    widget.searchText.clear();
+                    empty = true;
+                  }),
+                  icon: const Icon(
+                    FontAwesomeIcons.circleXmark,
+                    color: brown,
+                  ),
+                ),
+          prefixIconColor: brown,
+        ),
+      ),
+    );
+  }
+}

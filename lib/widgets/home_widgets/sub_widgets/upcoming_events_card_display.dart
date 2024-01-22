@@ -6,7 +6,8 @@ class UpcomingEventsCardDisplay extends StatefulWidget {
   const UpcomingEventsCardDisplay({super.key});
 
   @override
-  State<UpcomingEventsCardDisplay> createState() => _UpcomingEventsCardDisplayState();
+  State<UpcomingEventsCardDisplay> createState() =>
+      _UpcomingEventsCardDisplayState();
 }
 
 class _UpcomingEventsCardDisplayState extends State<UpcomingEventsCardDisplay> {

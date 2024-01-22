@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:opalit_mobile/features/favorites_screen/favorites_screen_content.dart';
 
-class FavoritesScreen extends StatefulWidget {
+class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key});
-  
-  @override
-  State<FavoritesScreen> createState() => _FavoritesScreenState();
-}
 
-class _FavoritesScreenState extends State<FavoritesScreen> {
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return const FavoritesScreenContent();
   }
 }

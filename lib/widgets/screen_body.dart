@@ -1,17 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:opalit_mobile/features/favorites_screen/favorites_screen.dart';
+import 'package:opalit_mobile/features/home_screen/home_screen_content.dart';
+import 'package:opalit_mobile/features/shared_screen/shared_screen.dart';
 import 'package:opalit_mobile/misc/constants.dart';
 import 'package:opalit_mobile/misc/themes.dart';
 
-class ScreenBody extends StatelessWidget {
+class ScreenBody extends StatefulWidget {
   const ScreenBody({
     this.hasFloatingButton = false,
-    required this.body,
     super.key,
   });
 
   final bool hasFloatingButton;
-  final Widget body;
+
+  @override
+  State<ScreenBody> createState() => _ScreenBodyState();
+}
+
+class _ScreenBodyState extends State<ScreenBody> {
+  int _selectedIndex = selectIndexValue;
+  final screens = [
+    const HomeScreenContent(),
+    const SharedScreen(),
+    const FavoritesScreen(),
+  ];
+
+  final headerTexts = [
+    homeHeaderText,
+    sharedHeaderText,
+    favoriteHeaderText,
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -20,9 +39,10 @@ class ScreenBody extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: gold,
         automaticallyImplyLeading: false,
-        title: const Text(
-          homeHeaderText,
-          style: TextStyle(
+        title: Text(
+          headerTexts[_selectedIndex],
+          //widget.headerText,
+          style: const TextStyle(
             color: grey,
             fontSize: fontSizeHeader,
             fontWeight: FontWeight.bold,
@@ -31,13 +51,19 @@ class ScreenBody extends StatelessWidget {
         actions: const [
           Padding(
             padding: EdgeInsets.only(right: paddingValueSeperate),
-            child: Icon(FontAwesomeIcons.magnifyingGlass,
-                color: brown, size: iconSizeAppBar),
+            child: Icon(
+              FontAwesomeIcons.magnifyingGlass,
+              color: brown,
+              size: iconSizeAppBar,
+            ),
           ),
           Padding(
             padding: EdgeInsets.only(right: paddingValueSeperate),
-            child: Icon(FontAwesomeIcons.rocketchat,
-                color: brown, size: iconSizeAppBar),
+            child: Icon(
+              FontAwesomeIcons.rocketchat,
+              color: brown,
+              size: iconSizeAppBar,
+            ),
           ),
           Padding(
             padding: EdgeInsets.only(right: paddingValueSeperate),
@@ -45,12 +71,17 @@ class ScreenBody extends StatelessWidget {
           ),
         ],
       ),
-      body: body,
-      floatingActionButton: hasFloatingButton ? FloatingActionButton(
-        onPressed: (){},
-        backgroundColor: brown,
-        child: const Icon(FontAwesomeIcons.squarePlus),
-      ) : null,
+      body: screens[_selectedIndex],
+      floatingActionButton: _selectedIndex > selectIndexValue
+          ? FloatingActionButton(
+              onPressed: () {},
+              foregroundColor: white,
+              backgroundColor: brown,
+              child: const Icon(
+                FontAwesomeIcons.squarePlus,
+              ),
+            )
+          : null,
       bottomNavigationBar: BottomNavigationBar(
         unselectedLabelStyle:
             const TextStyle(color: Colors.white, fontSize: fontSizeLabelStyle),
@@ -84,6 +115,8 @@ class ScreenBody extends StatelessWidget {
             label: emptyLabel,
           ),
         ],
+        onTap: (index) => setState(() => _selectedIndex = index),
+        currentIndex: _selectedIndex,
       ),
     );
   }

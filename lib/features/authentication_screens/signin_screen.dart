@@ -10,10 +10,11 @@ import 'package:opalit_mobile/misc/themes.dart';
 import 'package:opalit_mobile/widgets/authentication_widgets/auth_button.dart';
 import 'package:opalit_mobile/widgets/authentication_widgets/signin_radio_button.dart';
 import 'package:opalit_mobile/widgets/authentication_widgets/text_field_auth_widget.dart';
+import 'package:opalit_mobile/widgets/screen_body.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
-  
+
   @override
   State<SignInScreen> createState() => _SignInScreenState();
 }
@@ -120,7 +121,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   callBackFunction: () => Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const HomeScreen(),
+                      builder: (context) => const ScreenBody(),
                     ),
                   ),
                   isColored: true,

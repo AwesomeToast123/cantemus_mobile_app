@@ -17,6 +17,8 @@ const resendNow = 'Resend now';
 const resendIn = 'Resend in';
 const otpHintText = '0';
 const homeHeaderText = "Home";
+const sharedHeaderText = "Shared";
+const favoriteHeaderText = "Favorite";
 const welcomePlaceholder = "Welcome Toast!";
 const todaysEventText = "Todays Event";
 const emptyLabel = '';
@@ -27,12 +29,22 @@ const profileText = "Profile";
 const upcomingEventsText = "Upcoming Events";
 const myItemsText = "My Items";
 const upcomingEventNamePlaceHolder = "Choir Rehearsal";
-const placeHolderDescription = "Final rehearsal for the angelic choir boys before the church event";
+const placeHolderDescription =
+    "Final rehearsal for the angelic choir boys before the church event";
 const placeHolderDate = "13-02-2023";
 const archivedItemsText = "Archived Items";
 const noItemsHere = "No Items Here";
 const noItemsSuggestion = "You can check your recent and deleted files here";
 const myItemPlaceHolder = "Choir Rehearsal";
+const favoriteAppBarText = "Favorites";
+const ownerPlaceHolder = "Me";
+const nameItemHeader = "Name";
+const ownerItemHeader = "Owner";
+const sharedItemHeader = "Shared by";
+
+//Search bar widget
+const double searchBarHeight = 38;
+const double radiusOfSearchBar = 10;
 
 //Empty Items widget
 const double fontSizeNoItems = 20;
@@ -40,14 +52,18 @@ const double fontSizeSuggestion = 15;
 const double paddingEmptyWidget = 10;
 const double iconSize = 110;
 
+//Item card
+const double radiusOfCard = 10;
+
+//Screen Body Widget
+const int selectIndexValue = 0;
 
 //Upcoming event card widget
 const int itemCountPlaceHolder = 4;
 const double sizedBoxWidth = 140;
-const double containerHeight = 70;
+const double containerHeight = 65;
 const double eventNameFont = 15;
 const double eventDescriptionFont = 11;
-
 
 //Todays event widget
 const double widthTodaysEvent = 334;
@@ -57,6 +73,9 @@ const double fontSizeEventHeader = 20;
 const double fontSizeViewMore = 15;
 const double fontSizeEventNameAndPlace = 15;
 
+//favorites screen content
+const double radiusCardFavorite = 10;
+const int itemCountPlaceHolderValue = 5;
 
 //Header
 const double radiusHeader = 10;
@@ -121,6 +140,10 @@ const double gapBetweenViewMoreAndPlace = 20;
 const double gapBetweenEventAndPlace = 10;
 const double gapAdjustmentPositionNamePlace = 12;
 const double gapHeaderCard = 50;
+const double gapBottomNavTop = 5;
+const double gapItemCardSeperator = 20;
+const double gapNameAndOwner = 40;
+const double gapFavoriteCardSeparator = 10;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;

@@ -10,11 +10,10 @@ class MyItemsWidget extends StatefulWidget {
   State<MyItemsWidget> createState() => _MyItemsWidgetState();
 }
 
-
 class _MyItemsWidgetState extends State<MyItemsWidget> {
   @override
   Widget build(BuildContext context) {
-    return  const Column(
+    return const Column(
       children: [
         HeaderCardWidget(title: myItemsText),
         MyItemsCardDisplay(),

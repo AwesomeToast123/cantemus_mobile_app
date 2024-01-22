@@ -17,39 +17,35 @@ class HomeScreenContent extends StatefulWidget {
 class _HomeScreenContentState extends State<HomeScreenContent> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Container(
-          decoration: const BoxDecoration(
-            color: gold,
-          ),
-          padding: const EdgeInsets.all(paddingHomeScreen),
-          child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            child: Column(
-              children: [
-                Container(
-                  alignment: Alignment.centerLeft,
-                  child: const Text(
-                    welcomePlaceholder,
-                    style: TextStyle(
-                      color: brown,
-                      fontWeight: FontWeight.bold,
-                      fontSize: fontSizeHeaderWelcome,
-                    ),
-                  ),
+    return Container(
+      decoration: const BoxDecoration(
+        color: gold,
+      ),
+      padding: const EdgeInsets.all(paddingHomeScreen),
+      child: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        child: Column(
+          children: [
+            Container(
+              alignment: Alignment.centerLeft,
+              child: const Text(
+                welcomePlaceholder,
+                style: TextStyle(
+                  color: brown,
+                  fontWeight: FontWeight.bold,
+                  fontSize: fontSizeHeaderWelcome,
                 ),
-                const Gap(gapBetweenHomeScreenWidget),
-                const TodaysEventWidget(),
-                const Gap(gapBetweenHomeScreenWidget),
-                const UpcomingEventsWidget(),
-                const Gap(gapBetweenHomeScreenWidget),
-                const MyItemsWidget(),
-                const Gap(gapBetweenHomeScreenWidget),
-                const ArchivedItemsWidget(),
-              ],
+              ),
             ),
-          ),
+            const Gap(gapBetweenHomeScreenWidget),
+            const TodaysEventWidget(),
+            const Gap(gapBetweenHomeScreenWidget),
+            const UpcomingEventsWidget(),
+            const Gap(gapBetweenHomeScreenWidget),
+            const MyItemsWidget(),
+            const Gap(gapBetweenHomeScreenWidget),
+            const ArchivedItemsWidget(),
+          ],
         ),
       ),
     );
