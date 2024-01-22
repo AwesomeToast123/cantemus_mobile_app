@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:opalit_mobile/features/forgot_password.dart';
-import 'package:opalit_mobile/features/home_screen.dart';
-import 'package:opalit_mobile/features/signup_screen.dart';
+import 'package:opalit_mobile/features/authentication_screens/forgot_password_screen.dart';
+import 'package:opalit_mobile/features/home_screen/home_screen.dart';
+import 'package:opalit_mobile/features/home_screen/home_screen_content.dart';
+import 'package:opalit_mobile/features/authentication_screens/signup_screen.dart';
 import 'package:opalit_mobile/misc/constants.dart';
 import 'package:opalit_mobile/misc/themes.dart';
 import 'package:opalit_mobile/widgets/authentication_widgets/auth_button.dart';
@@ -12,7 +13,7 @@ import 'package:opalit_mobile/widgets/authentication_widgets/text_field_auth_wid
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
-
+  
   @override
   State<SignInScreen> createState() => _SignInScreenState();
 }
