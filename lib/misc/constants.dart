@@ -19,6 +19,7 @@ const otpHintText = '0';
 const homeHeaderText = "Home";
 const sharedHeaderText = "Shared";
 const favoriteHeaderText = "Favorite";
+const eventsHeaderText = "Events";
 const welcomePlaceholder = "Welcome Toast!";
 const todaysEventText = "Todays Event";
 const emptyLabel = '';
@@ -54,6 +55,7 @@ const double iconSize = 110;
 
 //Item card
 const double radiusOfCard = 10;
+const int itemCardCountPlaceHolder = 1;
 
 //Screen Body Widget
 const int selectIndexValue = 0;

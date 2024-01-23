@@ -17,7 +17,7 @@ class _MyItemsCardDisplayState extends State<MyItemsCardDisplay> {
     return SingleChildScrollView(
       child: ListView.builder(
         shrinkWrap: true,
-        itemCount: 1,
+        itemCount: itemCardCountPlaceHolder,
         itemBuilder: (BuildContext context, int index) {
           return Container(
             height: containerHeight,
@@ -30,7 +30,7 @@ class _MyItemsCardDisplayState extends State<MyItemsCardDisplay> {
                     CircleAvatar(
                       backgroundColor: brown,
                     ),
-                    Gap(10),
+                    Gap(gapFavoriteCardSeparator),
                     Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,12 +51,12 @@ class _MyItemsCardDisplayState extends State<MyItemsCardDisplay> {
                     ),
                   ],
                 ),
-                const Gap(10),
+                const Gap(gapFavoriteCardSeparator),
                 Row(
                   children: [
                     const SizedBox(
                       child: Text(
-                        "Meee",
+                        ownerPlaceHolder,
                         style: TextStyle(
                           color: charcoal,
                           fontSize: eventDescriptionFont,
