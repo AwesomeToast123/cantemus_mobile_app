@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:opalit_mobile/features/events_screen/events_screen.dart';
 import 'package:opalit_mobile/misc/constants.dart';
 import 'package:opalit_mobile/widgets/home_widgets/sub_widgets/header_card.dart';
 import 'package:opalit_mobile/widgets/home_widgets/sub_widgets/upcoming_events_card_display.dart';
@@ -13,10 +14,18 @@ class UpcomingEventsWidget extends StatefulWidget {
 class _UpcomingEventsWidgetState extends State<UpcomingEventsWidget> {
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       children: [
-        HeaderCardWidget(title: upcomingEventsText),
-        UpcomingEventsCardDisplay(),
+        HeaderCardWidget(
+          title: upcomingEventsText,
+          navigateScreen: () => Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const EventsScreen(),
+            ),
+          ),
+        ),
+        const UpcomingEventsCardDisplay(),
       ],
     );
   }

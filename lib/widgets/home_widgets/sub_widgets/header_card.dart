@@ -6,10 +6,12 @@ import 'package:opalit_mobile/misc/themes.dart';
 class HeaderCardWidget extends StatelessWidget {
   const HeaderCardWidget({
     required this.title,
+    required this.navigateScreen,
     super.key,
   });
 
   final String title;
+  final VoidCallback navigateScreen;
 
   @override
   Widget build(BuildContext context) {
