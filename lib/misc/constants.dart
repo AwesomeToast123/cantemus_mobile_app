@@ -33,6 +33,7 @@ const upcomingEventNamePlaceHolder = "Choir Rehearsal";
 const placeHolderDescription =
     "Final rehearsal for the angelic choir boys before the church event";
 const placeHolderDate = "13-02-2023";
+const emailIdPlaceHolder = "Email ID";
 const archivedItemsText = "Archived Items";
 const noItemsHere = "No Items Here";
 const noItemsSuggestion = "You can check your recent and deleted files here";
@@ -42,6 +43,17 @@ const ownerPlaceHolder = "Me";
 const nameItemHeader = "Name";
 const ownerItemHeader = "Owner";
 const sharedItemHeader = "Shared by";
+const dialogTitlePlaceHolder = "Share Choir 1";
+const generalAccessText = "General Access";
+const messageAccessText = "Message";
+const peopleWithAccessText = "People with access";
+const notifyPeopleText = "Notify People";
+const copyLinkText = "Copy Link";
+const saveText = "Save";
+const publicString = 'public';
+const privateString = 'private';
+
+
 
 //Search bar widget
 const double searchBarHeight = 38;
@@ -146,12 +158,15 @@ const double gapBottomNavTop = 5;
 const double gapItemCardSeperator = 20;
 const double gapNameAndOwner = 40;
 const double gapFavoriteCardSeparator = 10;
+const double gapDialogSeparator = 20;
+const double gapGeneralAccess = 100;
+
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
 const double paddingInsetsHorizontal = 20.0;
 const double radiusCircular = 15.0;
-const double enabledBorderSideWidth = 0.1;
+const double enabledBorderSideWidth = 2;
 const double focusedBorderSideWidth = 2.0;
 const double signInScreenPadding = 30;
 
@@ -161,3 +176,25 @@ const double heightSignInButton = 60;
 const double borderSignInCircular = 15.0;
 const double sizedIconWidth = 20;
 const double buttonTextSize = 25;
+
+//Screen Body Dialog
+const double widgetWidth = 300;
+const double textAreaHeight = 110;
+const double generalAccessHeight = 50;
+const double showPeopleAccessHeight = 150;
+const double fontSizePeopleWithAccess = 14;
+const int itemCountAccessPlaceHolder = 2;
+const int minLines = 1;
+const int maxLines = 7;
+const double widgetSpanWidth = 10;
+const double borderWidth = 5.0;
+const double radioButtonWidgetHeight = 15;
+const double dropDownWidth = 60;
+const double dropDownHeight = 50;
+const double dropDownIconSize = 14;
+const int dropDownElevation = 1;
+const double fontSizeDropDown = 15;
+const double borderSideWidth = 1;
+
+
+
