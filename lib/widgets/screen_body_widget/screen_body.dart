@@ -79,7 +79,7 @@ class _ScreenBodyState extends State<ScreenBody> {
       body: screens[_selectedIndex],
       floatingActionButton: _selectedIndex > selectIndexValue
           ? FloatingActionButton(
-              onPressed: () => _dialogBuilder(context),
+              onPressed: () => (){},
               foregroundColor: white,
               backgroundColor: brown,
               child: const Icon(
@@ -91,74 +91,51 @@ class _ScreenBodyState extends State<ScreenBody> {
         data: Theme.of(context).copyWith(
           canvasColor: brown,
         ),
-        child:  BottomNavigationBar(
-        unselectedLabelStyle:
-        const TextStyle(color: Colors.white, fontSize: fontSizeLabelStyle),
-        fixedColor: white,
-        backgroundColor: brown,
-        showSelectedLabels: false,
-        showUnselectedLabels: false,
-        items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(
-              FontAwesomeIcons.house,
-              color: white,
-              size: iconSizeBotNav,
+        child: BottomNavigationBar(
+          unselectedLabelStyle: const TextStyle(
+              color: Colors.white, fontSize: fontSizeLabelStyle),
+          fixedColor: white,
+          backgroundColor: brown,
+          showSelectedLabels: false,
+          showUnselectedLabels: false,
+          items: const <BottomNavigationBarItem>[
+            BottomNavigationBarItem(
+              icon: Icon(
+                FontAwesomeIcons.house,
+                color: white,
+                size: iconSizeBotNav,
+              ),
+              label: emptyLabel,
             ),
-            label: emptyLabel,
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(
-              FontAwesomeIcons.squareShareNodes,
-              color: white,
-              size: iconSizeBotNav,
+            BottomNavigationBarItem(
+              icon: Icon(
+                FontAwesomeIcons.squareShareNodes,
+                color: white,
+                size: iconSizeBotNav,
+              ),
+              label: emptyLabel,
             ),
-            label: emptyLabel,
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(
-              Icons.star,
-              color: white,
-              size: iconSizeBotNav,
+            BottomNavigationBarItem(
+              icon: Icon(
+                Icons.star,
+                color: white,
+                size: iconSizeBotNav,
+              ),
+              label: emptyLabel,
             ),
-            label: emptyLabel,
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(
-              Icons.event,
-              color: white,
-              size: iconSizeBotNav,
+            BottomNavigationBarItem(
+              icon: Icon(
+                Icons.event,
+                color: white,
+                size: iconSizeBotNav,
+              ),
+              label: emptyLabel,
             ),
-            label: emptyLabel,
-          ),
-        ],
-        onTap: (index) => setState(() => _selectedIndex = index),
-        currentIndex: _selectedIndex,
-      ),
-      ),
-    );
-  }
-
-  Future<void> _dialogBuilder(BuildContext context) {
-    return showDialog<void>(
-      context: context,
-      builder: (BuildContext context) {
-        return  const AlertDialog(
-          backgroundColor: white,
-          surfaceTintColor: Colors.transparent,
-          title: Text(
-            dialogTitlePlaceHolder,
-            style: TextStyle(
-              color: brown,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          content: ScreenBodyDialogWidget(),
-          actions: <Widget>[
-            DialogFooter(),
           ],
-        );
-      },
+          onTap: (index) => setState(() => _selectedIndex = index),
+          currentIndex: _selectedIndex,
+        ),
+      ),
     );
   }
 }

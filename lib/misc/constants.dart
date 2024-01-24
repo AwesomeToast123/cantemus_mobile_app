@@ -50,10 +50,9 @@ const peopleWithAccessText = "People with access";
 const notifyPeopleText = "Notify People";
 const copyLinkText = "Copy Link";
 const saveText = "Save";
-const publicString = 'public';
-const privateString = 'private';
-
-
+const publicString = "public";
+const privateString = "private";
+const shareDialogString = "Share ";
 
 //Search bar widget
 const double searchBarHeight = 38;
@@ -161,7 +160,6 @@ const double gapFavoriteCardSeparator = 10;
 const double gapDialogSeparator = 20;
 const double gapGeneralAccess = 100;
 
-
 //Form Constants
 const double paddingInsetsVertical = 5.0;
 const double paddingInsetsHorizontal = 20.0;
@@ -195,6 +193,3 @@ const double dropDownIconSize = 14;
 const int dropDownElevation = 1;
 const double fontSizeDropDown = 15;
 const double borderSideWidth = 1;
-
-
-
