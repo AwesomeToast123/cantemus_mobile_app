@@ -3,6 +3,8 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:opalit_mobile/misc/constants.dart';
 import 'package:opalit_mobile/misc/themes.dart';
+import 'package:opalit_mobile/widgets/screen_body_dialog_widget/screen_body_dialog_widget.dart';
+import 'package:opalit_mobile/widgets/screen_body_dialog_widget/sub_widgets/dialog_footer.dart';
 
 class FavoriteItemCard extends StatefulWidget {
   const FavoriteItemCard({super.key});
@@ -33,9 +35,7 @@ class _FavoriteItemCardState extends State<FavoriteItemCard> {
                   children: [
                     const Row(
                       children: [
-                        CircleAvatar(
-                          backgroundColor: brown,
-                        ),
+                        CircleAvatar(backgroundColor: brown),
                         Gap(gapFavoriteCardSeparator),
                         Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -70,7 +70,7 @@ class _FavoriteItemCardState extends State<FavoriteItemCard> {
                           ),
                         ),
                         IconButton(
-                          onPressed: () {},
+                          onPressed: () => _dialogBuilder(context, upcomingEventNamePlaceHolder),
                           icon: const Icon(
                             FontAwesomeIcons.ellipsisVertical,
                             color: brown,
@@ -80,11 +80,34 @@ class _FavoriteItemCardState extends State<FavoriteItemCard> {
                     ),
                   ],
                 ),
-              )
+              ),
             ],
           );
         },
       ),
+    );
+  }
+  Future<void> _dialogBuilder(BuildContext context, String title) {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: white,
+          surfaceTintColor: Colors.transparent,
+          title: Text(
+            '$shareDialogString' '$title',
+            style: const TextStyle(
+              color: brown,
+              fontWeight: FontWeight.w500,
+              height: 2,
+            ),
+          ),
+          content: const ScreenBodyDialogWidget(),
+          actions: const <Widget>[
+            DialogFooter(),
+          ],
+        );
+      },
     );
   }
 }
