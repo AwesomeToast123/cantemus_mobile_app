@@ -19,7 +19,7 @@ class _DialogDropdownState extends State<DialogDropdown> {
       width: dropDownWidth,
       height: dropDownHeight,
       child: DropdownButtonHideUnderline(
-        child:   DropdownButton<String>(
+        child: DropdownButton<String>(
           value: dropdownValue,
           icon: const FaIcon(FontAwesomeIcons.caretDown, color: brown),
           iconSize: dropDownIconSize,

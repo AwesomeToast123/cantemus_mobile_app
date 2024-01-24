@@ -3,7 +3,6 @@ import 'package:gap/gap.dart';
 import 'package:opalit_mobile/misc/constants.dart';
 import 'package:opalit_mobile/misc/themes.dart';
 
-
 class DialogShowPeopleAccess extends StatefulWidget {
   const DialogShowPeopleAccess({super.key});
 

@@ -3,8 +3,8 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:opalit_mobile/misc/constants.dart';
 import 'package:opalit_mobile/misc/themes.dart';
-import 'package:opalit_mobile/widgets/screen_body_dialog_widget/screen_body_dialog_widget.dart';
-import 'package:opalit_mobile/widgets/screen_body_dialog_widget/sub_widgets/dialog_footer.dart';
+import 'package:opalit_mobile/widgets/share_dialog_widget/share_dialog_widget.dart';
+import 'package:opalit_mobile/widgets/share_dialog_widget/sub_widgets/dialog_footer.dart';
 
 class FavoriteItemCard extends StatefulWidget {
   const FavoriteItemCard({super.key});

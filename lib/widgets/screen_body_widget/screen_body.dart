@@ -6,8 +6,7 @@ import 'package:opalit_mobile/features/home_screen/home_screen_content.dart';
 import 'package:opalit_mobile/features/shared_screen/shared_screen.dart';
 import 'package:opalit_mobile/misc/constants.dart';
 import 'package:opalit_mobile/misc/themes.dart';
-import 'package:opalit_mobile/widgets/screen_body_dialog_widget/screen_body_dialog_widget.dart';
-import 'package:opalit_mobile/widgets/screen_body_dialog_widget/sub_widgets/dialog_footer.dart';
+
 
 class ScreenBody extends StatefulWidget {
   const ScreenBody({

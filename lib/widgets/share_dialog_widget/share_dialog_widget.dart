@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/widgets/screen_body_dialog_widget/sub_widgets/dialog_form.dart';
-import 'package:opalit_mobile/widgets/screen_body_dialog_widget/sub_widgets/dialog_general_access.dart';
-import 'package:opalit_mobile/widgets/screen_body_dialog_widget/sub_widgets/dialog_show_people_access.dart';
-import 'package:opalit_mobile/widgets/screen_body_dialog_widget/sub_widgets/dialog_textarea.dart';
 import 'package:opalit_mobile/misc/themes.dart';
+import 'package:opalit_mobile/widgets/share_dialog_widget/sub_widgets/dialog_form.dart';
+import 'package:opalit_mobile/widgets/share_dialog_widget/sub_widgets/dialog_general_access.dart';
+import 'package:opalit_mobile/widgets/share_dialog_widget/sub_widgets/dialog_show_people_access.dart';
+import 'package:opalit_mobile/widgets/share_dialog_widget/sub_widgets/dialog_textarea.dart';
 
 class ScreenBodyDialogWidget extends StatelessWidget {
   const ScreenBodyDialogWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const  SingleChildScrollView(
+    return const SingleChildScrollView(
       child: Column(
         children: [
           DialogForm(),
