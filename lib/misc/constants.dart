@@ -53,6 +53,20 @@ const saveText = "Save";
 const publicString = "public";
 const privateString = "private";
 const shareDialogString = "Share ";
+const firstNameText = "First Name";
+const lastNameText = "Last Name";
+const phoneNumberText = "Phone Number";
+const voiceOfPart = "Voice of part";
+const addressText = "Address";
+const cancelText = "Cancel";
+const presentationText = "Presentation";
+const failedToPrintText = "Failed to print";
+
+
+
+//profile screeen
+const double paddingProfileScreen = 45;
+
 
 //Search bar widget
 const double searchBarHeight = 38;
@@ -159,6 +173,8 @@ const double gapNameAndOwner = 40;
 const double gapFavoriteCardSeparator = 10;
 const double gapDialogSeparator = 20;
 const double gapGeneralAccess = 100;
+const double gapTextFieldSeparator = 20;
+const double gapFooterProfile = 10;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -193,3 +209,12 @@ const double dropDownIconSize = 14;
 const int dropDownElevation = 1;
 const double fontSizeDropDown = 15;
 const double borderSideWidth = 1;
+
+//Image Picker
+const double radiusSize = 65;
+const double iconSizeImage = 50;
+
+//Tag Chip Widget
+const double radiusSizeChip = 15;
+const double iconSizeChip = 15;
+const double fontSizeChip = 12;

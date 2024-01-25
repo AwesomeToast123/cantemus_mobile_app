@@ -1,0 +1,56 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:opalit_mobile/misc/constants.dart';
+import 'package:opalit_mobile/misc/themes.dart';
+
+class ImagePickWidget extends StatefulWidget {
+  const ImagePickWidget({super.key});
+
+  @override
+  State<ImagePickWidget> createState() => _ImagePickWidgetState();
+}
+
+
+class _ImagePickWidgetState extends State<ImagePickWidget> {
+  File? selectedImage;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: GestureDetector(
+        onTap: _pickImageFromGallery,
+        child: CircleAvatar(
+          radius: radiusSize,
+          backgroundColor: brown,
+          child: selectedImage != null
+              ? Image.file(selectedImage as File)
+              : const Center(
+                  child: Icon(
+                    FontAwesomeIcons.image,
+                    color: white,
+                    size: iconSizeImage,
+                  ),
+                ),
+        ),
+      ),
+    );
+  }
+
+  Future _pickImageFromGallery() async {
+    try {
+      final returnedImage =
+          await ImagePicker().pickImage(source: ImageSource.gallery);
+      if (returnedImage == null) return;
+
+      final imageTemp = File(returnedImage.path);
+
+      setState(() => selectedImage = imageTemp);
+    } on PlatformException catch (e) {
+      return print(failedToPrintText);
+    }
+  }
+}
