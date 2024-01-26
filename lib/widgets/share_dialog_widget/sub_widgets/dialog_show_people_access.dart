@@ -15,10 +15,10 @@ class _DialogShowPeopleAccessState extends State<DialogShowPeopleAccess> {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: SizedBox(
-        height: 120,
+        height: sizeBoxHeight,
         child: ListView.builder(
           shrinkWrap: true,
-          itemCount: 2,
+          itemCount: itemCountAccessPlaceHolder,
           itemBuilder: (BuildContext context, int index) {
             return Column(
               children: [
@@ -67,7 +67,7 @@ class _DialogShowPeopleAccessState extends State<DialogShowPeopleAccess> {
                     ],
                   ),
                 ),
-                Gap(15),
+                const Gap(gapPeopleWithAccess),
               ],
             );
           },

@@ -32,7 +32,7 @@ class ScreenBodyDialogWidget extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                Gap(5),
+                Gap(gapPeopleWithAccess),
                 DialogShowPeopleAccess(),
               ],
             ),

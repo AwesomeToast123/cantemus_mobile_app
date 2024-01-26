@@ -172,6 +172,7 @@ const double gapDialogSeparator = 20;
 const double gapGeneralAccess = 100;
 const double gapTextFieldSeparator = 20;
 const double gapFooterProfile = 10;
+const double gapPeopleWithAccess = 10;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -218,3 +219,4 @@ const double fontSizeChip = 12;
 
 //Dialog TextArea
 const double dialogHeightTextArea = 5.0;
+const double sizeBoxHeight = 120;
