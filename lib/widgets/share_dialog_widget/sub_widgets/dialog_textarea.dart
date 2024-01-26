@@ -21,12 +21,15 @@ class _DialogTextAreaState extends State<DialogTextArea> {
         children: [
           const Text(
             messageAccessText,
-            style: TextStyle(color: grey, fontWeight: FontWeight.w500),
+            style: TextStyle(color: boldGray, fontWeight: FontWeight.w500),
           ),
           const TextField(
+            style: TextStyle(
+              height: dialogHeightTextArea,
+            ),
             decoration: InputDecoration(
               enabledBorder: OutlineInputBorder(
-                borderSide: BorderSide(width: borderSideWidth, color: grey),
+                borderSide: BorderSide(width: borderSideWidth, color: boldGray),
               ),
             ),
             keyboardType: TextInputType.multiline,
@@ -34,10 +37,7 @@ class _DialogTextAreaState extends State<DialogTextArea> {
             minLines: minLines,
             maxLines: maxLines,
           ),
-          SizedBox(
-            height: radioButtonWidgetHeight,
-            child: RadioButtonWidget(text: notifyPeopleText),
-          ),
+          RadioButtonWidget(text: notifyPeopleText),
         ],
       ),
     );

@@ -36,7 +36,7 @@ class _DialogDropdownState extends State<DialogDropdown> {
               value: value,
               child: Text(
                 value,
-                style: const TextStyle(color: grey),
+                style: const TextStyle(color: boldGray),
               ),
             );
           }).toList(),

@@ -14,7 +14,7 @@ class DialogGeneralAccess extends StatelessWidget {
       children: [
         Text(
           generalAccessText,
-          style: TextStyle(color: grey),
+          style: TextStyle(color: boldGray),
         ),
         Gap(gapGeneralAccess),
         DialogDropdown(),

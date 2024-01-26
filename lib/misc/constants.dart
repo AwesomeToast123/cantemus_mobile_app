@@ -62,11 +62,8 @@ const cancelText = "Cancel";
 const presentationText = "Presentation";
 const failedToPrintText = "Failed to print";
 
-
-
 //profile screeen
 const double paddingProfileScreen = 45;
-
 
 //Search bar widget
 const double searchBarHeight = 38;
@@ -193,7 +190,7 @@ const double buttonTextSize = 25;
 
 //Screen Body Dialog
 const double widgetWidth = 300;
-const double textAreaHeight = 110;
+const double textAreaHeight = 170;
 const double generalAccessHeight = 50;
 const double showPeopleAccessHeight = 150;
 const double fontSizePeopleWithAccess = 14;
@@ -202,7 +199,7 @@ const int minLines = 1;
 const int maxLines = 7;
 const double widgetSpanWidth = 10;
 const double borderWidth = 5.0;
-const double radioButtonWidgetHeight = 15;
+const double radioButtonWidgetHeight = 40;
 const double dropDownWidth = 60;
 const double dropDownHeight = 50;
 const double dropDownIconSize = 14;
@@ -218,3 +215,6 @@ const double iconSizeImage = 50;
 const double radiusSizeChip = 15;
 const double iconSizeChip = 15;
 const double fontSizeChip = 12;
+
+//Dialog TextArea
+const double dialogHeightTextArea = 5.0;

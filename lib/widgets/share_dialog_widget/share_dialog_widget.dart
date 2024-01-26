@@ -32,6 +32,7 @@ class ScreenBodyDialogWidget extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
+                Gap(5),
                 DialogShowPeopleAccess(),
               ],
             ),
@@ -44,7 +45,6 @@ class ScreenBodyDialogWidget extends StatelessWidget {
           ),
           SizedBox(
             width: widgetWidth,
-            height: textAreaHeight,
             child: DialogTextArea(),
           ),
         ],
