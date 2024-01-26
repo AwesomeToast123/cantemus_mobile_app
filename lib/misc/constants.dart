@@ -61,9 +61,13 @@ const addressText = "Address";
 const cancelText = "Cancel";
 const presentationText = "Presentation";
 const failedToPrintText = "Failed to print";
+const pressImageToChange = "Press the image to change";
+
 
 //profile screeen
 const double paddingProfileScreen = 45;
+const double fontSizeProfile = 16;
+const double textAreaHeightProfile = 100;
 
 //Search bar widget
 const double searchBarHeight = 38;
@@ -171,8 +175,11 @@ const double gapFavoriteCardSeparator = 10;
 const double gapDialogSeparator = 20;
 const double gapGeneralAccess = 100;
 const double gapTextFieldSeparator = 20;
+const double gapTextFieldSeparatorImage = 40;
 const double gapFooterProfile = 10;
 const double gapPeopleWithAccess = 10;
+const double gapTagFormWidget = 5;
+const double gapImagePicker = 10;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -191,13 +198,13 @@ const double buttonTextSize = 25;
 
 //Screen Body Dialog
 const double widgetWidth = 300;
-const double textAreaHeight = 170;
+const double textAreaHeightDialog = 170;
 const double generalAccessHeight = 50;
 const double showPeopleAccessHeight = 150;
 const double fontSizePeopleWithAccess = 14;
 const int itemCountAccessPlaceHolder = 2;
-const int minLines = 1;
-const int maxLines = 7;
+const int minLines = 5;
+const int maxLines = 5;
 const double widgetSpanWidth = 10;
 const double borderWidth = 5.0;
 const double radioButtonWidgetHeight = 40;
@@ -209,8 +216,13 @@ const double fontSizeDropDown = 15;
 const double borderSideWidth = 1;
 
 //Image Picker
-const double radiusSize = 65;
-const double iconSizeImage = 50;
+const double radiusSize = 100;
+const double iconSizeImage = 100;
+
+
+//Tag Form Widget
+const double formCircularBorder = 10;
+const double fontSizeTag = 16;
 
 //Tag Chip Widget
 const double radiusSizeChip = 15;
@@ -220,3 +232,5 @@ const double fontSizeChip = 12;
 //Dialog TextArea
 const double dialogHeightTextArea = 5.0;
 const double sizeBoxHeight = 120;
+const int minLinesDialog = 5;
+const int maxLinesDialog = 5;

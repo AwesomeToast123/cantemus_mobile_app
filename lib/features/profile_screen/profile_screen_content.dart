@@ -24,7 +24,6 @@ class _ProfileScreenContentState extends State<ProfileScreenContent> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
   }
 
@@ -36,7 +35,7 @@ class _ProfileScreenContentState extends State<ProfileScreenContent> {
         child: Column(
           children: [
             const ImagePickWidget(),
-            const Gap(gapTextFieldSeparator),
+            const Gap(gapTextFieldSeparatorImage),
             TextFieldProfileWidget(
               isAddable: true,
               inputText: _firstName,
@@ -65,6 +64,7 @@ class _ProfileScreenContentState extends State<ProfileScreenContent> {
               headerText: addressText,
               minLines: minLines,
               maxLines: maxLines,
+              height: textAreaHeightProfile,
             ),
             const Gap(gapTextFieldSeparator),
             TextFieldProfileWidget(
@@ -73,6 +73,7 @@ class _ProfileScreenContentState extends State<ProfileScreenContent> {
               headerText: presentationText,
               minLines: minLines,
               maxLines: maxLines,
+              height: textAreaHeightProfile,
             ),
             const Gap(gapTextFieldSeparator),
             Row(

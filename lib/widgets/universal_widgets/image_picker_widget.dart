@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:gap/gap.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:opalit_mobile/misc/constants.dart';
 import 'package:opalit_mobile/misc/themes.dart';
@@ -14,7 +15,6 @@ class ImagePickWidget extends StatefulWidget {
   State<ImagePickWidget> createState() => _ImagePickWidgetState();
 }
 
-
 class _ImagePickWidgetState extends State<ImagePickWidget> {
   File? selectedImage;
 
@@ -23,18 +23,27 @@ class _ImagePickWidgetState extends State<ImagePickWidget> {
     return Center(
       child: GestureDetector(
         onTap: _pickImageFromGallery,
-        child: CircleAvatar(
-          radius: radiusSize,
-          backgroundColor: brown,
-          child: selectedImage != null
-              ? Image.file(selectedImage as File)
-              : const Center(
-                  child: Icon(
-                    FontAwesomeIcons.image,
-                    color: white,
-                    size: iconSizeImage,
-                  ),
-                ),
+        child: Column(
+          children: [
+            CircleAvatar(
+              radius: radiusSize,
+              backgroundColor: brown,
+              child: selectedImage != null
+                  ? Image.file(selectedImage as File)
+                  : const Center(
+                      child: Icon(
+                        FontAwesomeIcons.image,
+                        color: white,
+                        size: iconSizeImage,
+                      ),
+                    ),
+            ),
+            const Gap(gapImagePicker),
+            const Text(
+              pressImageToChange,
+              style: TextStyle(fontSize: fontSizeTag),
+            ),
+          ],
         ),
       ),
     );
