@@ -21,7 +21,8 @@ class _DialogDropdownState extends State<DialogDropdown> {
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
           value: dropdownValue,
-          icon: const FaIcon(FontAwesomeIcons.caretDown, color: brown),
+          icon:
+              const FaIcon(FontAwesomeIcons.solidSquareCaretDown, color: brown),
           iconSize: dropDownIconSize,
           elevation: dropDownElevation,
           style: const TextStyle(fontSize: fontSizeDropDown),

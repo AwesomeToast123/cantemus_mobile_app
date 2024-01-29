@@ -58,7 +58,11 @@ class _ProfileScreenContentState extends State<ProfileScreenContent> {
             const Gap(gapTextFieldSeparator),
             TagFormWidget(textInput: _email, header: emailText),
             const Gap(gapTextFieldSeparator),
-            TagFormWidget(textInput: _phoneNumber, header: phoneNumberText),
+            TagFormWidget(
+              textInput: _phoneNumber,
+              header: phoneNumberText,
+              isNumerical: true,
+            ),
             const Gap(gapTextFieldSeparator),
             TextFieldProfileWidget(
               isAddable: true,
