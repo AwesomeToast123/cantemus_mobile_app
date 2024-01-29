@@ -30,11 +30,12 @@ class _ProfileScreenContentState extends State<ProfileScreenContent> {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
+      reverse: true,
       child: Container(
         padding: const EdgeInsets.all(paddingProfileScreen),
         child: Column(
           children: [
-            const ImagePickWidget(),
+            const ImagePickWidget(text: addProfileTip),
             const Gap(gapTextFieldSeparatorImage),
             TextFieldProfileWidget(
               isAddable: true,

@@ -9,7 +9,12 @@ import 'package:opalit_mobile/misc/constants.dart';
 import 'package:opalit_mobile/misc/themes.dart';
 
 class ImagePickWidget extends StatefulWidget {
-  const ImagePickWidget({super.key});
+  const ImagePickWidget({
+    required this.text,
+    super.key,
+  });
+
+  final String text;
 
   @override
   State<ImagePickWidget> createState() => _ImagePickWidgetState();
@@ -25,23 +30,36 @@ class _ImagePickWidgetState extends State<ImagePickWidget> {
         onTap: _pickImageFromGallery,
         child: Column(
           children: [
-            CircleAvatar(
-              radius: radiusSize,
-              backgroundColor: brown,
-              child: selectedImage != null
-                  ? Image.file(selectedImage as File)
-                  : const Center(
-                      child: Icon(
-                        FontAwesomeIcons.image,
-                        color: white,
-                        size: iconSizeImage,
+            Container(
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: brown,
+                  width: borderWidthPicker,
+                ),
+                borderRadius:
+                    const BorderRadius.all(Radius.circular(borderRadiusPicker)),
+              ),
+              child: CircleAvatar(
+                radius: radiusSize,
+                backgroundColor: white,
+                child: selectedImage != null
+                    ? Image.file(selectedImage as File)
+                    : const Center(
+                        child: Icon(
+                          FontAwesomeIcons.image,
+                          color: brown,
+                          size: iconSizeImage,
+                        ),
                       ),
-                    ),
+              ),
             ),
             const Gap(gapImagePicker),
             const Text(
               pressImageToChange,
-              style: TextStyle(fontSize: fontSizeTag),
+              style: TextStyle(
+                fontSize: fontSizeTag,
+                color: brown,
+              ),
             ),
           ],
         ),

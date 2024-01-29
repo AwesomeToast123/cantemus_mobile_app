@@ -3,18 +3,20 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:opalit_mobile/features/events_screen/events_screen.dart';
 import 'package:opalit_mobile/features/favorites_screen/favorites_screen.dart';
 import 'package:opalit_mobile/features/home_screen/home_screen_content.dart';
+import 'package:opalit_mobile/features/profile_screen/profile_screen.dart';
 import 'package:opalit_mobile/features/shared_screen/shared_screen.dart';
 import 'package:opalit_mobile/misc/constants.dart';
 import 'package:opalit_mobile/misc/themes.dart';
 
-
 class ScreenBody extends StatefulWidget {
   const ScreenBody({
     this.hasFloatingButton = false,
+    this.callback,
     super.key,
   });
 
   final bool hasFloatingButton;
+  final VoidCallback? callback;
 
   @override
   State<ScreenBody> createState() => _ScreenBodyState();
@@ -39,21 +41,19 @@ class _ScreenBodyState extends State<ScreenBody> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: gold,
       appBar: AppBar(
         backgroundColor: gold,
         automaticallyImplyLeading: false,
         title: Text(
           headerTexts[_selectedIndex],
-          //widget.headerText,
           style: const TextStyle(
             color: grey,
             fontSize: fontSizeHeader,
             fontWeight: FontWeight.bold,
           ),
         ),
-        actions: const [
-          Padding(
+        actions: [
+          const Padding(
             padding: EdgeInsets.only(right: paddingValueSeperate),
             child: Icon(
               FontAwesomeIcons.magnifyingGlass,
@@ -61,7 +61,7 @@ class _ScreenBodyState extends State<ScreenBody> {
               size: iconSizeAppBar,
             ),
           ),
-          Padding(
+          const Padding(
             padding: EdgeInsets.only(right: paddingValueSeperate),
             child: Icon(
               FontAwesomeIcons.rocketchat,
@@ -70,22 +70,18 @@ class _ScreenBodyState extends State<ScreenBody> {
             ),
           ),
           Padding(
-            padding: EdgeInsets.only(right: paddingValueSeperate),
-            child: CircleAvatar(backgroundColor: brown),
+            padding: const EdgeInsets.only(right: paddingValueSeperate),
+            child: GestureDetector(
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const ProfileScreen()),
+              ),
+              child: const CircleAvatar(backgroundColor: brown),
+            ),
           ),
         ],
       ),
       body: screens[_selectedIndex],
-      floatingActionButton: _selectedIndex > selectIndexValue
-          ? FloatingActionButton(
-              onPressed: () => (){},
-              foregroundColor: white,
-              backgroundColor: brown,
-              child: const Icon(
-                FontAwesomeIcons.squarePlus,
-              ),
-            )
-          : null,
       bottomNavigationBar: Theme(
         data: Theme.of(context).copyWith(
           canvasColor: brown,

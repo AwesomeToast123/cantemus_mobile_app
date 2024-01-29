@@ -19,7 +19,9 @@ class ChipWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Chip(
       backgroundColor: gold,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(radiusSizeChip))
+      shape: const RoundedRectangleBorder(
+        side: BorderSide(color: gold),
+        borderRadius: BorderRadius.all(Radius.circular(radiusSizeChip)),
       ),
       padding: const EdgeInsets.only(),
       label: Text(
@@ -27,7 +29,7 @@ class ChipWidget extends StatelessWidget {
         style: const TextStyle(fontSize: fontSizeChip),
       ),
       deleteIcon: const Icon(
-        FontAwesomeIcons.circleXmark,
+        FontAwesomeIcons.solidCircleXmark,
         size: iconSizeChip,
         color: brown,
       ),

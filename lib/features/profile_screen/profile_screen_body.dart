@@ -4,14 +4,9 @@ import 'package:opalit_mobile/features/profile_screen/profile_screen_content.dar
 import 'package:opalit_mobile/misc/constants.dart';
 import 'package:opalit_mobile/misc/themes.dart';
 
-class ProfileScreenBody extends StatefulWidget {
+class ProfileScreenBody extends StatelessWidget {
   const ProfileScreenBody({super.key});
 
-  @override
-  State<ProfileScreenBody> createState() => _ProfileScreenBodyState();
-}
-
-class _ProfileScreenBodyState extends State<ProfileScreenBody> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

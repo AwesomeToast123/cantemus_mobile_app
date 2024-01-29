@@ -47,7 +47,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                     empty = true;
                   }),
                   icon: const Icon(
-                    FontAwesomeIcons.circleXmark,
+                    FontAwesomeIcons.solidCircleXmark,
                     color: brown,
                   ),
                 ),

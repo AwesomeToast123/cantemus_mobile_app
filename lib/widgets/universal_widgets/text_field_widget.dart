@@ -8,6 +8,8 @@ class TextFieldProfileWidget extends StatefulWidget {
     required this.isAddable,
     required this.inputText,
     required this.headerText,
+    this.width,
+    this.height = searchBarHeight,
     this.maxLines = 1,
     this.minLines = 1,
     super.key,
@@ -18,6 +20,8 @@ class TextFieldProfileWidget extends StatefulWidget {
   final TextEditingController inputText;
   final int maxLines;
   final int minLines;
+  final double? width;
+  final double? height;
 
   @override
   State<TextFieldProfileWidget> createState() => _TextFieldProfileWidgetState();
@@ -36,11 +40,11 @@ class _TextFieldProfileWidgetState extends State<TextFieldProfileWidget> {
           widget.headerText,
           style: const TextStyle(
             color: charcoal,
-            fontSize: 12,
+            fontSize: 16,
           ),
         ),
         SizedBox(
-          height: searchBarHeight,
+          height: widget.height,
           child: TextField(
             keyboardType: TextInputType.multiline,
             textInputAction: TextInputAction.newline,
@@ -66,7 +70,7 @@ class _TextFieldProfileWidgetState extends State<TextFieldProfileWidget> {
                         empty = true;
                       }),
                       icon: const Icon(
-                        FontAwesomeIcons.circleXmark,
+                        FontAwesomeIcons.solidCircleXmark,
                         color: brown,
                       ),
                     ),

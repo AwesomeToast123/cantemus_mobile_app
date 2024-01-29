@@ -62,9 +62,22 @@ const cancelText = "Cancel";
 const presentationText = "Presentation";
 const failedToPrintText = "Failed to print";
 const pressImageToChange = "Press the image to change";
+const addPeopleOrGroups = "Add People or Groups";
+const tagsItemHeader = "Tags";
+const labelItemHeader = "Label";
+const descriptionHeader = "Description";
+const colorHeader = "Color";
+const createFolderAppBar = "Create Folder";
+const titleHeader = "Title";
+const lyricistsHeader = "Lyricists";
+const composerHeader = "Composer";
+const arrangerHeader = "Arranger";
+const quantityOfBookletsToPrintHeader = "Quantity of Booklets to print";
+const addPiecetip = "Press the image to add/change piece image";
+const addFolderTip = "Press the image to add/change folder image";
+const addProfileTip = "Press the image to change profile picture";
 
-
-//profile screeen
+//profile screen
 const double paddingProfileScreen = 45;
 const double fontSizeProfile = 16;
 const double textAreaHeightProfile = 100;
@@ -174,7 +187,7 @@ const double gapNameAndOwner = 40;
 const double gapFavoriteCardSeparator = 10;
 const double gapDialogSeparator = 20;
 const double gapGeneralAccess = 100;
-const double gapTextFieldSeparator = 20;
+const double gapTextFieldSeparator = 15;
 const double gapTextFieldSeparatorImage = 40;
 const double gapFooterProfile = 10;
 const double gapPeopleWithAccess = 10;
@@ -218,7 +231,8 @@ const double borderSideWidth = 1;
 //Image Picker
 const double radiusSize = 100;
 const double iconSizeImage = 100;
-
+const double borderWidthPicker = 4.5;
+const double borderRadiusPicker = 110;
 
 //Tag Form Widget
 const double formCircularBorder = 10;
@@ -234,3 +248,5 @@ const double dialogHeightTextArea = 5.0;
 const double sizeBoxHeight = 120;
 const int minLinesDialog = 5;
 const int maxLinesDialog = 5;
+
+//Create Item Screen

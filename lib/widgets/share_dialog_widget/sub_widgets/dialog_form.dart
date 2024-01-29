@@ -17,7 +17,7 @@ class _DialogFormState extends State<DialogForm> {
   @override
   void initState() {
     super.initState();
-    _searchText = TextEditingController(text: '');
+    _searchText = TextEditingController(text: emptyLabel);
   }
 
   @override
@@ -32,6 +32,8 @@ class _DialogFormState extends State<DialogForm> {
             setState(() => text.isEmpty ? empty = true : empty = false);
           },
           decoration: InputDecoration(
+            contentPadding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 10.0),
+            hintText: addPeopleOrGroups,
             enabledBorder: OutlineInputBorder(
               borderSide:
                   const BorderSide(width: enabledBorderSideWidth, color: brown),
@@ -48,7 +50,11 @@ class _DialogFormState extends State<DialogForm> {
               borderRadius: BorderRadius.circular(radiusOfSearchBar),
               borderSide: const BorderSide(color: brown, width: borderWidth),
             ),
-            hintStyle: const TextStyle(color: grey),
+            hintStyle: const TextStyle(
+              color: grey,
+              fontStyle: FontStyle.italic,
+              fontWeight: FontWeight.w300,
+            ),
             suffixIcon: empty
                 ? null
                 : IconButton(
@@ -57,10 +63,10 @@ class _DialogFormState extends State<DialogForm> {
                       empty = true;
                     }),
                     icon: const Icon(
-                      FontAwesomeIcons.circleXmark,
+                      FontAwesomeIcons.solidCircleXmark,
                       color: brown,
                     ),
-                  ),
+            ),
           ),
         ),
       ),
