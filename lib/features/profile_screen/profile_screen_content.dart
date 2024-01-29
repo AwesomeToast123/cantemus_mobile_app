@@ -23,8 +23,15 @@ class _ProfileScreenContentState extends State<ProfileScreenContent> {
   final TextEditingController _presentation = TextEditingController();
 
   @override
-  void initState() {
-    super.initState();
+  void dispose() {
+    _presentation.dispose();
+    _address.dispose();
+    _voiceOfPart.dispose();
+    _phoneNumber.dispose();
+    _firstName.dispose();
+    _lastName.dispose();
+    _email.dispose();
+    super.dispose();
   }
 
   @override

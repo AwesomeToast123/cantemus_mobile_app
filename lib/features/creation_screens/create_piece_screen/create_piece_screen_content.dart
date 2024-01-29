@@ -25,6 +25,20 @@ class _CreatePieceContentState extends State<CreatePieceContent> {
   final TextEditingController _description = TextEditingController();
 
   @override
+  void dispose() {
+    // TODO: implement dispose
+    _color.dispose();
+    _description.dispose();
+    _label.dispose();
+    _arranger.dispose();
+    _lyricists.dispose();
+    _composer.dispose();
+    _quantityOfBookletsToPrint.dispose();
+    _title.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Container(

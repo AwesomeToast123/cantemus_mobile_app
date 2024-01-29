@@ -21,6 +21,17 @@ class _CreateFolderContentState extends State<CreateFolderContent> {
   final TextEditingController _description = TextEditingController();
 
   @override
+  void dispose() {
+    // TODO: implement dispose
+    _name.dispose();
+    _tags.dispose();
+    _label.dispose();
+    _color.dispose();
+    _description.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Container(
