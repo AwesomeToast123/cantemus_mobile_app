@@ -18,15 +18,15 @@ class _ProfileScreenContentState extends State<ProfileScreenContent> {
   final TextEditingController _email = TextEditingController();
   final TextEditingController _lastName = TextEditingController();
   final TextEditingController _phoneNumber = TextEditingController();
-  final TextEditingController _voiceOfPart = TextEditingController();
+  final TextEditingController _voiceRange = TextEditingController();
   final TextEditingController _address = TextEditingController();
-  final TextEditingController _presentation = TextEditingController();
+  final TextEditingController _comments = TextEditingController();
 
   @override
   void dispose() {
-    _presentation.dispose();
+    _comments.dispose();
     _address.dispose();
-    _voiceOfPart.dispose();
+    _voiceRange.dispose();
     _phoneNumber.dispose();
     _firstName.dispose();
     _lastName.dispose();
@@ -66,8 +66,8 @@ class _ProfileScreenContentState extends State<ProfileScreenContent> {
             const Gap(gapTextFieldSeparator),
             TextFieldProfileWidget(
               isAddable: true,
-              inputText: _voiceOfPart,
-              headerText: voiceOfPart,
+              inputText: _voiceRange,
+              headerText: voiceRange,
             ),
             const Gap(gapTextFieldSeparator),
             TextFieldProfileWidget(
@@ -81,8 +81,8 @@ class _ProfileScreenContentState extends State<ProfileScreenContent> {
             const Gap(gapTextFieldSeparator),
             TextFieldProfileWidget(
               isAddable: true,
-              inputText: _presentation,
-              headerText: presentationText,
+              inputText: _comments,
+              headerText: commentText,
               minLines: minLines,
               maxLines: maxLines,
               height: textAreaHeightProfile,
