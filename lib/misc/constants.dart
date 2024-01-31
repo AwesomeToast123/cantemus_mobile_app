@@ -76,6 +76,7 @@ const quantityOfBookletsToPrintHeader = "Quantity of Booklets to print";
 const addPiecetip = "Press the image to add/change piece image";
 const addFolderTip = "Press the image to add/change folder image";
 const addProfileTip = "Press the image to change profile picture";
+const eventsHistoryText = "Events History";
 
 //profile screen
 const double paddingProfileScreen = 45;

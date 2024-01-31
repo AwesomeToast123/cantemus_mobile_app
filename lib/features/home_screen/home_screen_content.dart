@@ -4,8 +4,8 @@ import 'package:opalit_mobile/misc/constants.dart';
 import 'package:opalit_mobile/misc/themes.dart';
 import 'package:opalit_mobile/widgets/home_widgets/archived_items_widget.dart';
 import 'package:opalit_mobile/widgets/home_widgets/my_items_widget.dart';
-import 'package:opalit_mobile/widgets/home_widgets/todays_event_widget.dart';
-import 'package:opalit_mobile/widgets/home_widgets/upcoming_events_widget.dart';
+import 'package:opalit_mobile/widgets/event_widget/todays_event_widget.dart';
+import 'package:opalit_mobile/widgets/event_widget/upcoming_events_widget.dart';
 
 class HomeScreenContent extends StatefulWidget {
   const HomeScreenContent({super.key});
@@ -17,35 +17,37 @@ class HomeScreenContent extends StatefulWidget {
 class _HomeScreenContentState extends State<HomeScreenContent> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: gold,
-      ),
-      padding: const EdgeInsets.all(paddingHomeScreen),
-      child: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        child: Column(
-          children: [
-            Container(
-              alignment: Alignment.centerLeft,
-              child: const Text(
-                welcomePlaceholder,
-                style: TextStyle(
-                  color: brown,
-                  fontWeight: FontWeight.bold,
-                  fontSize: fontSizeHeaderWelcome,
+    return Scaffold(
+      body: Container(
+        decoration: const BoxDecoration(
+          color: gold,
+        ),
+        padding: const EdgeInsets.all(paddingHomeScreen),
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: Column(
+            children: [
+              Container(
+                alignment: Alignment.centerLeft,
+                child: const Text(
+                  welcomePlaceholder,
+                  style: TextStyle(
+                    color: brown,
+                    fontWeight: FontWeight.bold,
+                    fontSize: fontSizeHeaderWelcome,
+                  ),
                 ),
               ),
-            ),
-            const Gap(gapBetweenHomeScreenWidget),
-            const TodaysEventWidget(),
-            const Gap(gapBetweenHomeScreenWidget),
-            const UpcomingEventsWidget(),
-            const Gap(gapBetweenHomeScreenWidget),
-            const MyItemsWidget(),
-            const Gap(gapBetweenHomeScreenWidget),
-            const ArchivedItemsWidget(),
-          ],
+              const Gap(gapBetweenHomeScreenWidget),
+              const TodaysEventWidget(),
+              const Gap(gapBetweenHomeScreenWidget),
+              const UpcomingEventsWidget(),
+              const Gap(gapBetweenHomeScreenWidget),
+              const MyItemsWidget(),
+              const Gap(gapBetweenHomeScreenWidget),
+              const ArchivedItemsWidget(),
+            ],
+          ),
         ),
       ),
     );

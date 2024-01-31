@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:opalit_mobile/features/events_screen/events_screen.dart';
+import 'package:opalit_mobile/features/events_screen/event_list_screen/events_list_screen.dart';
 import 'package:opalit_mobile/features/favorites_screen/favorites_screen.dart';
 import 'package:opalit_mobile/features/home_screen/home_screen_content.dart';
 import 'package:opalit_mobile/features/profile_screen/profile_screen.dart';
