@@ -12,10 +12,11 @@ class CreateEventsBody extends StatelessWidget {
     return Scaffold(
       backgroundColor: gold,
       appBar: AppBar(
+        scrolledUnderElevation: 0.0,
         iconTheme: const IconThemeData(color: grey),
         backgroundColor: gold,
         title: const Text(
-          createFolderAppBar,
+          createEventText,
           style: TextStyle(
             color: grey,
             fontSize: fontSizeHeader,

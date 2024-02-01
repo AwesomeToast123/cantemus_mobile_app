@@ -77,6 +77,13 @@ const addPiecetip = "Press the image to add/change piece image";
 const addFolderTip = "Press the image to add/change folder image";
 const addProfileTip = "Press the image to change profile picture";
 const eventsHistoryText = "Events History";
+const locationHeaderText = "Location";
+const timeHeaderText = "Time";
+const dateHeaderText = "Date";
+const addGuestHeaderText = "Add Guest";
+const addPiecesHeaderText = "Add Pieces";
+const createEventText = "Create Event";
+const saveAndSendText = "Save and send";
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -250,4 +257,12 @@ const double sizeBoxHeight = 120;
 const int minLinesDialog = 5;
 const int maxLinesDialog = 5;
 
+//Create Event Screen
+const int firstDatePlaceHolder = 2000;
+const int lastDatePlaceHolder = 2100;
+const double createEventFontSize = 16;
+
 //Create Item Screen
+
+//theme
+const double shadowElevationValue = 0.0;

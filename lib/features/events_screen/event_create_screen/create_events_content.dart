@@ -7,7 +7,6 @@ import 'package:opalit_mobile/widgets/universal_widgets/tag_form_widget.dart';
 import 'package:opalit_mobile/widgets/universal_widgets/text_field_widget.dart';
 import 'package:opalit_mobile/widgets/universal_widgets/universal_button_widget.dart';
 
-
 class CreateEventContent extends StatefulWidget {
   const CreateEventContent({super.key});
 
@@ -16,21 +15,23 @@ class CreateEventContent extends StatefulWidget {
 }
 
 class _CreateEventContentState extends State<CreateEventContent> {
-
-  final TextEditingController _name = TextEditingController();
+  final TextEditingController _title = TextEditingController();
   final TextEditingController _tags = TextEditingController();
   final TextEditingController _label = TextEditingController();
   final TextEditingController _color = TextEditingController();
   final TextEditingController _description = TextEditingController();
   final TextEditingController _location = TextEditingController();
-  final TextEditingController _quantityOfBookletsToPrint = TextEditingController();
+  final TextEditingController _quantityOfBookletsToPrint =
+      TextEditingController();
   final TextEditingController _addGuest = TextEditingController();
   final TextEditingController _comments = TextEditingController();
-
+  final TextEditingController _time = TextEditingController();
+  final TextEditingController _date = TextEditingController();
+  final TextEditingController _pieces = TextEditingController();
 
   @override
   void dispose() {
-    _name.dispose();
+    _title.dispose();
     _location.dispose();
     _tags.dispose();
     _label.dispose();
@@ -39,12 +40,15 @@ class _CreateEventContentState extends State<CreateEventContent> {
     _comments.dispose();
     _quantityOfBookletsToPrint.dispose();
     _addGuest.dispose();
+    _time.dispose();
+    _date.dispose();
+    _pieces.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return  Material(
+    return Material(
       color: gold,
       child: SingleChildScrollView(
         child: Container(
@@ -55,18 +59,57 @@ class _CreateEventContentState extends State<CreateEventContent> {
               const Gap(gapTextFieldSeparatorImage),
               TextFieldProfileWidget(
                 isAddable: true,
-                inputText: _name,
-                headerText: nameItemHeader,
+                inputText: _title,
+                headerText: titleHeader,
               ),
               const Gap(gapTextFieldSeparator),
-              TagFormWidget(textInput: _tags, header: tagsItemHeader),
+              TextFieldProfileWidget(
+                isAddable: true,
+                inputText: _comments,
+                headerText: commentText,
+              ),
               const Gap(gapTextFieldSeparator),
-              TagFormWidget(textInput: _label, header: labelItemHeader),
+              TextFieldProfileWidget(
+                isAddable: true,
+                inputText: _time,
+                headerText: timeHeaderText,
+              ),
+              const Gap(gapTextFieldSeparator),
+              TextFieldProfileWidget(
+                isAddable: true,
+                inputText: _location,
+                headerText: locationHeaderText,
+              ),
+              const Gap(gapTextFieldSeparator),
+              TextFieldProfileWidget(
+                isAddable: true,
+                inputText: _quantityOfBookletsToPrint,
+                headerText: quantityOfBookletsToPrintHeader,
+              ),
               const Gap(gapTextFieldSeparator),
               TextFieldProfileWidget(
                 isAddable: true,
                 inputText: _color,
                 headerText: colorHeader,
+              ),
+              const Gap(gapTextFieldSeparator),
+              TagFormWidget(textInput: _addGuest, header: addGuestHeaderText),
+              const Gap(gapTextFieldSeparator),
+              TextFieldProfileWidget(
+                isAddable: true,
+                inputText: _date,
+                headerText: dateHeaderText,
+                isDatePicker: true,
+              ),
+              const Gap(gapTextFieldSeparator),
+              TagFormWidget(textInput: _label, header: labelItemHeader),
+              const Gap(gapTextFieldSeparator),
+              TagFormWidget(textInput: _tags, header: tagsItemHeader),
+              const Gap(gapTextFieldSeparator),
+              TextFieldProfileWidget(
+                isAddable: true,
+                inputText: _pieces,
+                headerText: addPiecesHeaderText,
               ),
               const Gap(gapTextFieldSeparator),
               TextFieldProfileWidget(
@@ -81,9 +124,9 @@ class _CreateEventContentState extends State<CreateEventContent> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  const Text(cancelText),
-                  const Gap(gapFooterProfile),
                   UniversalButton(text: saveText, function: () {}),
+                  const Gap(gapFooterProfile),
+                  UniversalButton(text: saveAndSendText, function: () {}),
                 ],
               ),
             ],

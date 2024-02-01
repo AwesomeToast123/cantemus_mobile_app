@@ -8,6 +8,8 @@ class TextFieldProfileWidget extends StatefulWidget {
     required this.isAddable,
     required this.inputText,
     required this.headerText,
+    this.isNumerical = false,
+    this.isDatePicker = false,
     this.width,
     this.height = searchBarHeight,
     this.maxLines = 1,
@@ -22,6 +24,8 @@ class TextFieldProfileWidget extends StatefulWidget {
   final int minLines;
   final double? width;
   final double? height;
+  final bool isNumerical;
+  final bool isDatePicker;
 
   @override
   State<TextFieldProfileWidget> createState() => _TextFieldProfileWidgetState();
@@ -40,13 +44,18 @@ class _TextFieldProfileWidgetState extends State<TextFieldProfileWidget> {
           widget.headerText,
           style: const TextStyle(
             color: charcoal,
-            fontSize: 16,
+            fontSize: createEventFontSize,
           ),
         ),
         SizedBox(
           height: widget.height,
           child: TextField(
-            keyboardType: TextInputType.multiline,
+            onTap: () {
+              widget.isDatePicker == true ? _selectDate() : () {};
+            },
+            keyboardType: widget.isNumerical
+                ? TextInputType.number
+                : TextInputType.multiline,
             textInputAction: TextInputAction.newline,
             maxLines: widget.maxLines,
             minLines: widget.minLines,
@@ -80,5 +89,20 @@ class _TextFieldProfileWidgetState extends State<TextFieldProfileWidget> {
         )
       ],
     );
+  }
+
+  Future<void> _selectDate() async {
+    DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(firstDatePlaceHolder),
+      lastDate: DateTime(lastDatePlaceHolder),
+    );
+
+    if (picked != null) {
+      setState(() {
+        widget.inputText.text = picked.toString().split(" ")[0];
+      });
+    }
   }
 }
