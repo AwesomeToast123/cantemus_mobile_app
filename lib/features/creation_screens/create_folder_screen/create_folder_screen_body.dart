@@ -12,6 +12,7 @@ class CreateFolderBody extends StatelessWidget {
     return Scaffold(
       backgroundColor: gold,
       appBar: AppBar(
+        scrolledUnderElevation: shadowElevationValue,
         iconTheme: const IconThemeData(color: grey),
         backgroundColor: gold,
         title: const Text(

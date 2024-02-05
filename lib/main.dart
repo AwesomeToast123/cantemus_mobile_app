@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:opalit_mobile/features/signin_screen.dart';
+import 'package:opalit_mobile/features/authentication_screens/signin_screen.dart';
 import 'package:opalit_mobile/misc/themes.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
 }
 
@@ -11,10 +12,17 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
+      theme: Theme.of(context).copyWith(
+        colorScheme: const ColorScheme.light(
+          background: brown,
+          primary: brown,
+          onPrimary: white,
+          onSurface: brown,
+        ),
+      ),
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
-      home: SignInScreen(),
+      home: const SignInScreen(),
     );
   }
 }
