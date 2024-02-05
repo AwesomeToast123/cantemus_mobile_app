@@ -1,16 +1,53 @@
 # Cantemus-mobile-app
 
-A new Flutter project.
+Introducing Cantemus the app that helps choirs plan, practice and create pieces through 
+communication of other choirs and manipulation of music pieces and more.
 
-## Getting Started
+With this app you can:
 
-This project is a starting point for a Flutter application.
+A) Create Chatrooms
 
-A few resources to get you started if this is your first Flutter project:
+B) Share music pieces
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+C) Create Profiles
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+D) Keep track of events and pieces
+
+## Installation 
+
+Before you can run the app you will need to download the flutter sdk in the link below
+
+https://docs.flutter.dev/get-started/install 
+choose the appropriate OS and follow installation instructions 
+
+once installed locate the project folder through your terminal get in there and type "flutter run" make sure your connected to a device(phone preferrably) or emulator.
+Alternatively you can type "flutter run opalit_mobile" in the terminal.
+
+To ensure the installation went well type "flutter --version" to check if the sdk is installed properly
+
+Finally, install the following packages below or type "flutter pub get" 
+
+Good job youre all set :) ! 
+
+## Packages Used
+
+font_awesome_flutter - https://pub.dev/packages/font_awesome_flutter/install
+
+gap - https://pub.dev/packages/gap/install
+
+image_picker - https://pub.dev/packages/image_picker/install
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
