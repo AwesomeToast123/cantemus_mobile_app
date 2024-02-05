@@ -84,6 +84,16 @@ const addGuestHeaderText = "Add Guest";
 const addPiecesHeaderText = "Add Pieces";
 const createEventText = "Create Event";
 const saveAndSendText = "Save and send";
+const backToEditingText = "Back to Editing";
+const sendText = "Send";
+const guestListText = "Guest List";
+const biographyText = "Biography";
+const tagTextPlaceHolder = "Church";
+const commentPlaceHolder =
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras et enim pellentesque mauris blandit mattis.";
+const pieceDescriptionPlaceHolder = "Lorem ipsum dolor sit amet";
+const imagePlaceHolder =
+    "https://images.locationscout.net/2023/02/sydney-opera-house-main-auditorium-australia-k1ba.jpg?h=1100&q=83";
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -201,6 +211,7 @@ const double gapFooterProfile = 10;
 const double gapPeopleWithAccess = 10;
 const double gapTagFormWidget = 5;
 const double gapImagePicker = 10;
+const double eventDetailGap = 5;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -266,3 +277,28 @@ const double createEventFontSize = 16;
 
 //theme
 const double shadowElevationValue = 0.0;
+
+//Event Guest List
+const double paddingGuestListCard = 20;
+
+//Event Detail Header
+const double fontSizeBiography = 15;
+const double paddingBiography = 15;
+const double paddingBiographyLeft = 5;
+const double titleHeaderEventDetail = 32;
+const double tagChipWidth = 80;
+const double tagChipHeight = 30;
+const double circularRadiusTagChip = 5;
+const double paddingTitleRight = 150;
+const double imageHeight = 180;
+const double radiusCircularImageDetail = 10;
+
+//Event comment card
+const double paddingCommentCard = 20;
+const double commentFontSize = 15;
+const double commentHeight = 100;
+
+//Event Pieces
+const double fontSizeDescriptionPiece = 15;
+const double fontSizeNamePiece = 15;
+const double circularRadiusPiece = 30;

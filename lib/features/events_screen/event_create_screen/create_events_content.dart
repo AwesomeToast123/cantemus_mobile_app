@@ -124,7 +124,10 @@ class _CreateEventContentState extends State<CreateEventContent> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  UniversalButton(text: saveText, function: () {}),
+                  UniversalButton(
+                      text: saveText,
+                      function: () => _dialogBuilder(context,
+                          "Would you like to send an invitation to selected guest?")),
                   const Gap(gapFooterProfile),
                   UniversalButton(text: saveAndSendText, function: () {}),
                 ],
@@ -133,6 +136,43 @@ class _CreateEventContentState extends State<CreateEventContent> {
           ),
         ),
       ),
+    );
+  }
+
+  Future<void> _dialogBuilder(BuildContext context, String title) {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: white,
+          surfaceTintColor: Colors.transparent,
+          content: Text(
+            title,
+            style: const TextStyle(
+              color: boldGray,
+            ),
+          ),
+          actions: <Widget>[
+            GestureDetector(
+              onTap: () {},
+              child: const Text(
+                backToEditingText,
+                style: TextStyle(color: boldGray),
+              ),
+            ),
+            GestureDetector(
+              onTap: () {},
+              child: const Text(
+                sendText,
+                style: TextStyle(
+                  color: brown,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }
