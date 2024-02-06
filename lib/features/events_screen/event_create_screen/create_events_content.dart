@@ -126,8 +126,8 @@ class _CreateEventContentState extends State<CreateEventContent> {
                 children: [
                   UniversalButton(
                       text: saveText,
-                      function: () => _dialogBuilder(context,
-                          "Would you like to send an invitation to selected guest?")),
+                      function: () =>
+                          _dialogBuilder(context, dialogCreateEventText)),
                   const Gap(gapFooterProfile),
                   UniversalButton(text: saveAndSendText, function: () {}),
                 ],
@@ -146,29 +146,45 @@ class _CreateEventContentState extends State<CreateEventContent> {
         return AlertDialog(
           backgroundColor: white,
           surfaceTintColor: Colors.transparent,
-          content: Text(
-            title,
-            style: const TextStyle(
-              color: boldGray,
+          content: Container(
+            padding: const EdgeInsets.all(paddingCreateEvents),
+            decoration: const BoxDecoration(
+                borderRadius: BorderRadius.all(
+                    Radius.circular(radiusCircularCreateEvents))),
+            height: heightDialogCreateEvents,
+            child: Text(
+              title,
+              style: const TextStyle(
+                color: boldGray,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
           actions: <Widget>[
-            GestureDetector(
-              onTap: () {},
-              child: const Text(
-                backToEditingText,
-                style: TextStyle(color: boldGray),
-              ),
-            ),
-            GestureDetector(
-              onTap: () {},
-              child: const Text(
-                sendText,
-                style: TextStyle(
-                  color: brown,
-                  fontWeight: FontWeight.bold,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                GestureDetector(
+                  onTap: () => Navigator.pop(context),
+                  child: const Text(
+                    backToEditingText,
+                    style: TextStyle(
+                      color: boldGray,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
-              ),
+                GestureDetector(
+                  onTap: () {},
+                  child: const Text(
+                    sendText,
+                    style: TextStyle(
+                      color: brown,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         );

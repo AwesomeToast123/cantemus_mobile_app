@@ -23,27 +23,34 @@ class EventGuestList extends StatelessWidget {
     return Column(
       children: [
         EventHeaderCard(title: headerTitle),
-        const Padding(
-          padding: EdgeInsets.all(paddingGuestListCard),
-          child: Row(
-            children: [
-              CircleAvatar(backgroundColor: brown),
-              Gap(gapFavoriteCardSeparator),
-              SizedBox(
-                width: sizedBoxWidth,
-                child: Text(
-                  upcomingEventNamePlaceHolder,
-                  style: TextStyle(
-                    fontSize: eventNameFont,
-                    color: grey,
-                    fontWeight: FontWeight.bold,
-                  ),
+        Expanded(
+          child: ListView.builder(
+            itemCount: itemCountHolder,
+            itemBuilder: (context, index) {
+              return Container(
+                decoration: const BoxDecoration(color: white),
+                padding: const EdgeInsets.all(paddingGuestListCard),
+                child: const Row(
+                  children: [
+                    CircleAvatar(backgroundColor: brown),
+                    Gap(gapFavoriteCardSeparator),
+                    SizedBox(
+                      width: sizedBoxWidth,
+                      child: Text(
+                        upcomingEventNamePlaceHolder,
+                        style: TextStyle(
+                          fontSize: eventNameFont,
+                          color: grey,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-            ],
+              );
+            },
           ),
         ),
-        const Divider(color: formGrey),
       ],
     );
   }

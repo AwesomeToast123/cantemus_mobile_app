@@ -38,7 +38,7 @@ class _EventDetailBodyState extends State<EventDetailBody> {
         iconTheme: const IconThemeData(color: grey),
         backgroundColor: gold,
         title: const Text(
-          createEventText,
+          eventsHeaderText,
           style: TextStyle(
             color: grey,
             fontSize: fontSizeHeader,

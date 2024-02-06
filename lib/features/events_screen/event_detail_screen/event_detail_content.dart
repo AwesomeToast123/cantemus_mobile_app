@@ -30,9 +30,7 @@ class EventDetailContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: gold,
-      ),
+      decoration: const BoxDecoration(color: gold),
       padding: const EdgeInsets.all(paddingHomeScreen),
       child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
@@ -44,19 +42,27 @@ class EventDetailContent extends StatelessWidget {
               title: title,
             ),
             const Gap(gapBetweenHomeScreenWidget),
-            EventPieces(
-              title: title,
-              description: description,
-              image: image,
+            SizedBox(
+              height: eventPieceHeightSizedBox,
+              width: eventGuestWidthSizedBox,
+              child: EventPieces(
+                title: title,
+                description: description,
+                image: image,
+              ),
             ),
             const Gap(gapBetweenHomeScreenWidget),
             EventCommentCard(comment: comment, headerTitle: commentText),
             const Gap(gapBetweenHomeScreenWidget),
-            EventGuestList(
-              title: title,
-              headerTitle: guestListText,
-              description: description,
-              image: image,
+            SizedBox(
+              height: eventGuestHeightSizedBox,
+              width: eventGuestWidthSizedBox,
+              child: EventGuestList(
+                title: title,
+                headerTitle: guestListText,
+                description: description,
+                image: image,
+              ),
             ),
           ],
         ),

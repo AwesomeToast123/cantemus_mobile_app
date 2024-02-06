@@ -94,6 +94,8 @@ const commentPlaceHolder =
 const pieceDescriptionPlaceHolder = "Lorem ipsum dolor sit amet";
 const imagePlaceHolder =
     "https://images.locationscout.net/2023/02/sydney-opera-house-main-auditorium-australia-k1ba.jpg?h=1100&q=83";
+const dialogCreateEventText =
+    "Would you like to send an invitation to selected guest?";
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -212,6 +214,7 @@ const double gapPeopleWithAccess = 10;
 const double gapTagFormWidget = 5;
 const double gapImagePicker = 10;
 const double eventDetailGap = 5;
+const double eventTagChipGap = 10;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -289,9 +292,12 @@ const double titleHeaderEventDetail = 32;
 const double tagChipWidth = 80;
 const double tagChipHeight = 30;
 const double circularRadiusTagChip = 5;
-const double paddingTitleRight = 150;
+const double paddingTitleRight = 170;
 const double imageHeight = 180;
 const double radiusCircularImageDetail = 10;
+const double eventPieceHeightSizedBox = 150;
+const double eventGuestHeightSizedBox = 200;
+const double eventGuestWidthSizedBox = 400;
 
 //Event comment card
 const double paddingCommentCard = 20;
@@ -302,3 +308,14 @@ const double commentHeight = 100;
 const double fontSizeDescriptionPiece = 15;
 const double fontSizeNamePiece = 15;
 const double circularRadiusPiece = 30;
+
+//Event Tag Chip
+const double paddingTagChip = 10;
+
+//universal
+const int itemCountHolder = 2;
+
+//Alert Dialog create Events
+const double paddingCreateEvents = 10;
+const double radiusCircularCreateEvents = 5;
+const double heightDialogCreateEvents = 70;

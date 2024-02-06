@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:opalit_mobile/misc/constants.dart';
 import 'package:opalit_mobile/misc/themes.dart';
+import 'package:opalit_mobile/widgets/event_widget/event_detail_widget/event_tag_chip.dart';
 
 class EventDetailHeader extends StatelessWidget {
   const EventDetailHeader({
@@ -47,26 +48,7 @@ class EventDetailHeader extends StatelessWidget {
                   fontSize: titleHeaderEventDetail,
                 ),
               ),
-              Container(
-                width: tagChipWidth,
-                height: tagChipHeight,
-                decoration: const BoxDecoration(
-                  borderRadius:
-                      BorderRadius.all(Radius.circular(circularRadiusTagChip)),
-                  color: brown,
-                ),
-                child: const FittedBox(
-                  alignment: Alignment.center,
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    tagTextPlaceHolder,
-                    style: TextStyle(
-                      color: white,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
+              const EventTagChip(tagName: tagTextPlaceHolder),
             ],
           ),
         ),
