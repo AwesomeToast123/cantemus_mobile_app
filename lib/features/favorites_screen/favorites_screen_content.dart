@@ -27,6 +27,7 @@ class _FavoritesScreenContentState extends State<FavoritesScreenContent> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
+        height: MediaQuery.of(context).size.height,
         decoration: const BoxDecoration(color: gold),
         padding: const EdgeInsets.all(paddingHomeScreen),
         child: SingleChildScrollView(
@@ -40,7 +41,7 @@ class _FavoritesScreenContentState extends State<FavoritesScreenContent> {
                 decoration: const BoxDecoration(
                   color: white,
                   borderRadius:
-                      BorderRadius.all(Radius.circular(radiusCardFavorite)),
+                  BorderRadius.all(Radius.circular(radiusCardFavorite)),
                 ),
                 child: const Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -79,7 +80,6 @@ class _FavoritesScreenContentState extends State<FavoritesScreenContent> {
             builder: (context) => const CreateFolderScreen(),
           ),
         ),
-        foregroundColor: white,
         backgroundColor: brown,
         child: const Icon(FontAwesomeIcons.squarePlus),
       ),

@@ -15,6 +15,7 @@ class SharedScreenContent extends StatefulWidget {
 
 class _SharedScreenContentState extends State<SharedScreenContent> {
   TextEditingController sharedSearch = TextEditingController();
+
   @override
   void dispose() {
     sharedSearch.dispose();
@@ -25,6 +26,7 @@ class _SharedScreenContentState extends State<SharedScreenContent> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
+        height: MediaQuery.of(context).size.height,
         decoration: const BoxDecoration(color: gold),
         padding: const EdgeInsets.all(paddingHomeScreen),
         child: SingleChildScrollView(
@@ -38,7 +40,7 @@ class _SharedScreenContentState extends State<SharedScreenContent> {
                 decoration: const BoxDecoration(
                   color: white,
                   borderRadius:
-                      BorderRadius.all(Radius.circular(radiusCardFavorite)),
+                  BorderRadius.all(Radius.circular(radiusCardFavorite)),
                 ),
                 child: const Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
