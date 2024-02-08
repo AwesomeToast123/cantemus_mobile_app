@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:gap/gap.dart';
 import 'package:opalit_mobile/misc/constants.dart';
 import 'package:opalit_mobile/misc/themes.dart';
+import 'package:opalit_mobile/widgets/universal_widgets/filter_button.dart';
+import 'package:opalit_mobile/widgets/universal_widgets/sort_button.dart';
 
 class SearchBarWidget extends StatefulWidget {
   const SearchBarWidget({
@@ -20,40 +23,66 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: searchBarHeight,
-      child: TextField(
-        controller: widget.searchText,
-        onChanged: (text) {
-          setState(() => text.isEmpty ? empty = true : empty = false);
-        },
-        decoration: InputDecoration(
-          filled: true,
-          fillColor: white,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(radiusOfSearchBar),
-            borderSide: BorderSide.none,
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.end,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        SizedBox(
+          height: searchBarHeight,
+          child: TextField(
+            controller: widget.searchText,
+            onChanged: (text) {
+              setState(() => text.isEmpty ? empty = true : empty = false);
+            },
+            decoration: InputDecoration(
+              filled: true,
+              fillColor: white,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(radiusOfSearchBar),
+                borderSide: BorderSide.none,
+              ),
+              hintStyle: const TextStyle(color: grey),
+              prefixIcon: const Icon(
+                FontAwesomeIcons.magnifyingGlass,
+                color: brown,
+              ),
+              suffixIcon: empty
+                  ? null
+                  : IconButton(
+                      onPressed: () => setState(() {
+                        widget.searchText.clear();
+                        empty = true;
+                      }),
+                      icon: const Icon(
+                        FontAwesomeIcons.solidCircleXmark,
+                        color: brown,
+                      ),
+                    ),
+              prefixIconColor: brown,
+            ),
           ),
-          hintStyle: const TextStyle(color: grey),
-          prefixIcon: const Icon(
-            FontAwesomeIcons.magnifyingGlass,
+        ),
+        const Gap(gapSearchBarBetweenFilter),
+        const Text(
+          filterOrSortByText,
+          style: TextStyle(
+            fontSize: fontSizeFilterOrSort,
+            fontStyle: FontStyle.italic,
+            fontWeight: FontWeight.w300,
             color: brown,
           ),
-          suffixIcon: empty
-              ? null
-              : IconButton(
-                  onPressed: () => setState(() {
-                    widget.searchText.clear();
-                    empty = true;
-                  }),
-                  icon: const Icon(
-                    FontAwesomeIcons.solidCircleXmark,
-                    color: brown,
-                  ),
-                ),
-          prefixIconColor: brown,
         ),
-      ),
+        const Gap(gapFilterAndButton),
+        const Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            FilterButton(),
+            Gap(gapFilterButtonSeparator),
+            SortButton(),
+          ],
+        )
+      ],
     );
   }
 }

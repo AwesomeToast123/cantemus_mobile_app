@@ -96,6 +96,9 @@ const imagePlaceHolder =
     "https://images.locationscout.net/2023/02/sydney-opera-house-main-auditorium-australia-k1ba.jpg?h=1100&q=83";
 const dialogCreateEventText =
     "Would you like to send an invitation to selected guest?";
+const filterOrSortByText = "Filter or Sort by";
+const filterByText = 'filter by';
+const sortByText = 'sort by';
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -105,6 +108,7 @@ const double textAreaHeightProfile = 100;
 //Search bar widget
 const double searchBarHeight = 38;
 const double radiusOfSearchBar = 10;
+const double fontSizeFilterOrSort = 15;
 
 //Empty Items widget
 const double fontSizeNoItems = 20;
@@ -215,6 +219,9 @@ const double gapTagFormWidget = 5;
 const double gapImagePicker = 10;
 const double eventDetailGap = 5;
 const double eventTagChipGap = 10;
+const double gapSearchBarBetweenFilter = 10;
+const double gapFilterAndButton = 5;
+const double gapFilterButtonSeparator = 10;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -319,3 +326,11 @@ const int itemCountHolder = 2;
 const double paddingCreateEvents = 10;
 const double radiusCircularCreateEvents = 5;
 const double heightDialogCreateEvents = 70;
+
+//filter and sort button widget
+const double filterButtonWidth = 100;
+const double filterButtonHeight = 30;
+const double fontSizeFilterButton = 15;
+const double fontSizeFilterButtonItem = 15;
+const double radiusFilterButton = 15;
+const double paddingFilterButton = 5;

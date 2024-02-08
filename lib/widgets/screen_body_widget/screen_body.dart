@@ -42,6 +42,7 @@ class _ScreenBodyState extends State<ScreenBody> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        scrolledUnderElevation: elevationShadowButton,
         backgroundColor: gold,
         automaticallyImplyLeading: false,
         title: Text(
