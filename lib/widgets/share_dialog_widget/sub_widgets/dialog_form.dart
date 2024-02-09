@@ -32,7 +32,12 @@ class _DialogFormState extends State<DialogForm> {
             setState(() => text.isEmpty ? empty = true : empty = false);
           },
           decoration: InputDecoration(
-            contentPadding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 10.0),
+            contentPadding: const EdgeInsets.fromLTRB(
+              leftPaddingDialogForm,
+              topPaddingDialogForm,
+              rightPaddingDialogForm,
+              bottomPaddingDialogForm,
+            ),
             hintText: addPeopleOrGroups,
             enabledBorder: OutlineInputBorder(
               borderSide:
@@ -66,7 +71,7 @@ class _DialogFormState extends State<DialogForm> {
                       FontAwesomeIcons.solidCircleXmark,
                       color: brown,
                     ),
-            ),
+                  ),
           ),
         ),
       ),

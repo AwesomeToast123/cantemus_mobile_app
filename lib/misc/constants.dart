@@ -334,3 +334,9 @@ const double fontSizeFilterButton = 15;
 const double fontSizeFilterButtonItem = 15;
 const double radiusFilterButton = 15;
 const double paddingFilterButton = 5;
+
+//Dialog Form Widget
+const double leftPaddingDialogForm = 20.0;
+const double topPaddingDialogForm = 10.0;
+const double rightPaddingDialogForm = 20.0;
+const double bottomPaddingDialogForm = 10.0;
