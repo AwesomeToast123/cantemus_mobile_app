@@ -68,6 +68,7 @@ const labelItemHeader = "Label";
 const descriptionHeader = "Description";
 const colorHeader = "Color";
 const createFolderAppBar = "Create Folder";
+const createPieceAppBar = "Create Piece";
 const titleHeader = "Title";
 const lyricistsHeader = "Lyricists";
 const composerHeader = "Composer";
@@ -178,6 +179,7 @@ const double elevationShadowForm = 5;
 const double elevationShadowButton = 6;
 const int flexRadioButton = 2;
 const int flexForgotPassword = 1;
+const double overlayOpacity = 0;
 
 //Text Fonts
 const double titleFont = 70;
@@ -340,3 +342,6 @@ const double leftPaddingDialogForm = 20.0;
 const double topPaddingDialogForm = 10.0;
 const double rightPaddingDialogForm = 20.0;
 const double bottomPaddingDialogForm = 10.0;
+
+//SpeeDial Floating Action Button
+const double radiusFloatingButton = 10;

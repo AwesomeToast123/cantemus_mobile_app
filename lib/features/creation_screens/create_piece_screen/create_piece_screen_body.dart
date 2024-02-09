@@ -15,7 +15,7 @@ class CreatePieceBody extends StatelessWidget {
         iconTheme: const IconThemeData(color: grey),
         backgroundColor: gold,
         title: const Text(
-          createFolderAppBar,
+          createPieceAppBar,
           style: TextStyle(
             color: grey,
             fontSize: fontSizeHeader,
