@@ -27,7 +27,7 @@ To ensure the installation went well type "flutter --version" to check if the sd
 
 Finally, install the following packages below or type "flutter pub get" 
 
-Good job youre all set :) ! 
+Good job you're all set :) ! 
 
 ## Packages Used
 
