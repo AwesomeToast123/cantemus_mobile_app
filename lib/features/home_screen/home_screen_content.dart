@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/misc/themes.dart';
-import 'package:opalit_mobile/widgets/home_widgets/archived_items_widget.dart';
-import 'package:opalit_mobile/widgets/home_widgets/my_items_widget.dart';
-import 'package:opalit_mobile/widgets/event_widget/todays_event_widget.dart';
-import 'package:opalit_mobile/widgets/event_widget/upcoming_events_widget.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/widgets/home_widgets/archived_items_widget.dart';
+import 'package:cantemus_mobile/widgets/home_widgets/my_items_widget.dart';
+import 'package:cantemus_mobile/widgets/event_widget/todays_event_widget.dart';
+import 'package:cantemus_mobile/widgets/event_widget/upcoming_events_widget.dart';
 
 class HomeScreenContent extends StatefulWidget {
   const HomeScreenContent({super.key});

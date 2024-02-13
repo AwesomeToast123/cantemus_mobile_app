@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:opalit_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
+
+/* shelved for now */
 
 class ChatRoomListContent extends StatefulWidget {
   const ChatRoomListContent({super.key});
@@ -12,9 +14,7 @@ class _ChatRoomListContentState extends State<ChatRoomListContent> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: brown,
-      ),
+      decoration: const BoxDecoration(color: brown),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:opalit_mobile/features/events_screen/event_detail_screen/event_detail_screen.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/features/events_screen/event_detail_screen/event_detail_screen.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
 
 class UpcomingEventsCardDisplay extends StatefulWidget {
   const UpcomingEventsCardDisplay({super.key});

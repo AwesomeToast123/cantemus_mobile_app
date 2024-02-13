@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:opalit_mobile/features/authentication_screens/forgot_password_screen.dart';
-import 'package:opalit_mobile/features/home_screen/home_screen.dart';
-import 'package:opalit_mobile/features/home_screen/home_screen_content.dart';
-import 'package:opalit_mobile/features/authentication_screens/signup_screen.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/misc/themes.dart';
-import 'package:opalit_mobile/widgets/authentication_widgets/auth_button.dart';
-import 'package:opalit_mobile/widgets/authentication_widgets/signin_radio_button.dart';
-import 'package:opalit_mobile/widgets/authentication_widgets/text_field_auth_widget.dart';
-import 'package:opalit_mobile/widgets/screen_body.dart';
+import 'package:cantemus_mobile/features/authentication_screens/forgot_password_screen.dart';
+import 'package:cantemus_mobile/features/authentication_screens/signup_screen.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/widgets/authentication_widgets/auth_button.dart';
+import 'package:cantemus_mobile/widgets/authentication_widgets/signin_radio_button.dart';
+import 'package:cantemus_mobile/widgets/authentication_widgets/text_field_auth_widget.dart';
+import 'package:cantemus_mobile/widgets/screen_body_widget/screen_body.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -93,7 +91,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   children: [
                     Expanded(
                       flex: flexRadioButton,
-                      child: RadioButtonWidget(),
+                      child: RadioButtonWidget(text: rememberMe),
                     ),
                     Expanded(
                       flex: flexForgotPassword,

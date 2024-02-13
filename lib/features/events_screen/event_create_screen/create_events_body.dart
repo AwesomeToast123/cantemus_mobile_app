@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:opalit_mobile/features/events_screen/event_create_screen/create_events_content.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/features/events_screen/event_create_screen/create_events_content.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
 
 class CreateEventsBody extends StatelessWidget {
   const CreateEventsBody({super.key});
@@ -24,14 +24,6 @@ class CreateEventsBody extends StatelessWidget {
           ),
         ),
         actions: const [
-          Padding(
-            padding: EdgeInsets.only(right: paddingValueSeperate),
-            child: Icon(
-              FontAwesomeIcons.magnifyingGlass,
-              color: brown,
-              size: iconSizeAppBar,
-            ),
-          ),
           Padding(
             padding: EdgeInsets.only(right: paddingValueSeperate),
             child: Icon(

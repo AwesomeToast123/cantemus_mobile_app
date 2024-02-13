@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:opalit_mobile/features/events_screen/event_list_screen/events_list_screen.dart';
-import 'package:opalit_mobile/features/favorites_screen/favorites_screen.dart';
-import 'package:opalit_mobile/features/home_screen/home_screen_content.dart';
-import 'package:opalit_mobile/features/profile_screen/profile_screen.dart';
-import 'package:opalit_mobile/features/shared_screen/shared_screen.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/features/chat_room_screens/chat_room_list/chat_room_list.dart';
+import 'package:cantemus_mobile/features/events_screen/event_list_screen/events_list_screen.dart';
+import 'package:cantemus_mobile/features/favorites_screen/favorites_screen.dart';
+import 'package:cantemus_mobile/features/home_screen/home_screen_content.dart';
+import 'package:cantemus_mobile/features/profile_screen/profile_screen.dart';
+import 'package:cantemus_mobile/features/shared_screen/shared_screen.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
 
 class ScreenBody extends StatefulWidget {
   const ScreenBody({
@@ -54,20 +55,18 @@ class _ScreenBodyState extends State<ScreenBody> {
           ),
         ),
         actions: [
-          const Padding(
-            padding: EdgeInsets.only(right: paddingValueSeperate),
-            child: Icon(
-              FontAwesomeIcons.magnifyingGlass,
-              color: brown,
-              size: iconSizeAppBar,
-            ),
-          ),
-          const Padding(
-            padding: EdgeInsets.only(right: paddingValueSeperate),
-            child: Icon(
-              FontAwesomeIcons.rocketchat,
-              color: brown,
-              size: iconSizeAppBar,
+          Padding(
+            padding: const EdgeInsets.only(right: paddingValueSeperate),
+            child: IconButton(
+              icon: const Icon(
+                FontAwesomeIcons.rocketchat,
+                color: brown,
+                size: iconSizeAppBar,
+              ),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const ChatRoomList()),
+              ),
             ),
           ),
           Padding(

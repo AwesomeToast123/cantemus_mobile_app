@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/misc/themes.dart';
-import 'package:opalit_mobile/widgets/bottom_nav_widgets/favorite_item_card.dart';
-import 'package:opalit_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/widgets/bottom_nav_widgets/favorite_item_card.dart';
+import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
 
 class MyItemsContent extends StatefulWidget {
   const MyItemsContent({super.key});
-  
+
   @override
   State<MyItemsContent> createState() => _MyItemsContentState();
 }

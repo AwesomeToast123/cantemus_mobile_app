@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:opalit_mobile/features/events_screen/event_detail_screen/event_detail_body.dart';
+import 'package:cantemus_mobile/features/events_screen/event_detail_screen/event_detail_body.dart';
 
 class EventDetailScreen extends StatelessWidget {
   const EventDetailScreen({

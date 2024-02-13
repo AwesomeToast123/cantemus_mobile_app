@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:opalit_mobile/features/events_screen/event_detail_screen/event_detail_content.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/features/events_screen/event_detail_screen/event_detail_content.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
 
 class EventDetailBody extends StatefulWidget {
   const EventDetailBody({

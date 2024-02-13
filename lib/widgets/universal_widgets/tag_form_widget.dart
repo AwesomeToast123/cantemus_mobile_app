@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:material_tag_editor/tag_editor.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/misc/themes.dart';
-import 'package:opalit_mobile/widgets/universal_widgets/tag_chip_widget.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/tag_chip_widget.dart';
 
 class TagFormWidget extends StatefulWidget {
   const TagFormWidget({

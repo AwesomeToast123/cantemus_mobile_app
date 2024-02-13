@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/misc/themes.dart';
-import 'package:opalit_mobile/widgets/event_widget/event_detail_widget/event_detail_header_card.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/widgets/event_widget/event_detail_widget/event_detail_header_card.dart';
 
 class EventGuestList extends StatelessWidget {
   const EventGuestList({

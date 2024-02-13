@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:opalit_mobile/features/events_screen/event_list_screen/events_list_screen.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/widgets/home_widgets/sub_widgets/header_card.dart';
-import 'package:opalit_mobile/widgets/event_widget/sub_widgets/upcoming_events_card_display.dart';
+import 'package:cantemus_mobile/features/events_screen/event_list_screen/events_list_screen.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/widgets/home_widgets/sub_widgets/header_card.dart';
+import 'package:cantemus_mobile/widgets/event_widget/sub_widgets/upcoming_events_card_display.dart';
 
 class EventHistoryWidgets extends StatefulWidget {
   const EventHistoryWidgets({super.key});

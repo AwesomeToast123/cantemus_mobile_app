@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/misc/themes.dart';
-import 'package:opalit_mobile/widgets/universal_widgets/filter_button.dart';
-import 'package:opalit_mobile/widgets/universal_widgets/sort_button.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/filter_button.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/sort_button.dart';
 
 class SearchBarWidget extends StatefulWidget {
   const SearchBarWidget({

@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
 
 class RadioButtonWidget extends StatefulWidget {
   RadioButtonWidget({
     this.isChecked = false,
+    required this.text,
     super.key,
   });
 
   bool isChecked;
+  final String text;
 
   @override
   State<RadioButtonWidget> createState() => _RadioButtonWidgetState();
@@ -20,9 +22,9 @@ class _RadioButtonWidgetState extends State<RadioButtonWidget> {
     return ListTileTheme(
       horizontalTitleGap: horizontalTitleGapValue,
       child: CheckboxListTile(
-        title: const Text(
-          rememberMe,
-          style: TextStyle(
+        title: Text(
+          widget.text,
+          style: const TextStyle(
             fontSize: rememberMeFont,
             color: brown,
           ),

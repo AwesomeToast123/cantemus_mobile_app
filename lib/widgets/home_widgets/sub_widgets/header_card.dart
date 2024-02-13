@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
 
 class HeaderCardWidget extends StatelessWidget {
   const HeaderCardWidget({
@@ -38,7 +38,7 @@ class HeaderCardWidget extends StatelessWidget {
           ),
           const Gap(gapHeaderCard),
           GestureDetector(
-            onTap: () {},
+            onTap: navigateScreen,
             child: const Text(
               viewMoreText,
               style: TextStyle(

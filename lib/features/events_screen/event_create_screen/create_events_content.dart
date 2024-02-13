@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/misc/themes.dart';
-import 'package:opalit_mobile/widgets/universal_widgets/image_picker_widget.dart';
-import 'package:opalit_mobile/widgets/universal_widgets/tag_form_widget.dart';
-import 'package:opalit_mobile/widgets/universal_widgets/text_field_widget.dart';
-import 'package:opalit_mobile/widgets/universal_widgets/universal_button_widget.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/image_picker_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/tag_form_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/text_field_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/universal_button_widget.dart';
 
 class CreateEventContent extends StatefulWidget {
   const CreateEventContent({super.key});

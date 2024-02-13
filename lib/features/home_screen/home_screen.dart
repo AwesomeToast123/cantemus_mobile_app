@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:opalit_mobile/features/home_screen/home_screen_content.dart';
+import 'package:cantemus_mobile/features/home_screen/home_screen_content.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});

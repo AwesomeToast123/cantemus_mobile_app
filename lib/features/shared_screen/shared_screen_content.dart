@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:opalit_mobile/features/creation_screens/create_folder_screen/create_folder_screen.dart';
-import 'package:opalit_mobile/features/creation_screens/create_piece_screen/create_piece.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/misc/themes.dart';
-import 'package:opalit_mobile/widgets/bottom_nav_widgets/favorite_item_card.dart';
-import 'package:opalit_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
+import 'package:cantemus_mobile/features/creation_screens/create_folder_screen/create_folder_screen.dart';
+import 'package:cantemus_mobile/features/creation_screens/create_piece_screen/create_piece.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/widgets/bottom_nav_widgets/favorite_item_card.dart';
+import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
 
 class SharedScreenContent extends StatefulWidget {
   const SharedScreenContent({super.key});

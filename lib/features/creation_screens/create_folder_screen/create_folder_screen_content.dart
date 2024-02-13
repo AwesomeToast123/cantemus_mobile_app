@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/widgets/universal_widgets/image_picker_widget.dart';
-import 'package:opalit_mobile/widgets/universal_widgets/tag_form_widget.dart';
-import 'package:opalit_mobile/widgets/universal_widgets/text_field_widget.dart';
-import 'package:opalit_mobile/widgets/universal_widgets/universal_button_widget.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/image_picker_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/tag_form_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/text_field_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/universal_button_widget.dart';
 
 class CreateFolderContent extends StatefulWidget {
   const CreateFolderContent({super.key});
@@ -22,7 +22,6 @@ class _CreateFolderContentState extends State<CreateFolderContent> {
 
   @override
   void dispose() {
-    // TODO: implement dispose
     _name.dispose();
     _tags.dispose();
     _label.dispose();

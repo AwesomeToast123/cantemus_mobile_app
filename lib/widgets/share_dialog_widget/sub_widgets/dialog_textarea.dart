@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/misc/themes.dart';
-import 'package:opalit_mobile/widgets/authentication_widgets/signin_radio_button.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/widgets/authentication_widgets/signin_radio_button.dart';
 
 class DialogTextArea extends StatefulWidget {
   const DialogTextArea({super.key});
@@ -24,9 +24,6 @@ class _DialogTextAreaState extends State<DialogTextArea> {
             style: TextStyle(color: boldGray, fontWeight: FontWeight.w500),
           ),
           const TextField(
-            style: TextStyle(
-              height: dialogHeightTextArea,
-            ),
             decoration: InputDecoration(
               enabledBorder: OutlineInputBorder(
                 borderSide: BorderSide(width: borderSideWidth, color: boldGray),
@@ -34,8 +31,8 @@ class _DialogTextAreaState extends State<DialogTextArea> {
             ),
             keyboardType: TextInputType.multiline,
             textInputAction: TextInputAction.newline,
-            minLines: minLines,
-            maxLines: maxLines,
+            minLines: minLinesDialog,
+            maxLines: maxLinesDialog,
           ),
           RadioButtonWidget(text: notifyPeopleText),
         ],

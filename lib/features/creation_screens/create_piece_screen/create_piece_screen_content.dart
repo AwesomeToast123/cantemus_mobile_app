@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/widgets/universal_widgets/image_picker_widget.dart';
-import 'package:opalit_mobile/widgets/universal_widgets/tag_form_widget.dart';
-import 'package:opalit_mobile/widgets/universal_widgets/text_field_widget.dart';
-import 'package:opalit_mobile/widgets/universal_widgets/universal_button_widget.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/image_picker_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/tag_form_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/text_field_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/universal_button_widget.dart';
 
 class CreatePieceContent extends StatefulWidget {
   const CreatePieceContent({super.key});
@@ -26,7 +26,6 @@ class _CreatePieceContentState extends State<CreatePieceContent> {
 
   @override
   void dispose() {
-    // TODO: implement dispose
     _color.dispose();
     _description.dispose();
     _label.dispose();

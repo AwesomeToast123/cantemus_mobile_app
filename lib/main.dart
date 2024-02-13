@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:opalit_mobile/features/authentication_screens/signin_screen.dart';
-import 'package:opalit_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/features/authentication_screens/signin_screen.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

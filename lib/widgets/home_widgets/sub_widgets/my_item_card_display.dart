@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
 
 class MyItemsCardDisplay extends StatefulWidget {
   const MyItemsCardDisplay({super.key});
@@ -27,9 +27,7 @@ class _MyItemsCardDisplayState extends State<MyItemsCardDisplay> {
               children: [
                 const Row(
                   children: [
-                    CircleAvatar(
-                      backgroundColor: brown,
-                    ),
+                    CircleAvatar(backgroundColor: brown),
                     Gap(gapFavoriteCardSeparator),
                     Column(
                       mainAxisAlignment: MainAxisAlignment.center,

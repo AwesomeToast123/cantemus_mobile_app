@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:opalit_mobile/misc/constants.dart';
-import 'package:opalit_mobile/misc/themes.dart';
-import 'package:opalit_mobile/widgets/share_dialog_widget/share_dialog_widget.dart';
-import 'package:opalit_mobile/widgets/share_dialog_widget/sub_widgets/dialog_footer.dart';
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/widgets/share_dialog_widget/share_dialog_widget.dart';
+import 'package:cantemus_mobile/widgets/share_dialog_widget/sub_widgets/dialog_footer.dart';
 
 class FavoriteItemCard extends StatefulWidget {
   const FavoriteItemCard({super.key});
@@ -70,7 +70,8 @@ class _FavoriteItemCardState extends State<FavoriteItemCard> {
                           ),
                         ),
                         IconButton(
-                          onPressed: () => _dialogBuilder(context, upcomingEventNamePlaceHolder),
+                          onPressed: () => _dialogBuilder(
+                              context, upcomingEventNamePlaceHolder),
                           icon: const Icon(
                             FontAwesomeIcons.ellipsisVertical,
                             color: brown,
@@ -87,6 +88,7 @@ class _FavoriteItemCardState extends State<FavoriteItemCard> {
       ),
     );
   }
+
   Future<void> _dialogBuilder(BuildContext context, String title) {
     return showDialog<void>(
       context: context,
