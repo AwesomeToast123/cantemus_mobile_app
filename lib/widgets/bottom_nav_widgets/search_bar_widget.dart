@@ -74,12 +74,26 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
         ),
         const Gap(gapFilterAndButton),
         const Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          mainAxisAlignment: MainAxisAlignment.end,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            FilterButton(),
-            Gap(gapFilterButtonSeparator),
-            SortButton(),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                SizedBox(
+                  width: sizeBoxFilterSortWidth,
+                  height: sizeBoxFilterSortHeight,
+                  child: FilterButton(),
+                ),
+                Gap(gapFilterButtonSeparator),
+                SizedBox(
+                  width: sizeBoxFilterSortWidth,
+                  height: sizeBoxFilterSortHeight,
+                  child: SortButton(),
+                ),
+              ],
+            ),
           ],
         )
       ],

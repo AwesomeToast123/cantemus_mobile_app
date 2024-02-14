@@ -100,6 +100,8 @@ const dialogCreateEventText =
 const filterOrSortByText = "Filter or Sort by";
 const filterByText = 'filter by';
 const sortByText = 'sort by';
+const fileText = 'File';
+const folderText = 'Folder';
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -110,6 +112,10 @@ const double textAreaHeightProfile = 100;
 const double searchBarHeight = 38;
 const double radiusOfSearchBar = 10;
 const double fontSizeFilterOrSort = 15;
+const double sizeBoxWidthToggle = 160;
+const double sizeBoxHeightToggle = 40;
+const double sizeBoxFilterSortWidth = 90;
+const double sizeBoxFilterSortHeight = 40;
 
 //Empty Items widget
 const double fontSizeNoItems = 20;
@@ -285,8 +291,6 @@ const int firstDatePlaceHolder = 2000;
 const int lastDatePlaceHolder = 2100;
 const double createEventFontSize = 16;
 
-//Create Item Screen
-
 //theme
 const double shadowElevationValue = 0.0;
 
@@ -345,3 +349,17 @@ const double bottomPaddingDialogForm = 10.0;
 
 //SpeeDial Floating Action Button
 const double radiusFloatingButton = 10;
+
+//ToggleButtons
+const double borderWidthToggle = 1.5;
+const double radiusToggleButton = 10;
+const double fontSizeToggle = 15;
+const double paddingHorizontalToggle = 20;
+
+//Favorite item card folder
+const int placeholderItemCountFolder = 2;
+const double sizedBoxWidthToggle = 500;
+const double sizedBoxHeightToggle = 600;
+
+//Folder items
+const double folderIconSize = 40;

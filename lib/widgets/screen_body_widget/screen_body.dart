@@ -88,7 +88,9 @@ class _ScreenBodyState extends State<ScreenBody> {
         ),
         child: BottomNavigationBar(
           unselectedLabelStyle: const TextStyle(
-              color: Colors.white, fontSize: fontSizeLabelStyle),
+            color: Colors.white,
+            fontSize: fontSizeLabelStyle,
+          ),
           fixedColor: white,
           backgroundColor: brown,
           showSelectedLabels: false,

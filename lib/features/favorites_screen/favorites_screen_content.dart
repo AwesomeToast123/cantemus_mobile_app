@@ -1,3 +1,4 @@
+import 'package:cantemus_mobile/widgets/universal_widgets/folder_file_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -6,7 +7,6 @@ import 'package:cantemus_mobile/features/creation_screens/create_folder_screen/c
 import 'package:cantemus_mobile/features/creation_screens/create_piece_screen/create_piece.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/favorite_item_card.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
 
 class FavoritesScreenContent extends StatefulWidget {
@@ -38,38 +38,16 @@ class _FavoritesScreenContentState extends State<FavoritesScreenContent> {
             children: [
               SearchBarWidget(searchText: favoriteSearch),
               const Gap(gapBetweenHomeScreenWidget),
-              Container(
-                height: containerHeight,
-                decoration: const BoxDecoration(
-                  color: white,
-                  borderRadius:
-                      BorderRadius.all(Radius.circular(radiusCardFavorite)),
-                ),
-                child: const Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    Text(
-                      nameItemHeader,
-                      style: TextStyle(
-                        fontSize: eventNameFont,
-                        color: brown,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Gap(gapNameAndOwner),
-                    Text(
-                      ownerItemHeader,
-                      style: TextStyle(
-                        fontSize: eventNameFont,
-                        color: brown,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
+              const Gap(gapBottomNavTop),
+              //const FavoriteItemCard(),
+              const SizedBox(
+                height: sizedBoxHeightToggle,
+                width: sizedBoxWidthToggle,
+                child: FileFolderNavigationWidget(
+                  textStart: nameItemHeader,
+                  textEnd: ownerItemHeader,
                 ),
               ),
-              const Gap(gapBottomNavTop),
-              const FavoriteItemCard(),
               const Gap(gapItemCardSeperator),
             ],
           ),
