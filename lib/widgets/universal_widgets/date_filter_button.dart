@@ -4,14 +4,14 @@ import 'package:cantemus_mobile/misc/themes.dart';
 
 List<String> recentSort = <String>['Newest', 'Oldest'];
 
-class SortButton extends StatefulWidget {
-  const SortButton({super.key});
+class DateFilterButton extends StatefulWidget {
+  const DateFilterButton({super.key});
 
   @override
-  State<SortButton> createState() => _SortButtonState();
+  State<DateFilterButton> createState() => _DateFilterButtonState();
 }
 
-class _SortButtonState extends State<SortButton> {
+class _DateFilterButtonState extends State<DateFilterButton> {
   String dropdownValue = recentSort.first;
 
   @override

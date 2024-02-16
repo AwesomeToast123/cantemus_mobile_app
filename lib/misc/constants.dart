@@ -98,8 +98,8 @@ const imagePlaceHolder =
 const dialogCreateEventText =
     "Would you like to send an invitation to selected guest?";
 const filterOrSortByText = "Filter or Sort by";
-const filterByText = 'filter by';
-const sortByText = 'sort by';
+const filterByText = 'Type';
+const sortByText = 'Modified';
 const fileText = 'File';
 const folderText = 'Folder';
 
@@ -114,7 +114,7 @@ const double radiusOfSearchBar = 10;
 const double fontSizeFilterOrSort = 15;
 const double sizeBoxWidthToggle = 160;
 const double sizeBoxHeightToggle = 40;
-const double sizeBoxFilterSortWidth = 90;
+const double sizeBoxFilterSortWidth = 100;
 const double sizeBoxFilterSortHeight = 40;
 
 //Empty Items widget
@@ -227,9 +227,10 @@ const double gapTagFormWidget = 5;
 const double gapImagePicker = 10;
 const double eventDetailGap = 5;
 const double eventTagChipGap = 10;
-const double gapSearchBarBetweenFilter = 10;
+const double gapSearchBarBetweenFilter = 15;
 const double gapFilterAndButton = 5;
 const double gapFilterButtonSeparator = 10;
+const double gapToggleButtonsAndHeader = 15;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -338,7 +339,7 @@ const double filterButtonWidth = 100;
 const double filterButtonHeight = 30;
 const double fontSizeFilterButton = 15;
 const double fontSizeFilterButtonItem = 15;
-const double radiusFilterButton = 15;
+const double radiusFilterButton = 20;
 const double paddingFilterButton = 5;
 
 //Dialog Form Widget
@@ -359,7 +360,7 @@ const double paddingHorizontalToggle = 20;
 //Favorite item card folder
 const int placeholderItemCountFolder = 2;
 const double sizedBoxWidthToggle = 500;
-const double sizedBoxHeightToggle = 600;
+const double sizedBoxHeightToggle = 500;
 
 //Folder items
 const double folderIconSize = 40;

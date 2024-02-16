@@ -1,10 +1,11 @@
+import 'package:cantemus_mobile/widgets/universal_widgets/date_filter_button.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/owner_button.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/type_filter_button.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/universal_widgets/filter_button.dart';
-import 'package:cantemus_mobile/widgets/universal_widgets/sort_button.dart';
 
 class SearchBarWidget extends StatefulWidget {
   const SearchBarWidget({
@@ -24,8 +25,8 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
   @override
   Widget build(BuildContext context) {
     return Column(
-      mainAxisAlignment: MainAxisAlignment.end,
-      crossAxisAlignment: CrossAxisAlignment.end,
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         SizedBox(
           height: searchBarHeight,
@@ -49,32 +50,23 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
               suffixIcon: empty
                   ? null
                   : IconButton(
-                      onPressed: () => setState(() {
-                        widget.searchText.clear();
-                        empty = true;
-                      }),
-                      icon: const Icon(
-                        FontAwesomeIcons.solidCircleXmark,
-                        color: brown,
-                      ),
-                    ),
+                onPressed: () => setState(() {
+                  widget.searchText.clear();
+                  empty = true;
+                }),
+                icon: const Icon(
+                  FontAwesomeIcons.solidCircleXmark,
+                  color: brown,
+                ),
+              ),
               prefixIconColor: brown,
             ),
           ),
         ),
         const Gap(gapSearchBarBetweenFilter),
-        const Text(
-          filterOrSortByText,
-          style: TextStyle(
-            fontSize: fontSizeFilterOrSort,
-            fontStyle: FontStyle.italic,
-            fontWeight: FontWeight.w300,
-            color: brown,
-          ),
-        ),
         const Gap(gapFilterAndButton),
         const Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Row(
@@ -84,13 +76,19 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                 SizedBox(
                   width: sizeBoxFilterSortWidth,
                   height: sizeBoxFilterSortHeight,
-                  child: FilterButton(),
+                  child: TypeFilterButton(),
                 ),
                 Gap(gapFilterButtonSeparator),
                 SizedBox(
                   width: sizeBoxFilterSortWidth,
                   height: sizeBoxFilterSortHeight,
-                  child: SortButton(),
+                  child: DateFilterButton(),
+                ),
+                Gap(gapFilterButtonSeparator),
+                SizedBox(
+                  width: sizeBoxFilterSortWidth,
+                  height: sizeBoxFilterSortHeight,
+                  child: OwnerButton(),
                 ),
               ],
             ),
