@@ -6,6 +6,7 @@ import 'package:cantemus_mobile/widgets/bottom_nav_widgets/card_header.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/favorite_item_card.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/favorite_item_card_folder.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
+import 'package:cantemus_mobile/widgets/bottom_nav_widgets/toggle_button_viewer.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -27,6 +28,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   }
 
   List<bool> isSelected = [true, false];
+  List<bool> isSelectView = [true, false];
 
   final screens = [
     const FavoriteItemCard(),
@@ -51,47 +53,55 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SearchBarWidget(searchText: sharedSearch),
-            const Gap(gapToggleButtonsAndHeader),
-            ToggleButtons(
-              isSelected: isSelected,
-              selectedColor: Colors.white,
-              color: brown,
-              fillColor: brown,
-              textStyle: const TextStyle(fontWeight: FontWeight.bold),
-              renderBorder: true,
-              borderColor: brown,
-              borderRadius: BorderRadius.circular(radiusToggleButton),
-              children: const [
-                Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: paddingHorizontalToggle),
-                  child: Text(
-                    fileText,
-                    style: TextStyle(fontSize: fontSizeToggle),
-                  ),
-                ),
-                Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: paddingHorizontalToggle),
-                  child: Text(
-                    folderText,
-                    style: TextStyle(fontSize: fontSizeToggle),
-                  ),
-                ),
-              ],
-              onPressed: (int newIndex) {
-                setState(
-                  () {
-                    for (int index = 0; index < isSelected.length; index++) {
-                      if (index == newIndex) {
-                        isSelected[index] = true;
-                      } else {
-                        isSelected[index] = false;
-                      }
-                    }
+            const Gap(30),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                ToggleButtons(
+                  isSelected: isSelected,
+                  selectedColor: Colors.white,
+                  color: brown,
+                  fillColor: brown,
+                  textStyle: const TextStyle(fontWeight: FontWeight.bold),
+                  renderBorder: true,
+                  borderColor: brown,
+                  borderRadius: BorderRadius.circular(radiusToggleButton),
+                  children: const [
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: paddingHorizontalToggle),
+                      child: Text(
+                        fileText,
+                        style: TextStyle(fontSize: fontSizeToggle),
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: paddingHorizontalToggle),
+                      child: Text(
+                        folderText,
+                        style: TextStyle(fontSize: fontSizeToggle),
+                      ),
+                    ),
+                  ],
+                  onPressed: (int newIndex) {
+                    setState(
+                      () {
+                        for (int index = 0;
+                            index < isSelected.length;
+                            index++) {
+                          if (index == newIndex) {
+                            isSelected[index] = true;
+                          } else {
+                            isSelected[index] = false;
+                          }
+                        }
+                      },
+                    );
                   },
-                );
-              },
+                ),
+                ToggleButtonViewer(isSelect: isSelectView),
+              ],
             ),
             const Gap(gapToggleButtonsAndHeader),
             const FavoriteItemCardHeader(
