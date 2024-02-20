@@ -5,11 +5,7 @@ import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 import 'package:file_picker/file_picker.dart';
-
-//1st - implement the file picker
-//2nd - implement the pdf viewer
 
 class FavoritesScreenWindow extends StatefulWidget {
   const FavoritesScreenWindow({super.key});

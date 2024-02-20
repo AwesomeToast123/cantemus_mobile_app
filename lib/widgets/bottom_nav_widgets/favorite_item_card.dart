@@ -1,3 +1,4 @@
+import 'package:cantemus_mobile/widgets/bottom_nav_widgets/card_header.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -18,77 +19,85 @@ class _FavoriteItemCardState extends State<FavoriteItemCard> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: gold,
-      body: SingleChildScrollView(
-        child: ListView.builder(
-          shrinkWrap: true,
-          itemCount: itemCountPlaceHolderValue,
-          itemBuilder: (BuildContext context, int index) {
-            return Column(
-              children: [
-                const Gap(gapFavoriteCardSeparator),
-                Container(
-                  height: containerHeight,
-                  decoration: const BoxDecoration(
-                    color: white,
-                    borderRadius:
-                        BorderRadius.all(Radius.circular(radiusOfCard)),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      const Row(
+      body: Column(
+        children: [
+          const FavoriteItemCardHeader(
+            textStart: nameItemHeader,
+            textEnd: ownerItemHeader,
+          ),
+          Expanded(
+            child: ListView.builder(
+              shrinkWrap: true,
+              itemCount: itemCountPlaceHolderValue,
+              itemBuilder: (BuildContext context, int index) {
+                return Column(
+                  children: [
+                    const Gap(gapFavoriteCardSeparator),
+                    Container(
+                      height: containerHeight,
+                      decoration: const BoxDecoration(
+                        color: white,
+                        borderRadius:
+                            BorderRadius.all(Radius.circular(radiusOfCard)),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
-                          CircleAvatar(backgroundColor: brown),
-                          Gap(gapFavoriteCardSeparator),
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          const Row(
                             children: [
-                              SizedBox(
-                                width: sizedBoxWidth,
+                              CircleAvatar(backgroundColor: brown),
+                              Gap(gapFavoriteCardSeparator),
+                              Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  SizedBox(
+                                    width: sizedBoxWidth,
+                                    child: Text(
+                                      upcomingEventNamePlaceHolder,
+                                      style: TextStyle(
+                                        fontSize: eventNameFont,
+                                        color: brown,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                  Text(placeHolderDate),
+                                ],
+                              ),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              const SizedBox(
                                 child: Text(
-                                  upcomingEventNamePlaceHolder,
+                                  ownerPlaceHolder,
                                   style: TextStyle(
-                                    fontSize: eventNameFont,
-                                    color: brown,
+                                    color: charcoal,
+                                    fontSize: eventDescriptionFont,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
                               ),
-                              Text(placeHolderDate),
+                              IconButton(
+                                onPressed: () => _dialogBuilder(
+                                    context, upcomingEventNamePlaceHolder),
+                                icon: const Icon(
+                                  FontAwesomeIcons.ellipsisVertical,
+                                  color: brown,
+                                ),
+                              ),
                             ],
                           ),
                         ],
                       ),
-                      Row(
-                        children: [
-                          const SizedBox(
-                            child: Text(
-                              ownerPlaceHolder,
-                              style: TextStyle(
-                                color: charcoal,
-                                fontSize: eventDescriptionFont,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                          IconButton(
-                            onPressed: () => _dialogBuilder(
-                                context, upcomingEventNamePlaceHolder),
-                            icon: const Icon(
-                              FontAwesomeIcons.ellipsisVertical,
-                              color: brown,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            );
-          },
-        ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }
