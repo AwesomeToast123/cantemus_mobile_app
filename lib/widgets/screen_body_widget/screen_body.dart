@@ -1,3 +1,5 @@
+import 'package:cantemus_mobile/features/favorites_screen/favorites_screen_window_mode.dart';
+import 'package:cantemus_mobile/features/favorites_screen/favorites_view_mode.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:cantemus_mobile/features/chat_room_screens/chat_room_list/chat_room_list.dart';
