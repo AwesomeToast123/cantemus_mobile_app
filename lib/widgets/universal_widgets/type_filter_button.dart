@@ -4,14 +4,14 @@ import 'package:cantemus_mobile/misc/themes.dart';
 
 List<String> fileTypes = <String>['.pdf', '.mp3', '.mscv', '.mp4'];
 
-class FilterButton extends StatefulWidget {
-  const FilterButton({super.key});
+class TypeFilterButton extends StatefulWidget {
+  const TypeFilterButton({super.key});
 
   @override
-  State<FilterButton> createState() => _FilterButtonState();
+  State<TypeFilterButton> createState() => _TypeFilterButtonState();
 }
 
-class _FilterButtonState extends State<FilterButton> {
+class _TypeFilterButtonState extends State<TypeFilterButton> {
   String dropdownValue = fileTypes.first;
 
   @override

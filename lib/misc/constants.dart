@@ -20,6 +20,7 @@ const homeHeaderText = "Home";
 const sharedHeaderText = "Shared";
 const favoriteHeaderText = "Favorite";
 const eventsHeaderText = "Events";
+const fileExplorerText = "Files";
 const welcomePlaceholder = "Welcome Toast!";
 const todaysEventText = "Todays Event";
 const emptyLabel = '';
@@ -230,7 +231,9 @@ const double eventTagChipGap = 10;
 const double gapSearchBarBetweenFilter = 15;
 const double gapFilterAndButton = 5;
 const double gapFilterButtonSeparator = 10;
-const double gapToggleButtonsAndHeader = 15;
+const double gapToggleButtonsAndHeader = 5;
+const double gapWindowTopSeparator = 10;
+const double gapWindowBottomSeparator = 30;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -353,7 +356,7 @@ const double radiusFloatingButton = 10;
 
 //ToggleButtons
 const double borderWidthToggle = 1.5;
-const double radiusToggleButton = 10;
+const double radiusToggleButton = 15;
 const double fontSizeToggle = 15;
 const double paddingHorizontalToggle = 20;
 
@@ -371,3 +374,8 @@ const double imageHeightWindow = 100.0;
 const double sizedBoxWidthWindow = 100.0;
 const double sizedBoxHeightWindow = 100.0;
 const double paddingWindow = 5;
+const double iconSizeWindow = 70;
+const double windowCrossAxisSpacing = 1;
+const double windowMainAxisSpacing = 5;
+const int windowCrossAxisCount = 2;
+const int windowItemCount = 2;

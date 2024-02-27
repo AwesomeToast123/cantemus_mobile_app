@@ -1,3 +1,4 @@
+import 'package:cantemus_mobile/features/file_explorer_screen/file_explorer_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:cantemus_mobile/features/chat_room_screens/chat_room_list/chat_room_list.dart';
@@ -30,6 +31,7 @@ class _ScreenBodyState extends State<ScreenBody> {
     const SharedScreen(),
     const FavoritesScreen(),
     const EventsScreen(),
+    const FileExplorerScreen(),
   ];
 
   final headerTexts = [
@@ -37,6 +39,7 @@ class _ScreenBodyState extends State<ScreenBody> {
     sharedHeaderText,
     favoriteHeaderText,
     eventsHeaderText,
+    fileExplorerText,
   ];
 
   @override
@@ -123,6 +126,14 @@ class _ScreenBodyState extends State<ScreenBody> {
             BottomNavigationBarItem(
               icon: Icon(
                 Icons.event,
+                color: white,
+                size: iconSizeBotNav,
+              ),
+              label: emptyLabel,
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(
+                Icons.folder_rounded,
                 color: white,
                 size: iconSizeBotNav,
               ),
