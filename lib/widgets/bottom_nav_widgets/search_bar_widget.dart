@@ -1,6 +1,3 @@
-import 'package:cantemus_mobile/widgets/universal_widgets/date_filter_button.dart';
-import 'package:cantemus_mobile/widgets/universal_widgets/owner_button.dart';
-import 'package:cantemus_mobile/widgets/universal_widgets/type_filter_button.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -50,50 +47,20 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
               suffixIcon: empty
                   ? null
                   : IconButton(
-                onPressed: () => setState(() {
-                  widget.searchText.clear();
-                  empty = true;
-                }),
-                icon: const Icon(
-                  FontAwesomeIcons.solidCircleXmark,
-                  color: brown,
-                ),
-              ),
+                      onPressed: () => setState(() {
+                        widget.searchText.clear();
+                        empty = true;
+                      }),
+                      icon: const Icon(
+                        FontAwesomeIcons.solidCircleXmark,
+                        color: brown,
+                      ),
+                    ),
               prefixIconColor: brown,
             ),
           ),
         ),
         const Gap(gapSearchBarBetweenFilter),
-        const Gap(gapFilterAndButton),
-        const Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                SizedBox(
-                  width: sizeBoxFilterSortWidth,
-                  height: sizeBoxFilterSortHeight,
-                  child: TypeFilterButton(),
-                ),
-                Gap(gapFilterButtonSeparator),
-                SizedBox(
-                  width: sizeBoxFilterSortWidth,
-                  height: sizeBoxFilterSortHeight,
-                  child: DateFilterButton(),
-                ),
-                Gap(gapFilterButtonSeparator),
-                SizedBox(
-                  width: sizeBoxFilterSortWidth,
-                  height: sizeBoxFilterSortHeight,
-                  child: OwnerButton(),
-                ),
-              ],
-            ),
-          ],
-        )
       ],
     );
   }

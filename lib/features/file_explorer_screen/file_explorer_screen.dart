@@ -39,7 +39,7 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             SearchBarWidget(searchText: sharedSearch),
-            const Gap(20),
+            const Gap(gapFileExplorerScreenTop),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
