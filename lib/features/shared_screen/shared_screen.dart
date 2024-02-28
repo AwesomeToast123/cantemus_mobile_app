@@ -1,14 +1,9 @@
 import 'package:cantemus_mobile/features/creation_screens/create_folder_screen/create_folder_screen.dart';
-import 'package:cantemus_mobile/features/creation_screens/create_piece_screen/create_piece.dart';
+import 'package:cantemus_mobile/features/shared_screen/shared_screen_list_view.dart';
+import 'package:cantemus_mobile/features/shared_screen/shared_screen_windowed_view.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/card_header.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/favorite_item_card.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/favorite_item_card_folder.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/toggle_button_file_folder.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/toggle_button_viewer.dart';
-import 'package:cantemus_mobile/widgets/event_widget/event_detail_widget/event_comment_card.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -30,20 +25,10 @@ class _SharedScreenState extends State<SharedScreen> {
   }
 
   List<bool> isSelected = [true, false];
-  List<bool> isSelectView = [true, false];
 
   final screens = [
-    const FavoriteItemCard(),
-    const FavoriteItemCardFolder(),
-  ];
-
-  final screenSelect = [
-    const EventCommentCard(comment: "com", headerTitle: "ment"),
-  ];
-
-  final screensFab = [
-    const CreatePiece(),
-    const CreateFolderScreen(),
+    const SharedScreenList(),
+    const SharedScreenWindowed(),
   ];
 
   @override
@@ -59,9 +44,9 @@ class _SharedScreenState extends State<SharedScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SearchBarWidget(searchText: sharedSearch),
-            const Gap(30),
+            const Gap(gapSharedScreenTop),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 ToggleButtons(
                   isSelected: isSelected,
@@ -73,22 +58,8 @@ class _SharedScreenState extends State<SharedScreen> {
                   borderColor: brown,
                   borderRadius: BorderRadius.circular(radiusToggleButton),
                   children: const [
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: paddingHorizontalToggle),
-                      child: Text(
-                        fileText,
-                        style: TextStyle(fontSize: fontSizeToggle),
-                      ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: paddingHorizontalToggle),
-                      child: Text(
-                        folderText,
-                        style: TextStyle(fontSize: fontSizeToggle),
-                      ),
-                    ),
+                    Icon(FontAwesomeIcons.alignJustify),
+                    Icon(FontAwesomeIcons.tableCells),
                   ],
                   onPressed: (int newIndex) {
                     setState(
@@ -106,15 +77,9 @@ class _SharedScreenState extends State<SharedScreen> {
                     );
                   },
                 ),
-                //ToggleButtonFileFolder(isSelect: isSelected),
-                ToggleButtonViewer(isSelect: isSelectView),
               ],
             ),
             const Gap(gapToggleButtonsAndHeader),
-            const FavoriteItemCardHeader(
-              textStart: nameItemHeader,
-              textEnd: sharedItemHeader,
-            ),
             Expanded(
               child: screens[isSelected.indexOf(true)],
             ),
@@ -125,7 +90,7 @@ class _SharedScreenState extends State<SharedScreen> {
         onPressed: () => Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => screensFab[isSelected.indexOf(true)],
+            builder: (context) => const CreateFolderScreen(),
           ),
         ),
         child: const Icon(

@@ -1,0 +1,32 @@
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/widgets/bottom_nav_widgets/item_screen_window_mode.dart';
+import 'package:flutter/material.dart';
+
+class SharedScreenWindowed extends StatefulWidget {
+  const SharedScreenWindowed({super.key});
+
+  @override
+  State<SharedScreenWindowed> createState() => _SharedScreenWindowedState();
+}
+
+class _SharedScreenWindowedState extends State<SharedScreenWindowed> {
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+      shrinkWrap: true,
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisSpacing: windowCrossAxisSpacing,
+        mainAxisSpacing: windowMainAxisSpacing,
+        crossAxisCount: windowCrossAxisCount,
+      ),
+      itemCount: itemCountPlaceHolderValue,
+      itemBuilder: (context, index) {
+        return const SizedBox(
+          height: sizedBoxWidthWindow,
+          width: sizedBoxHeightWindow,
+          child: ItemScreenWindow(),
+        );
+      },
+    );
+  }
+}

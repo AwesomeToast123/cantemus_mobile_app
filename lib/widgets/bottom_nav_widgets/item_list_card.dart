@@ -7,14 +7,23 @@ import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/share_dialog_widget/share_dialog_widget.dart';
 import 'package:cantemus_mobile/widgets/share_dialog_widget/sub_widgets/dialog_footer.dart';
 
-class FavoriteItemCard extends StatefulWidget {
-  const FavoriteItemCard({super.key});
+class ListItemCard extends StatefulWidget {
+  const ListItemCard({
+    this.title = "Choir Rehearsal",
+    this.dateModified = "13-02-2023",
+    this.owner = "Me",
+    super.key,
+  });
+
+  final String title;
+  final String dateModified;
+  final String owner;
 
   @override
-  State<FavoriteItemCard> createState() => _FavoriteItemCardState();
+  State<ListItemCard> createState() => _ListItemCardState();
 }
 
-class _FavoriteItemCardState extends State<FavoriteItemCard> {
+class _ListItemCardState extends State<ListItemCard> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -43,10 +52,10 @@ class _FavoriteItemCardState extends State<FavoriteItemCard> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
-                          const Row(
+                          Row(
                             children: [
-                              CircleAvatar(backgroundColor: brown),
-                              Gap(gapFavoriteCardSeparator),
+                              const CircleAvatar(backgroundColor: brown),
+                              const Gap(gapFavoriteCardSeparator),
                               Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,25 +63,25 @@ class _FavoriteItemCardState extends State<FavoriteItemCard> {
                                   SizedBox(
                                     width: sizedBoxWidth,
                                     child: Text(
-                                      upcomingEventNamePlaceHolder,
-                                      style: TextStyle(
+                                      widget.title,
+                                      style: const TextStyle(
                                         fontSize: eventNameFont,
                                         color: brown,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
                                   ),
-                                  Text(placeHolderDate),
+                                  Text(widget.dateModified),
                                 ],
                               ),
                             ],
                           ),
                           Row(
                             children: [
-                              const SizedBox(
+                              SizedBox(
                                 child: Text(
-                                  ownerPlaceHolder,
-                                  style: TextStyle(
+                                  widget.owner,
+                                  style: const TextStyle(
                                     color: charcoal,
                                     fontSize: eventDescriptionFont,
                                     fontWeight: FontWeight.bold,

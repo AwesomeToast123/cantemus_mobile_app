@@ -234,6 +234,8 @@ const double gapFilterButtonSeparator = 10;
 const double gapToggleButtonsAndHeader = 5;
 const double gapWindowTopSeparator = 10;
 const double gapWindowBottomSeparator = 30;
+const double gapFileExplorerScreenTop = 20;
+const double gapSharedScreenTop = 20;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
