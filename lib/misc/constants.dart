@@ -98,11 +98,12 @@ const imagePlaceHolder =
     "https://images.locationscout.net/2023/02/sydney-opera-house-main-auditorium-australia-k1ba.jpg?h=1100&q=83";
 const dialogCreateEventText =
     "Would you like to send an invitation to selected guest?";
-const filterOrSortByText = "Filter or Sort by";
 const filterByText = 'Type';
-const sortByText = 'Modified';
+const sortByText = "Sort by";
 const fileText = 'File';
 const folderText = 'Folder';
+const sortLastModifiedText = 'Last Modified';
+const sortLastOpenedText = 'Last Opened';
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -115,7 +116,7 @@ const double radiusOfSearchBar = 10;
 const double fontSizeFilterOrSort = 15;
 const double sizeBoxWidthToggle = 160;
 const double sizeBoxHeightToggle = 40;
-const double sizeBoxFilterSortWidth = 100;
+const double sizeBoxFilterSortWidth = 110;
 const double sizeBoxFilterSortHeight = 40;
 
 //Empty Items widget
@@ -236,6 +237,7 @@ const double gapWindowTopSeparator = 10;
 const double gapWindowBottomSeparator = 30;
 const double gapFileExplorerScreenTop = 20;
 const double gapSharedScreenTop = 20;
+const double gapBottomModalSeparator = 10;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -340,7 +342,7 @@ const double radiusCircularCreateEvents = 5;
 const double heightDialogCreateEvents = 70;
 
 //filter and sort button widget
-const double filterButtonWidth = 100;
+const double filterButtonWidth = 200;
 const double filterButtonHeight = 30;
 const double fontSizeFilterButton = 15;
 const double fontSizeFilterButtonItem = 15;
@@ -381,3 +383,14 @@ const double windowCrossAxisSpacing = 1;
 const double windowMainAxisSpacing = 5;
 const int windowCrossAxisCount = 2;
 const int windowItemCount = 2;
+
+//button_sort widget
+const double itemSortFontSize = 20;
+const double headerSortFontSize = 18;
+const double heightBottomModal = 250;
+const double sizedBoxWidthSortItem = 100;
+const double sizedBoxHeightSortItem = 30;
+const double paddingSortItem = 20;
+const double paddingSortLeft = 20;
+const double paddingSortTop = 10;
+const double fontSizeSortButtonText = 18;
