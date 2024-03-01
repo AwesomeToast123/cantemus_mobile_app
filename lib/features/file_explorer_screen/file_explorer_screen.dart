@@ -4,7 +4,7 @@ import 'package:cantemus_mobile/features/file_explorer_screen/file_explorer_wind
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
-import 'package:cantemus_mobile/widgets/universal_widgets/date_filter_button.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/button_sort.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -46,7 +46,7 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
                 const SizedBox(
                   width: sizeBoxFilterSortWidth,
                   height: sizeBoxFilterSortHeight,
-                  child: DateFilterButton(),
+                  child: ButtonSortWidget(),
                 ),
                 ToggleButtons(
                   isSelected: isSelect,
