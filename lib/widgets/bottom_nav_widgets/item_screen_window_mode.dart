@@ -1,7 +1,6 @@
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/share_dialog_widget/share_dialog_widget.dart';
-import 'package:cantemus_mobile/widgets/share_dialog_widget/sub_widgets/dialog_footer.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/dialog_share_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/pdf_viewer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -90,7 +89,7 @@ class _ItemScreenWindowState extends State<ItemScreenWindow> {
                         ),
                       ),
                       IconButton(
-                        onPressed: () => _dialogBuilder(
+                        onPressed: () => dialogBuilder(
                             context, upcomingEventNamePlaceHolder),
                         icon: const Icon(
                           FontAwesomeIcons.ellipsisVertical,
@@ -105,30 +104,6 @@ class _ItemScreenWindowState extends State<ItemScreenWindow> {
           ],
         ),
       ),
-    );
-  }
-
-  Future<void> _dialogBuilder(BuildContext context, String title) {
-    return showDialog<void>(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: white,
-          surfaceTintColor: Colors.transparent,
-          title: Text(
-            '$shareDialogString' '$title',
-            style: const TextStyle(
-              color: brown,
-              fontWeight: FontWeight.w500,
-              height: 2,
-            ),
-          ),
-          content: const ScreenBodyDialogWidget(),
-          actions: const <Widget>[
-            DialogFooter(),
-          ],
-        );
-      },
     );
   }
 }

@@ -43,9 +43,7 @@ class _ButtonSortItemState extends State<ButtonSortItem> {
         ],
       ),
       onTap: () {
-        setState(() {
-          isPressed = true;
-        });
+        setState(() => isPressed = true);
       },
     );
   }

@@ -1,39 +1,31 @@
-import 'package:cantemus_mobile/features/creation_screens/create_folder_screen/create_folder_screen.dart';
-import 'package:cantemus_mobile/features/creation_screens/create_piece_screen/create_piece.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/dialog_share_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/pdf_viewer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:file_picker/file_picker.dart';
 
-class FavoritesScreenWindow extends StatefulWidget {
-  const FavoritesScreenWindow({super.key});
+class FavoritesScreenWindowFolder extends StatefulWidget {
+  const FavoritesScreenWindowFolder({super.key});
 
   @override
-  State<FavoritesScreenWindow> createState() => _FavoritesScreenWindowState();
+  State<FavoritesScreenWindowFolder> createState() =>
+      _FavoritesScreenWindowFolderState();
 }
 
-class _FavoritesScreenWindowState extends State<FavoritesScreenWindow> {
-  List<bool> isSelect = [true, false];
-
-  final screensFab = [
-    const CreatePiece(),
-    const CreateFolderScreen(),
-  ];
-
-  FilePickerResult? result;
-
+class _FavoritesScreenWindowFolderState
+    extends State<FavoritesScreenWindowFolder> {
   @override
   Widget build(BuildContext context) {
     return GridView.builder(
       shrinkWrap: true,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisSpacing: 1,
-        mainAxisSpacing: 5,
-        crossAxisCount: 2,
+        crossAxisSpacing: windowCrossAxisSpacing,
+        mainAxisSpacing: windowMainAxisSpacing,
+        crossAxisCount: windowCrossAxisCount,
       ),
-      itemCount: itemCountPlaceHolderValue,
+      itemCount: windowItemCount,
       itemBuilder: (context, index) {
         return SizedBox(
           height: sizedBoxWidthWindow,
@@ -44,21 +36,30 @@ class _FavoritesScreenWindowState extends State<FavoritesScreenWindow> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Center(
-                    child: Image.asset(
-                      'images/Pyg.jpg',
-                      width: imageWidthWindow,
-                      height: imageHeightWindow,
+                  const Gap(gapWindowTopSeparator),
+                  GestureDetector(
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const PdfViewerWidget(),
+                      ),
+                    ),
+                    child: const Center(
+                      child: Icon(
+                        FontAwesomeIcons.solidFolder,
+                        size: iconSizeWindow,
+                        color: brown,
+                      ),
                     ),
                   ),
-                  const Gap(20),
-                  const FittedBox(
+                  const Gap(gapWindowBottomSeparator),
+                  FittedBox(
                     child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Row(
+                        const Row(
                           children: [
-                            CircleAvatar(backgroundColor: brown),
                             Gap(gapFavoriteCardSeparator),
                             Column(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -82,7 +83,7 @@ class _FavoritesScreenWindowState extends State<FavoritesScreenWindow> {
                         ),
                         Row(
                           children: [
-                            SizedBox(
+                            const SizedBox(
                               child: Text(
                                 ownerPlaceHolder,
                                 style: TextStyle(
@@ -93,8 +94,9 @@ class _FavoritesScreenWindowState extends State<FavoritesScreenWindow> {
                               ),
                             ),
                             IconButton(
-                              onPressed: null,
-                              icon: Icon(
+                              onPressed: () => dialogBuilder(
+                                  context, upcomingEventNamePlaceHolder),
+                              icon: const Icon(
                                 FontAwesomeIcons.ellipsisVertical,
                                 color: brown,
                               ),

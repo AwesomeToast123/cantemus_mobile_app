@@ -10,9 +10,7 @@ class ButtonSortWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
-      style: ButtonStyle(
-        backgroundColor: MaterialStateProperty.all(brown),
-      ),
+      style: ButtonStyle(backgroundColor: MaterialStateProperty.all(brown)),
       onPressed: () {
         showModalBottomSheet<void>(
           context: context,
@@ -87,20 +85,12 @@ class ButtonSortWidget extends StatelessWidget {
           },
         );
       },
-      child: Container(
-        width: filterButtonWidth,
-        height: filterButtonHeight,
-        decoration: const BoxDecoration(
-          color: brown,
-          borderRadius: BorderRadius.all(Radius.circular(circularRadiusPiece)),
-        ),
-        child: const Center(
-          child: Text(
-            sortByText,
-            style: TextStyle(
-              color: white,
-              fontSize: fontSizeSortButtonText,
-            ),
+      child: const Center(
+        child: Text(
+          sortByText,
+          style: TextStyle(
+            color: white,
+            fontSize: fontSizeSortButtonText,
           ),
         ),
       ),

@@ -1,8 +1,8 @@
+import 'package:cantemus_mobile/widgets/bottom_nav_widgets/item_list_card.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/favorite_item_card.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
 
 class MyItemsContent extends StatefulWidget {
@@ -31,7 +31,7 @@ class _MyItemsContentState extends State<MyItemsContent> {
               decoration: const BoxDecoration(
                 color: white,
                 borderRadius:
-                    BorderRadius.all(Radius.circular(radiusCardFavorite)),
+                BorderRadius.all(Radius.circular(radiusCardFavorite)),
               ),
               child: const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -57,7 +57,7 @@ class _MyItemsContentState extends State<MyItemsContent> {
               ),
             ),
             const Gap(gapBottomNavTop),
-            const FavoriteItemCard(),
+            const ListItemCard(),
             const Gap(gapItemCardSeperator),
           ],
         ),

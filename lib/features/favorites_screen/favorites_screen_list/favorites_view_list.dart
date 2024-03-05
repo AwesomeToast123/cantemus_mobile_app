@@ -1,29 +1,27 @@
-import 'package:cantemus_mobile/features/favorites_screen/favorites_screen.dart';
-import 'package:cantemus_mobile/features/favorites_screen/favorites_screen_window_mode.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
+import 'package:cantemus_mobile/widgets/bottom_nav_widgets/favorite_item_card_folder.dart';
+import 'package:cantemus_mobile/widgets/bottom_nav_widgets/item_list_card.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 
-class FavoritesViewMode extends StatefulWidget {
-  const FavoritesViewMode({
+class FavoritesViewList extends StatefulWidget {
+  const FavoritesViewList({
     super.key,
   });
 
   @override
-  State<FavoritesViewMode> createState() => _FavoritesViewModeState();
+  State<FavoritesViewList> createState() => _FavoritesViewListState();
 }
 
-class _FavoritesViewModeState extends State<FavoritesViewMode> {
+class _FavoritesViewListState extends State<FavoritesViewList> {
   TextEditingController sharedSearch = TextEditingController();
 
   List<bool> isSelect = [true, false];
 
   final screens = [
-    const FavoritesScreen(),
-    const FavoritesScreenWindow(),
+    const ListItemCard(),
+    const FavoriteItemCardFolder(),
   ];
 
   @override
@@ -33,13 +31,10 @@ class _FavoritesViewModeState extends State<FavoritesViewMode> {
       body: Container(
         height: MediaQuery.of(context).size.height,
         decoration: const BoxDecoration(color: gold),
-        padding: const EdgeInsets.all(paddingHomeScreen),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SearchBarWidget(searchText: sharedSearch),
-            const Gap(30),
             ToggleButtons(
               isSelected: isSelect,
               selectedColor: Colors.white,
@@ -50,8 +45,22 @@ class _FavoritesViewModeState extends State<FavoritesViewMode> {
               borderColor: brown,
               borderRadius: BorderRadius.circular(radiusToggleButton),
               children: const [
-                Icon(FontAwesomeIcons.alignJustify),
-                Icon(FontAwesomeIcons.tableCells),
+                Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: paddingHorizontalToggle),
+                  child: Text(
+                    fileText,
+                    style: TextStyle(fontSize: fontSizeToggle),
+                  ),
+                ),
+                Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: paddingHorizontalToggle),
+                  child: Text(
+                    folderText,
+                    style: TextStyle(fontSize: fontSizeToggle),
+                  ),
+                ),
               ],
               onPressed: (int newIndex) {
                 setState(
