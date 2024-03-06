@@ -17,36 +17,65 @@ With this app you can:
 
  ### Android Studio ( WIP sorry :( )
  
-   - download the installer through this link https://developer.android.com/studio?gad_source=1&gclid=CjwKCAiA_aGuBhACEiwAly57Mau6hAV_4Lr7vBDqp9erDMNjPogWrTR1zLKb0tZJvUzSfmlMSJ-EZRoCSjUQAvD_BwE&gclsrc=aw.ds
+   - download the installer through this link https://developer.android.com/studio<br>
+     (Android Studio download archive is here : https://developer.android.com/studio/archive)
 
    - Follow the instructions
+
+   - Once done, create any file to make sure that Android Studio is working properly
      
 
  ### Flutter SDK setup
 
 - Before you can run the app you will need to download the flutter sdk in the link below
 
-- https://docs.flutter.dev/get-started/install choose the appropriate OS and follow installation instructions 
+- https://docs.flutter.dev/get-started/install<br>
 
+```
+  A) Installing the Flutter extension (or plugin) in Android Studio
+      As we are installing Flutter for Android Studio, we will be directed to 
+             https://plugins.jetbrains.com/plugin/9212-flutter
+
+      There, I selected the Versions tab (https://plugins.jetbrains.com/plugin/9212-flutter/versions),
+      configured the form to display Compatibility: Android Studio
+      and chose to download Flutter 77.1.1 for its compatibility with Giraffe (2022.3.1)
+  
+      The downloaded file is flutter-intellij.zip
+      To install it :
+          a) Open Android Studio and press Ctrl+Alt+S to open the IDE settings.
+          b) Select Plugins, click the cog icon and then choose Install Plugin from Disk.
+          c) Select the plugin archive file (flutter-intellij.zip) and click OK.
+          d) Installation process will propose to install Dart. Accept 
+          e) Click OK to apply the changes and restart the IDE when prompted. 
+
+  B) Installing Flutter itself
+      I downloaded the latest version of Flutter for windows : flutter_windows_3.16.9-stable
+      I then extracted the archive to a path with no special character or space
+      I updated the Windows Path variable to add \<PathToFlutter\>\bin
+```
 - once installed locate the project folder through your terminal get in there and type "flutter run" make sure your connected to a device(phone preferrably) or emulator. Alternatively you can type "flutter run opalit_mobile" in the terminal.
 
 - To ensure the installation went well type "flutter --version" to check if the sdk is installed properly
 
 - Finally, install the following packages below or type "flutter pub get"
 
+### Git
+- Flutter website recommends installing Git 2.4 or later to manage source code<br>
+  https://github.com/git-for-windows/git/releases/tag/v2.43.0.windows.1
+
 
  #### Good job you're all set :) ! 
 
 
-## Configuration
+## Configuration on my Windows 10 Pro as of 12/02/2024
 
-- Android Studio Giraffe and Above (With Dart plugin)
+- Android Studio Giraffe and Above (With Dart plugin) currently running Giraffe but a more updated version is fine
 
-- Emulator 
+- Emulator (Comes with Android Studio, system specs are below)
 
-- Latest Version of JDK (Comes with Android Studio)
+- Latest Version of JDK (Also omes with Android Studio) (Currently I'm using JDK 21)
 
-- Figma 
+- Figma (Optional but would recommend installing the application if you do a purely designer tool)
 
 ### Emulator info 
  - API Level: 34
@@ -99,17 +128,3 @@ TheNautigal-Bold.ttf
  - once verified, type flutter run
 
 ### Then you're done! good job :) 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
