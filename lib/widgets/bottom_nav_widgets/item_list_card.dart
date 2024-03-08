@@ -10,12 +10,14 @@ class ListItemCard extends StatefulWidget {
     this.title = "Choir Rehearsal",
     this.dateModified = "13-02-2023",
     this.owner = "Me",
+    this.isFolder = false,
     super.key,
   });
 
   final String title;
   final String dateModified;
   final String owner;
+  final bool isFolder;
 
   @override
   State<ListItemCard> createState() => _ListItemCardState();
@@ -47,8 +49,15 @@ class _ListItemCardState extends State<ListItemCard> {
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
                             children: [
-                              const CircleAvatar(backgroundColor: brown),
+                              widget.isFolder
+                                  ? const Icon(
+                                      FontAwesomeIcons.solidFolder,
+                                      size: iconSizeItemCard,
+                                      color: brown,
+                                    )
+                                  : someWidget(0),
                               const Gap(gapFavoriteCardSeparator),
                               Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -103,5 +112,34 @@ class _ListItemCardState extends State<ListItemCard> {
         ],
       ),
     );
+  }
+
+  Icon someWidget(int mark) {
+    switch (mark) {
+      case 0:
+        return const Icon(
+          FontAwesomeIcons.solidFilePdf,
+          size: iconSizeItemCard,
+          color: brown,
+        );
+      case 1:
+        return const Icon(
+          FontAwesomeIcons.solidFileLines,
+          size: iconSizeItemCard,
+          color: brown,
+        );
+      case 2:
+        return const Icon(
+          FontAwesomeIcons.solidFileImage,
+          size: iconSizeItemCard,
+          color: brown,
+        );
+      default:
+        return const Icon(
+          FontAwesomeIcons.solidFileImage,
+          size: iconSizeItemCard,
+          color: brown,
+        );
+    }
   }
 }

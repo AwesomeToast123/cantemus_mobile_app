@@ -11,12 +11,14 @@ class ItemScreenWindow extends StatefulWidget {
     this.owner = ownerPlaceHolder,
     this.title = upcomingEventNamePlaceHolder,
     this.modified = placeHolderDate,
+    this.isFolder = true,
     super.key,
   });
 
   final String owner;
   final String title;
   final String modified;
+  final bool isFolder;
 
   @override
   State<ItemScreenWindow> createState() => _ItemScreenWindowState();
@@ -40,9 +42,11 @@ class _ItemScreenWindowState extends State<ItemScreenWindow> {
                   builder: (context) => const PdfViewerWidget(),
                 ),
               ),
-              child: const Center(
+              child: Center(
                 child: Icon(
-                  FontAwesomeIcons.solidFileImage,
+                  widget.isFolder
+                      ? FontAwesomeIcons.solidFolder
+                      : FontAwesomeIcons.solidFileImage,
                   size: iconSizeWindow,
                   color: brown,
                 ),
@@ -105,5 +109,34 @@ class _ItemScreenWindowState extends State<ItemScreenWindow> {
         ),
       ),
     );
+  }
+
+  Icon someWidget(int mark) {
+    switch (mark) {
+      case 0:
+        return const Icon(
+          FontAwesomeIcons.solidFilePdf,
+          size: iconSizeItemCard,
+          color: brown,
+        );
+      case 1:
+        return const Icon(
+          FontAwesomeIcons.solidFileLines,
+          size: iconSizeItemCard,
+          color: brown,
+        );
+      case 2:
+        return const Icon(
+          FontAwesomeIcons.solidFileImage,
+          size: iconSizeItemCard,
+          color: brown,
+        );
+      default:
+        return const Icon(
+          FontAwesomeIcons.solidFileImage,
+          size: iconSizeItemCard,
+          color: brown,
+        );
+    }
   }
 }
