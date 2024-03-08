@@ -128,6 +128,7 @@ const double iconSize = 110;
 //Item card
 const double radiusOfCard = 10;
 const int itemCardCountPlaceHolder = 1;
+const double iconSizeItemCard = 40;
 
 //Screen Body Widget
 const int selectIndexValue = 0;
@@ -149,7 +150,7 @@ const double fontSizeEventNameAndPlace = 15;
 
 //favorites screen content
 const double radiusCardFavorite = 10;
-const int itemCountPlaceHolderValue = 8;
+const int itemCountPlaceHolderValue = 4;
 
 //Header
 const double radiusHeader = 10;
@@ -379,7 +380,7 @@ const double sizedBoxWidthWindow = 100.0;
 const double sizedBoxHeightWindow = 100.0;
 const double paddingWindow = 5;
 const double iconSizeWindow = 70;
-const double windowCrossAxisSpacing = 1;
+const double windowCrossAxisSpacing = 2;
 const double windowMainAxisSpacing = 5;
 const int windowCrossAxisCount = 2;
 const int windowItemCount = 2;

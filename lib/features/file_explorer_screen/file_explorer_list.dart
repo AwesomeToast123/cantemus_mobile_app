@@ -15,6 +15,8 @@ class FileExplorerList extends StatefulWidget {
 class _FileExplorerListState extends State<FileExplorerList> {
   TextEditingController sharedSearch = TextEditingController();
 
+  List<bool> isFolderList = [true, false];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
