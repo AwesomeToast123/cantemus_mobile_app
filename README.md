@@ -15,7 +15,7 @@ With this app you can:
 
 ## Installation 
 
- ### Android Studio ( WIP sorry :( )
+ ### Android Studio
  
    - download the installer through this link https://developer.android.com/studio<br>
      (Android Studio download archive is here : https://developer.android.com/studio/archive)
