@@ -12,12 +12,14 @@ class ItemScreenWindow extends StatefulWidget {
     this.title = upcomingEventNamePlaceHolder,
     this.modified = placeHolderDate,
     this.isFolder = true,
+    this.fileExtension = ".pdf",
     super.key,
   });
 
   final String owner;
   final String title;
   final String modified;
+  final String fileExtension;
   final bool isFolder;
 
   @override
@@ -43,13 +45,13 @@ class _ItemScreenWindowState extends State<ItemScreenWindow> {
                 ),
               ),
               child: Center(
-                child: Icon(
-                  widget.isFolder
-                      ? FontAwesomeIcons.solidFolder
-                      : FontAwesomeIcons.solidFileImage,
-                  size: iconSizeWindow,
-                  color: brown,
-                ),
+                child: widget.isFolder
+                    ? const Icon(
+                        FontAwesomeIcons.solidFolder,
+                        size: iconSizeWindow,
+                        color: brown,
+                      )
+                    : someWidget(widget.fileExtension),
               ),
             ),
             const Gap(gapWindowBottomSeparator),
@@ -111,30 +113,30 @@ class _ItemScreenWindowState extends State<ItemScreenWindow> {
     );
   }
 
-  Icon someWidget(int mark) {
+  Icon someWidget(String mark) {
     switch (mark) {
-      case 0:
+      case '.pdf':
         return const Icon(
           FontAwesomeIcons.solidFilePdf,
-          size: iconSizeItemCard,
+          size: iconSizeWindow,
           color: brown,
         );
-      case 1:
+      case '.txt':
         return const Icon(
           FontAwesomeIcons.solidFileLines,
-          size: iconSizeItemCard,
+          size: iconSizeWindow,
           color: brown,
         );
-      case 2:
+      case 'folder':
         return const Icon(
           FontAwesomeIcons.solidFileImage,
-          size: iconSizeItemCard,
+          size: iconSizeWindow,
           color: brown,
         );
       default:
         return const Icon(
           FontAwesomeIcons.solidFileImage,
-          size: iconSizeItemCard,
+          size: iconSizeWindow,
           color: brown,
         );
     }

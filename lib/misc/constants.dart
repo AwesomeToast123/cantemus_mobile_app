@@ -104,6 +104,8 @@ const fileText = 'File';
 const folderText = 'Folder';
 const sortLastModifiedText = 'Last Modified';
 const sortLastOpenedText = 'Last Opened';
+const lastModifiedByMeText = "Last Modified by me";
+const lastOpenedByMeText = "Last Opened by me";
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -129,6 +131,7 @@ const double iconSize = 110;
 const double radiusOfCard = 10;
 const int itemCardCountPlaceHolder = 1;
 const double iconSizeItemCard = 40;
+const double iconSizeWindow = 70;
 
 //Screen Body Widget
 const int selectIndexValue = 0;
@@ -347,7 +350,7 @@ const double filterButtonWidth = 200;
 const double filterButtonHeight = 30;
 const double fontSizeFilterButton = 15;
 const double fontSizeFilterButtonItem = 15;
-const double radiusFilterButton = 20;
+const double radiusFilterButton = 10;
 const double paddingFilterButton = 5;
 
 //Dialog Form Widget
@@ -379,7 +382,7 @@ const double imageHeightWindow = 100.0;
 const double sizedBoxWidthWindow = 100.0;
 const double sizedBoxHeightWindow = 100.0;
 const double paddingWindow = 5;
-const double iconSizeWindow = 70;
+const double cantemusWindow = 70;
 const double windowCrossAxisSpacing = 2;
 const double windowMainAxisSpacing = 5;
 const int windowCrossAxisCount = 2;
@@ -388,10 +391,10 @@ const int windowItemCount = 2;
 //button_sort widget
 const double itemSortFontSize = 20;
 const double headerSortFontSize = 18;
-const double heightBottomModal = 250;
+const double heightBottomModal = 300;
 const double sizedBoxWidthSortItem = 100;
 const double sizedBoxHeightSortItem = 30;
-const double paddingSortItem = 20;
+const double paddingSortItem = 15;
 const double paddingSortLeft = 20;
 const double paddingSortTop = 10;
 const double fontSizeSortButtonText = 18;

@@ -1,3 +1,4 @@
+import 'package:cantemus_mobile/data/item_card_data.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/dialog_share_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -11,12 +12,14 @@ class ListItemCard extends StatefulWidget {
     this.dateModified = "13-02-2023",
     this.owner = "Me",
     this.isFolder = false,
+    this.fileExtension = ".pdf",
     super.key,
   });
 
   final String title;
   final String dateModified;
   final String owner;
+  final String fileExtension;
   final bool isFolder;
 
   @override
@@ -24,6 +27,8 @@ class ListItemCard extends StatefulWidget {
 }
 
 class _ListItemCardState extends State<ListItemCard> {
+  final data = ItemCardData();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -33,7 +38,7 @@ class _ListItemCardState extends State<ListItemCard> {
           Expanded(
             child: ListView.builder(
               shrinkWrap: true,
-              itemCount: itemCountPlaceHolderValue,
+              itemCount: data.data.length,
               itemBuilder: (BuildContext context, int index) {
                 return Column(
                   children: [
@@ -47,17 +52,18 @@ class _ListItemCardState extends State<ListItemCard> {
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Row(
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
-                              widget.isFolder
+                              data.data[index].isFolder
                                   ? const Icon(
                                       FontAwesomeIcons.solidFolder,
                                       size: iconSizeItemCard,
                                       color: brown,
                                     )
-                                  : someWidget(0),
+                                  : someWidget(data.data[index].fileExtension),
                               const Gap(gapFavoriteCardSeparator),
                               Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -66,7 +72,7 @@ class _ListItemCardState extends State<ListItemCard> {
                                   SizedBox(
                                     width: sizedBoxWidth,
                                     child: Text(
-                                      widget.title,
+                                      data.data[index].title,
                                       style: const TextStyle(
                                         fontSize: eventNameFont,
                                         color: brown,
@@ -74,7 +80,7 @@ class _ListItemCardState extends State<ListItemCard> {
                                       ),
                                     ),
                                   ),
-                                  Text(widget.dateModified),
+                                  Text(data.data[index].dateModified),
                                 ],
                               ),
                             ],
@@ -83,7 +89,7 @@ class _ListItemCardState extends State<ListItemCard> {
                             children: [
                               SizedBox(
                                 child: Text(
-                                  widget.owner,
+                                  data.data[index].owner,
                                   style: const TextStyle(
                                     color: charcoal,
                                     fontSize: eventDescriptionFont,
@@ -114,21 +120,21 @@ class _ListItemCardState extends State<ListItemCard> {
     );
   }
 
-  Icon someWidget(int mark) {
+  Icon someWidget(String mark) {
     switch (mark) {
-      case 0:
+      case '.pdf':
         return const Icon(
           FontAwesomeIcons.solidFilePdf,
           size: iconSizeItemCard,
           color: brown,
         );
-      case 1:
+      case '.txt':
         return const Icon(
           FontAwesomeIcons.solidFileLines,
           size: iconSizeItemCard,
           color: brown,
         );
-      case 2:
+      case 'folder':
         return const Icon(
           FontAwesomeIcons.solidFileImage,
           size: iconSizeItemCard,
