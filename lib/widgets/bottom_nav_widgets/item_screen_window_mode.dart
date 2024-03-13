@@ -1,6 +1,8 @@
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/widgets/folder_widget/folder_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/dialog_share_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/icon_file_type_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/pdf_viewer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -40,9 +42,13 @@ class _ItemScreenWindowState extends State<ItemScreenWindow> {
             GestureDetector(
               onTap: () => Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => const PdfViewerWidget(),
-                ),
+                widget.isFolder
+                    ? MaterialPageRoute(
+                        builder: (context) => const FolderWidget(),
+                      )
+                    : MaterialPageRoute(
+                        builder: (context) => const PdfViewerWidget(),
+                      ),
               ),
               child: Center(
                 child: widget.isFolder
@@ -51,7 +57,7 @@ class _ItemScreenWindowState extends State<ItemScreenWindow> {
                         size: iconSizeWindow,
                         color: brown,
                       )
-                    : someWidget(widget.fileExtension),
+                    : fileTypeIcon(widget.fileExtension),
               ),
             ),
             const Gap(gapWindowBottomSeparator),
@@ -89,7 +95,7 @@ class _ItemScreenWindowState extends State<ItemScreenWindow> {
                           widget.owner,
                           style: const TextStyle(
                             color: charcoal,
-                            fontSize: eventDescriptionFont,
+                            fontSize: eventDescriptionFontWindow,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -111,34 +117,5 @@ class _ItemScreenWindowState extends State<ItemScreenWindow> {
         ),
       ),
     );
-  }
-
-  Icon someWidget(String mark) {
-    switch (mark) {
-      case '.pdf':
-        return const Icon(
-          FontAwesomeIcons.solidFilePdf,
-          size: iconSizeWindow,
-          color: brown,
-        );
-      case '.txt':
-        return const Icon(
-          FontAwesomeIcons.solidFileLines,
-          size: iconSizeWindow,
-          color: brown,
-        );
-      case 'folder':
-        return const Icon(
-          FontAwesomeIcons.solidFileImage,
-          size: iconSizeWindow,
-          color: brown,
-        );
-      default:
-        return const Icon(
-          FontAwesomeIcons.solidFileImage,
-          size: iconSizeWindow,
-          color: brown,
-        );
-    }
   }
 }

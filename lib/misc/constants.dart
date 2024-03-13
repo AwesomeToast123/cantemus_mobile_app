@@ -141,7 +141,8 @@ const int itemCountPlaceHolder = 4;
 const double sizedBoxWidth = 140;
 const double containerHeight = 65;
 const double eventNameFont = 15;
-const double eventDescriptionFont = 11;
+const double eventDescriptionFont = 10;
+const double eventDescriptionFontWindow = 15;
 
 //Todays event widget
 const double widthTodaysEvent = 334;
@@ -242,6 +243,7 @@ const double gapWindowBottomSeparator = 30;
 const double gapFileExplorerScreenTop = 20;
 const double gapSharedScreenTop = 20;
 const double gapBottomModalSeparator = 10;
+const double gapItemListCardSeparator = 10;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -398,3 +400,9 @@ const double paddingSortItem = 15;
 const double paddingSortLeft = 20;
 const double paddingSortTop = 10;
 const double fontSizeSortButtonText = 18;
+
+//box consstrained placeholders
+const double minHeight = 15.0;
+const double minWidth = 10.0;
+const double maxHeight = 30.0;
+const double maxWidth = 55.0;

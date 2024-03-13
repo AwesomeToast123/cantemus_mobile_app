@@ -1,5 +1,7 @@
 import 'package:cantemus_mobile/data/item_card_data.dart';
+import 'package:cantemus_mobile/widgets/folder_widget/folder_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/dialog_share_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/icon_file_type_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -43,71 +45,93 @@ class _ListItemCardState extends State<ListItemCard> {
                 return Column(
                   children: [
                     const Gap(gapFavoriteCardSeparator),
-                    Container(
-                      height: containerHeight,
-                      decoration: const BoxDecoration(
-                        color: white,
-                        borderRadius:
-                            BorderRadius.all(Radius.circular(radiusOfCard)),
+                    GestureDetector(
+                      onTap: () => Navigator.push(
+                        context,
+                        data.data[index].isFolder
+                            ? MaterialPageRoute(
+                                builder: (context) => const FolderWidget())
+                            : MaterialPageRoute(
+                                builder: (context) => Container(),
+                              ),
                       ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              data.data[index].isFolder
-                                  ? const Icon(
-                                      FontAwesomeIcons.solidFolder,
-                                      size: iconSizeItemCard,
-                                      color: brown,
-                                    )
-                                  : someWidget(data.data[index].fileExtension),
-                              const Gap(gapFavoriteCardSeparator),
-                              Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  SizedBox(
-                                    width: sizedBoxWidth,
-                                    child: Text(
-                                      data.data[index].title,
-                                      style: const TextStyle(
-                                        fontSize: eventNameFont,
+                      child: Container(
+                        height: containerHeight,
+                        decoration: const BoxDecoration(
+                          color: white,
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(radiusOfCard),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                const Gap(gapFavoriteCardSeparator),
+                                data.data[index].isFolder
+                                    ? const Icon(
+                                        FontAwesomeIcons.solidFolder,
+                                        size: iconSizeItemCard,
                                         color: brown,
-                                        fontWeight: FontWeight.bold,
+                                      )
+                                    : fileTypeIcon(
+                                        data.data[index].fileExtension),
+                                const Gap(gapFavoriteCardSeparator),
+                                Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    SizedBox(
+                                      width: sizedBoxWidth,
+                                      child: Text(
+                                        data.data[index].title,
+                                        style: const TextStyle(
+                                          fontSize: eventNameFont,
+                                          color: brown,
+                                          fontWeight: FontWeight.bold,
+                                        ),
                                       ),
                                     ),
+                                    Text(data.data[index].dateModified),
+                                  ],
+                                ),
+                              ],
+                            ),
+                            const Gap(gapItemListCardSeparator),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    minHeight: minHeight,
+                                    minWidth: minWidth,
+                                    maxHeight: maxHeight,
+                                    maxWidth: maxWidth,
                                   ),
-                                  Text(data.data[index].dateModified),
-                                ],
-                              ),
-                            ],
-                          ),
-                          Row(
-                            children: [
-                              SizedBox(
-                                child: Text(
-                                  data.data[index].owner,
-                                  style: const TextStyle(
-                                    color: charcoal,
-                                    fontSize: eventDescriptionFont,
-                                    fontWeight: FontWeight.bold,
+                                  child: Text(
+                                    data.data[index].owner,
+                                    style: const TextStyle(
+                                      color: charcoal,
+                                      fontSize: eventDescriptionFont,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
                                 ),
-                              ),
-                              IconButton(
-                                onPressed: () => dialogBuilder(
-                                    context, upcomingEventNamePlaceHolder),
-                                icon: const Icon(
-                                  FontAwesomeIcons.ellipsisVertical,
-                                  color: brown,
+                                IconButton(
+                                  onPressed: () => dialogBuilder(
+                                      context, upcomingEventNamePlaceHolder),
+                                  icon: const Icon(
+                                    FontAwesomeIcons.ellipsisVertical,
+                                    color: brown,
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        ],
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ],
@@ -118,34 +142,5 @@ class _ListItemCardState extends State<ListItemCard> {
         ],
       ),
     );
-  }
-
-  Icon someWidget(String mark) {
-    switch (mark) {
-      case '.pdf':
-        return const Icon(
-          FontAwesomeIcons.solidFilePdf,
-          size: iconSizeItemCard,
-          color: brown,
-        );
-      case '.txt':
-        return const Icon(
-          FontAwesomeIcons.solidFileLines,
-          size: iconSizeItemCard,
-          color: brown,
-        );
-      case 'folder':
-        return const Icon(
-          FontAwesomeIcons.solidFileImage,
-          size: iconSizeItemCard,
-          color: brown,
-        );
-      default:
-        return const Icon(
-          FontAwesomeIcons.solidFileImage,
-          size: iconSizeItemCard,
-          color: brown,
-        );
-    }
   }
 }
