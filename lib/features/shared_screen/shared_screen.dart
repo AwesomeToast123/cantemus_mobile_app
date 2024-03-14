@@ -5,6 +5,7 @@ import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/button_sort.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/floating_action_button.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -92,17 +93,10 @@ class _SharedScreenState extends State<SharedScreen> {
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const CreateFolderScreen(),
-          ),
-        ),
-        child: const Icon(
-          FontAwesomeIcons.squarePlus,
-          color: white,
-        ),
+      floatingActionButton: const FloatingActionButtonWidget(
+        icon: FontAwesomeIcons.squarePlus,
+        function: CreateFolderScreen(),
+        innerColor: gold,
       ),
     );
   }

@@ -1,8 +1,7 @@
+import 'package:cantemus_mobile/widgets/universal_widgets/floating_action_button.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:cantemus_mobile/features/creation_screens/create_folder_screen/create_folder_screen.dart';
 import 'package:cantemus_mobile/features/events_screen/event_create_screen/create_events_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
@@ -38,17 +37,10 @@ class _EventsScreenState extends State<EventsScreen> {
           ),
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const CreateEventScreen(),
-          ),
-        ),
-        child: const Icon(
-          FontAwesomeIcons.squarePlus,
-          color: white,
-        ),
+      floatingActionButton: const FloatingActionButtonWidget(
+        icon: FontAwesomeIcons.squarePlus,
+        function: CreateEventScreen(),
+        innerColor: gold,
       ),
     );
   }

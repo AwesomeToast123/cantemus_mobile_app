@@ -5,6 +5,7 @@ import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/button_sort.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/floating_action_button.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -44,58 +45,52 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const SizedBox(
-                  width: sizeBoxFilterSortWidth,
-                  height: sizeBoxFilterSortHeight,
-                  child: ButtonSortWidget(),
-                ),
-                ToggleButtons(
-                  isSelected: isSelect,
-                  selectedColor: Colors.white,
-                  color: brown,
-                  fillColor: brown,
-                  textStyle: const TextStyle(fontWeight: FontWeight.bold),
-                  renderBorder: true,
-                  borderColor: brown,
-                  borderRadius: BorderRadius.circular(radiusToggleButton),
-                  children: const [
-                    Icon(FontAwesomeIcons.alignJustify),
-                    Icon(FontAwesomeIcons.tableCells),
-                  ],
-                  onPressed: (int newIndex) {
-                    setState(
-                      () {
-                        for (int index = 0; index < isSelect.length; index++) {
-                          if (index == newIndex) {
-                            isSelect[index] = true;
-                          } else {
-                            isSelect[index] = false;
+                    width: sizeBoxFilterSortWidth,
+                    height: sizeBoxFilterSortHeight,
+                    child: ButtonSortWidget(),
+                  ),
+                  ToggleButtons(
+                    isSelected: isSelect,
+                    selectedColor: Colors.white,
+                    color: brown,
+                    fillColor: brown,
+                    textStyle: const TextStyle(fontWeight: FontWeight.bold),
+                    renderBorder: true,
+                    borderColor: brown,
+                    borderRadius: BorderRadius.circular(radiusToggleButton),
+                    children: const [
+                      Icon(FontAwesomeIcons.alignJustify),
+                      Icon(FontAwesomeIcons.tableCells),
+                    ],
+                    onPressed: (int newIndex) {
+                      setState(
+                        () {
+                          for (int index = 0;
+                              index < isSelect.length;
+                              index++) {
+                            if (index == newIndex) {
+                              isSelect[index] = true;
+                            } else {
+                              isSelect[index] = false;
+                            }
                           }
-                        }
-                      },
-                    );
-                  },
-                ),
-              ],
-            ),
-            const Gap(gapToggleButtonsAndHeader),
-            Expanded(
-              child: screens[isSelect.indexOf(true)],
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const CreateFolderScreen(),
+                        },
+                      );
+                    },
+                  ),
+                ],
+              ),
+              const Gap(gapToggleButtonsAndHeader),
+              Expanded(
+                child: screens[isSelect.indexOf(true)],
+              ),
+            ],
           ),
         ),
-        child: const Icon(
-          FontAwesomeIcons.squarePlus,
-          color: white,
-        ),
-      ),
-    );
+        floatingActionButton: const FloatingActionButtonWidget(
+          icon: FontAwesomeIcons.squarePlus,
+          function: CreateFolderScreen(),
+          innerColor: gold,
+        ));
   }
 }
