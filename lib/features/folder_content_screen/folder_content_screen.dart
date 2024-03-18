@@ -1,11 +1,10 @@
-import 'package:cantemus_mobile/features/chat_room_screens/chat_room_list/chat_room_list.dart';
 import 'package:cantemus_mobile/features/creation_screens/create_folder_screen/create_folder_screen.dart';
 import 'package:cantemus_mobile/features/folder_content_screen/folder_list_view.dart';
 import 'package:cantemus_mobile/features/folder_content_screen/folder_window_view.dart';
-import 'package:cantemus_mobile/features/profile_screen/profile_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/appbar_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/button_sort.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/floating_action_button.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +12,12 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 
 class FolderContentScreen extends StatefulWidget {
-  const FolderContentScreen({super.key});
+  const FolderContentScreen({
+    required this.title,
+    super.key,
+  });
+
+  final String title;
 
   @override
   State<FolderContentScreen> createState() => _FolderContentScreenState();
@@ -39,46 +43,7 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        appBar: AppBar(
-          scrolledUnderElevation: elevationShadowButton,
-          backgroundColor: gold,
-          automaticallyImplyLeading: false,
-          title: const Text(
-            "Some Text",
-            style: TextStyle(
-              color: grey,
-              fontSize: fontSizeHeader,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          actions: [
-            Padding(
-              padding: const EdgeInsets.only(right: paddingValueSeperate),
-              child: IconButton(
-                icon: const Icon(
-                  FontAwesomeIcons.rocketchat,
-                  color: brown,
-                  size: iconSizeAppBar,
-                ),
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const ChatRoomList()),
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(right: paddingValueSeperate),
-              child: GestureDetector(
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const ProfileScreen()),
-                ),
-                child: const CircleAvatar(backgroundColor: brown),
-              ),
-            ),
-          ],
-        ),
+        appBar: AppBarWidget(headerText: widget.title),
         backgroundColor: gold,
         body: Container(
           height: MediaQuery.of(context).size.height,

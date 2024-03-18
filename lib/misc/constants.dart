@@ -406,3 +406,6 @@ const double minHeight = 15.0;
 const double minWidth = 10.0;
 const double maxHeight = 30.0;
 const double maxWidth = 55.0;
+
+//Appbar widget
+const double sizeFromHeight = 50;

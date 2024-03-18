@@ -31,20 +31,21 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: gold,
-      body: Container(
-        height: MediaQuery.of(context).size.height,
-        decoration: const BoxDecoration(color: gold),
-        padding: const EdgeInsets.all(paddingHomeScreen),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            SearchBarWidget(searchText: sharedSearch),
-            const Gap(gapFileExplorerScreenTop),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const SizedBox(
+      body: SingleChildScrollView(
+        child: Container(
+          height: MediaQuery.of(context).size.height,
+          decoration: const BoxDecoration(color: gold),
+          padding: const EdgeInsets.all(paddingHomeScreen),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              SearchBarWidget(searchText: sharedSearch),
+              const Gap(gapFileExplorerScreenTop),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const SizedBox(
                     width: sizeBoxFilterSortWidth,
                     height: sizeBoxFilterSortHeight,
                     child: ButtonSortWidget(),
@@ -87,10 +88,12 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
             ],
           ),
         ),
-        floatingActionButton: const FloatingActionButtonWidget(
-          icon: FontAwesomeIcons.squarePlus,
-          function: CreateFolderScreen(),
-          innerColor: gold,
-        ));
+      ),
+      floatingActionButton: const FloatingActionButtonWidget(
+        icon: FontAwesomeIcons.squarePlus,
+        function: CreateFolderScreen(),
+        innerColor: gold,
+      ),
+    );
   }
 }

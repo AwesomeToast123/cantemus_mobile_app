@@ -1,5 +1,5 @@
 import 'package:cantemus_mobile/data/item_card_data.dart';
-import 'package:cantemus_mobile/widgets/folder_widget/folder_widget.dart';
+import 'package:cantemus_mobile/features/folder_content_screen/folder_content_screen.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/dialog_share_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/icon_file_type_widget.dart';
 import 'package:flutter/material.dart';
@@ -50,7 +50,10 @@ class _ListItemCardState extends State<ListItemCard> {
                         context,
                         data.data[index].isFolder
                             ? MaterialPageRoute(
-                                builder: (context) => const FolderWidget())
+                                builder: (context) => FolderContentScreen(
+                                  title: data.data[index].title,
+                                ),
+                              )
                             : MaterialPageRoute(
                                 builder: (context) => Container(),
                               ),

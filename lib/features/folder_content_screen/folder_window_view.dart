@@ -1,6 +1,6 @@
 import 'package:cantemus_mobile/data/item_card_data.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/item_screen_window_mode.dart';
+import 'package:cantemus_mobile/widgets/bottom_nav_widgets/item_screen_window_folder.dart';
 import 'package:flutter/material.dart';
 
 class FolderWindowView extends StatefulWidget {
@@ -22,17 +22,17 @@ class _FolderWindowViewState extends State<FolderWindowView> {
         mainAxisSpacing: windowMainAxisSpacing,
         crossAxisCount: windowCrossAxisCount,
       ),
-      itemCount: data.data.length,
+      itemCount: data.dataSampleFolder.length,
       itemBuilder: (context, index) {
         return SizedBox(
           height: sizedBoxWidthWindow,
           width: sizedBoxHeightWindow,
-          child: ItemScreenWindow(
-            isFolder: data.data[index].isFolder,
-            title: data.data[index].title,
-            fileExtension: data.data[index].fileExtension,
-            modified: data.data[index].dateModified,
-            owner: data.data[index].owner,
+          child: ItemScreenWindowFolder(
+            isFolder: data.dataSampleFolder[index].isFolder,
+            title: data.dataSampleFolder[index].title,
+            fileExtension: data.dataSampleFolder[index].fileExtension,
+            modified: data.dataSampleFolder[index].dateModified,
+            owner: data.dataSampleFolder[index].owner,
           ),
         );
       },

@@ -13,36 +13,27 @@ class FileExplorerList extends StatefulWidget {
 }
 
 class _FileExplorerListState extends State<FileExplorerList> {
-  TextEditingController sharedSearch = TextEditingController();
-
-  List<bool> isFolderList = [true, false];
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return const Scaffold(
       backgroundColor: gold,
       body: Column(
         children: [
-          const FavoriteItemCardHeader(
+          FavoriteItemCardHeader(
             textStart: nameItemHeader,
             textEnd: ownerItemHeader,
           ),
           Expanded(
-            child: ListView.builder(
-              shrinkWrap: true,
-              itemCount: itemCountPlaceHolderValue,
-              itemBuilder: (BuildContext context, int index) {
-                return const Column(
-                  children: [
-                    Gap(gapFavoriteCardSeparator),
-                    SizedBox(
-                      height: sizedBoxHeightToggle,
-                      width: sizedBoxWidthToggle,
-                      child: ListItemCard(),
-                    ),
-                  ],
-                );
-              },
+            child: Column(
+              children: [
+                Gap(gapFavoriteCardSeparator),
+                SizedBox(
+                  height: sizedBoxHeightToggle,
+                  width: sizedBoxWidthToggle,
+                  child: ListItemCard(),
+                ),
+              ],
             ),
           ),
         ],
