@@ -1,5 +1,5 @@
+import 'package:cantemus_mobile/widgets/universal_widgets/appbar_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:cantemus_mobile/features/events_screen/event_create_screen/create_events_content.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
@@ -9,36 +9,12 @@ class CreateEventsBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return const Scaffold(
       backgroundColor: gold,
-      appBar: AppBar(
-        scrolledUnderElevation: 0.0,
-        iconTheme: const IconThemeData(color: grey),
-        backgroundColor: gold,
-        title: const Text(
-          createEventText,
-          style: TextStyle(
-            color: grey,
-            fontSize: fontSizeHeader,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        actions: const [
-          Padding(
-            padding: EdgeInsets.only(right: paddingValueSeperate),
-            child: Icon(
-              FontAwesomeIcons.rocketchat,
-              color: brown,
-              size: iconSizeAppBar,
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.only(right: paddingValueSeperate),
-            child: CircleAvatar(backgroundColor: brown),
-          ),
-        ],
+      appBar: AppBarWidget(
+        headerText: createEventText,
       ),
-      body: const CreateEventContent(),
+      body: CreateEventContent(),
     );
   }
 }

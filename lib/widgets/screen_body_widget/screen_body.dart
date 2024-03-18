@@ -1,11 +1,10 @@
 import 'package:cantemus_mobile/features/file_explorer_screen/file_explorer_screen.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/appbar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:cantemus_mobile/features/chat_room_screens/chat_room_list/chat_room_list.dart';
 import 'package:cantemus_mobile/features/events_screen/event_list_screen/events_list_screen.dart';
 import 'package:cantemus_mobile/features/favorites_screen/favorites_screen.dart';
 import 'package:cantemus_mobile/features/home_screen/home_screen_content.dart';
-import 'package:cantemus_mobile/features/profile_screen/profile_screen.dart';
 import 'package:cantemus_mobile/features/shared_screen/shared_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
@@ -26,6 +25,7 @@ class ScreenBody extends StatefulWidget {
 
 class _ScreenBodyState extends State<ScreenBody> {
   int _selectedIndex = selectIndexValue;
+
   final screens = [
     const HomeScreenContent(),
     const SharedScreen(),
@@ -45,45 +45,7 @@ class _ScreenBodyState extends State<ScreenBody> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        scrolledUnderElevation: elevationShadowButton,
-        backgroundColor: gold,
-        automaticallyImplyLeading: false,
-        title: Text(
-          headerTexts[_selectedIndex],
-          style: const TextStyle(
-            color: grey,
-            fontSize: fontSizeHeader,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: paddingValueSeperate),
-            child: IconButton(
-              icon: const Icon(
-                FontAwesomeIcons.rocketchat,
-                color: brown,
-                size: iconSizeAppBar,
-              ),
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const ChatRoomList()),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: paddingValueSeperate),
-            child: GestureDetector(
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const ProfileScreen()),
-              ),
-              child: const CircleAvatar(backgroundColor: brown),
-            ),
-          ),
-        ],
-      ),
+      appBar: AppBarWidget(headerText: headerTexts[_selectedIndex]),
       body: screens[_selectedIndex],
       bottomNavigationBar: Theme(
         data: Theme.of(context).copyWith(
