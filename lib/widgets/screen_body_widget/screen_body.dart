@@ -1,7 +1,7 @@
 import 'package:cantemus_mobile/features/file_explorer_screen/file_explorer_screen.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/appbar_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/bottom_nav_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:cantemus_mobile/features/events_screen/event_list_screen/events_list_screen.dart';
 import 'package:cantemus_mobile/features/favorites_screen/favorites_screen.dart';
 import 'package:cantemus_mobile/features/home_screen/home_screen_content.dart';
@@ -24,7 +24,7 @@ class ScreenBody extends StatefulWidget {
 }
 
 class _ScreenBodyState extends State<ScreenBody> {
-  int _selectedIndex = selectIndexValue;
+  int _selectedIndex = 0;
 
   final screens = [
     const HomeScreenContent(),
@@ -42,6 +42,12 @@ class _ScreenBodyState extends State<ScreenBody> {
     fileExplorerText,
   ];
 
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -51,59 +57,9 @@ class _ScreenBodyState extends State<ScreenBody> {
         data: Theme.of(context).copyWith(
           canvasColor: brown,
         ),
-        child: BottomNavigationBar(
-          unselectedLabelStyle: const TextStyle(
-            color: Colors.white,
-            fontSize: fontSizeLabelStyle,
-          ),
-          fixedColor: white,
-          backgroundColor: brown,
-          showSelectedLabels: false,
-          showUnselectedLabels: false,
-          items: const <BottomNavigationBarItem>[
-            BottomNavigationBarItem(
-              icon: Icon(
-                FontAwesomeIcons.house,
-                color: white,
-                size: iconSizeBotNav,
-              ),
-              label: emptyLabel,
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(
-                FontAwesomeIcons.squareShareNodes,
-                color: white,
-                size: iconSizeBotNav,
-              ),
-              label: emptyLabel,
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(
-                Icons.star,
-                color: white,
-                size: iconSizeBotNav,
-              ),
-              label: emptyLabel,
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(
-                Icons.event,
-                color: white,
-                size: iconSizeBotNav,
-              ),
-              label: emptyLabel,
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(
-                Icons.folder_rounded,
-                color: white,
-                size: iconSizeBotNav,
-              ),
-              label: emptyLabel,
-            ),
-          ],
-          onTap: (index) => setState(() => _selectedIndex = index),
-          currentIndex: _selectedIndex,
+        child: BottomNavWidget(
+          screenIndex: _selectedIndex,
+          onItemTapped: _onItemTapped,
         ),
       ),
     );

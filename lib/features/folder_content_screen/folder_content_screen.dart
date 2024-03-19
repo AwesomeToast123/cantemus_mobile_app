@@ -1,10 +1,16 @@
 import 'package:cantemus_mobile/features/creation_screens/create_folder_screen/create_folder_screen.dart';
+import 'package:cantemus_mobile/features/events_screen/event_list_screen/events_list_screen.dart';
+import 'package:cantemus_mobile/features/favorites_screen/favorites_screen.dart';
+import 'package:cantemus_mobile/features/file_explorer_screen/file_explorer_screen.dart';
 import 'package:cantemus_mobile/features/folder_content_screen/folder_list_view.dart';
 import 'package:cantemus_mobile/features/folder_content_screen/folder_window_view.dart';
+import 'package:cantemus_mobile/features/home_screen/home_screen_content.dart';
+import 'package:cantemus_mobile/features/shared_screen/shared_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/appbar_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/bottom_nav_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/button_sort.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/floating_action_button.dart';
 import 'package:flutter/material.dart';
@@ -26,13 +32,37 @@ class FolderContentScreen extends StatefulWidget {
 class _FolderContentScreenState extends State<FolderContentScreen> {
   TextEditingController sharedSearch = TextEditingController();
 
+  int _selectedIndex = 0;
+
+  final screens = [
+    const HomeScreenContent(),
+    const SharedScreen(),
+    const FavoritesScreen(),
+    const EventsScreen(),
+    const FileExplorerScreen(),
+  ];
+
+  final headerTexts = [
+    homeHeaderText,
+    sharedHeaderText,
+    favoriteHeaderText,
+    eventsHeaderText,
+    fileExplorerText,
+  ];
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
   @override
   void dispose() {
     sharedSearch.dispose();
     super.dispose();
   }
 
-  final screens = [
+  final screensFolder = [
     const FolderListView(),
     const FolderWindowView(),
   ];
@@ -96,7 +126,7 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
               ),
               const Gap(gapToggleButtonsAndHeader),
               Expanded(
-                child: screens[isSelect.indexOf(true)],
+                child: screensFolder[isSelect.indexOf(true)],
               ),
             ],
           ),
@@ -105,6 +135,10 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
           icon: FontAwesomeIcons.squarePlus,
           function: CreateFolderScreen(),
           innerColor: gold,
+        ),
+        bottomNavigationBar: BottomNavWidget(
+          screenIndex: _selectedIndex,
+          onItemTapped: _onItemTapped,
         ),
       ),
     );

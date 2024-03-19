@@ -82,12 +82,4 @@ class ItemCardData {
       fileExtension: '.pdf',
     ),
   ];
-
-  final menuItem = const <String>[
-    "Name",
-    "Last Modified",
-    "Last Opened",
-    "Last Modified by me",
-    "Last Opened by me",
-  ];
 }

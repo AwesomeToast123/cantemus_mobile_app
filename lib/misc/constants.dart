@@ -373,7 +373,7 @@ const double paddingHorizontalToggle = 20;
 //Favorite item card folder
 const int placeholderItemCountFolder = 2;
 const double sizedBoxWidthToggle = 500;
-const double sizedBoxHeightToggle = 500;
+const double sizedBoxHeightToggle = 400;
 
 //Folder items
 const double folderIconSize = 40;
