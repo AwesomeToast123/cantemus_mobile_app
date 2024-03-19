@@ -1,6 +1,6 @@
+import 'package:cantemus_mobile/features/folder_content_screen/folder_content_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/folder_widget/folder_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/dialog_share_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/icon_file_type_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/pdf_viewer_widget.dart';
@@ -44,19 +44,20 @@ class _ItemScreenWindowState extends State<ItemScreenWindow> {
                 context,
                 widget.isFolder
                     ? MaterialPageRoute(
-                        builder: (context) => const FolderWidget(),
+                  builder: (context) =>
+                            FolderContentScreen(title: widget.title),
                       )
                     : MaterialPageRoute(
-                        builder: (context) => const PdfViewerWidget(),
-                      ),
+                  builder: (context) => const PdfViewerWidget(),
+                ),
               ),
               child: Center(
                 child: widget.isFolder
                     ? const Icon(
-                        FontAwesomeIcons.solidFolder,
-                        size: iconSizeWindow,
-                        color: brown,
-                      )
+                  FontAwesomeIcons.solidFolder,
+                  size: iconSizeWindow,
+                  color: brown,
+                )
                     : fileTypeIcon(widget.fileExtension),
               ),
             ),

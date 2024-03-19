@@ -154,7 +154,7 @@ const double fontSizeEventNameAndPlace = 15;
 
 //favorites screen content
 const double radiusCardFavorite = 10;
-const int itemCountPlaceHolderValue = 4;
+const int itemCountPlaceHolderValue = 1;
 
 //Header
 const double radiusHeader = 10;
@@ -373,7 +373,7 @@ const double paddingHorizontalToggle = 20;
 //Favorite item card folder
 const int placeholderItemCountFolder = 2;
 const double sizedBoxWidthToggle = 500;
-const double sizedBoxHeightToggle = 400;
+const double sizedBoxHeightToggle = 450;
 
 //Folder items
 const double folderIconSize = 40;
