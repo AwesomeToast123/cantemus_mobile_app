@@ -71,25 +71,24 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        appBar: AppBarWidget(headerText: widget.title),
-        backgroundColor: gold,
-        body: Container(
-          height: MediaQuery.of(context).size.height,
-          decoration: const BoxDecoration(color: gold),
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              SearchBarWidget(searchText: sharedSearch),
-              const Gap(gapFileExplorerScreenTop),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const SizedBox(
-                    width: sizeBoxFilterSortWidth,
+    return Scaffold(
+      appBar: AppBarWidget(headerText: widget.title),
+      backgroundColor: gold,
+      body: Container(
+        height: MediaQuery.of(context).size.height,
+        decoration: const BoxDecoration(color: gold),
+        padding: const EdgeInsets.all(paddingFolderContent),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            SearchBarWidget(searchText: sharedSearch),
+            const Gap(gapFileExplorerScreenTop),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const SizedBox(
+                  width: sizeBoxFilterSortWidth,
                     height: sizeBoxFilterSortHeight,
                     child: ButtonSortWidget(),
                   ),
@@ -130,16 +129,15 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
               ),
             ],
           ),
-        ),
-        floatingActionButton: const FloatingActionButtonWidget(
-          icon: FontAwesomeIcons.squarePlus,
-          function: CreateFolderScreen(),
-          innerColor: gold,
-        ),
-        bottomNavigationBar: BottomNavWidget(
-          screenIndex: _selectedIndex,
-          onItemTapped: _onItemTapped,
-        ),
+      ),
+      floatingActionButton: const FloatingActionButtonWidget(
+        icon: FontAwesomeIcons.squarePlus,
+        function: CreateFolderScreen(),
+        innerColor: gold,
+      ),
+      bottomNavigationBar: BottomNavWidget(
+        screenIndex: _selectedIndex,
+        onItemTapped: _onItemTapped,
       ),
     );
   }
