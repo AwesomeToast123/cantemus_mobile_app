@@ -13,7 +13,6 @@ class FileExplorerList extends StatefulWidget {
 }
 
 class _FileExplorerListState extends State<FileExplorerList> {
-
   @override
   Widget build(BuildContext context) {
     return const Scaffold(

@@ -44,21 +44,24 @@ class _ItemScreenWindowFolderState extends State<ItemScreenWindowFolder> {
                 context,
                 widget.isFolder
                     ? MaterialPageRoute(
-                  builder: (context) =>
+                        builder: (context) =>
                             FolderContentScreen(title: widget.title),
                       )
                     : MaterialPageRoute(
-                  builder: (context) => const PdfViewerWidget(),
-                ),
+                        builder: (context) => const PdfViewerWidget(),
+                      ),
               ),
               child: Center(
                 child: widget.isFolder
                     ? const Icon(
-                  FontAwesomeIcons.solidFolder,
-                  size: iconSizeWindow,
-                  color: brown,
-                )
-                    : fileTypeIcon(widget.fileExtension),
+                        FontAwesomeIcons.solidFolder,
+                        size: iconSizeWindow,
+                        color: brown,
+                      )
+                    : fileTypeIcon(
+                        isWindow: true,
+                        mark: widget.fileExtension,
+                      ),
               ),
             ),
             const Gap(gapWindowBottomSeparator),
@@ -103,7 +106,9 @@ class _ItemScreenWindowFolderState extends State<ItemScreenWindowFolder> {
                       ),
                       IconButton(
                         onPressed: () => dialogBuilder(
-                            context, upcomingEventNamePlaceHolder),
+                          context,
+                          upcomingEventNamePlaceHolder,
+                        ),
                         icon: const Icon(
                           FontAwesomeIcons.ellipsisVertical,
                           color: brown,

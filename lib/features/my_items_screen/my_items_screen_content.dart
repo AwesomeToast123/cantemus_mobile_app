@@ -31,7 +31,7 @@ class _MyItemsContentState extends State<MyItemsContent> {
               decoration: const BoxDecoration(
                 color: white,
                 borderRadius:
-                BorderRadius.all(Radius.circular(radiusCardFavorite)),
+                    BorderRadius.all(Radius.circular(radiusCardFavorite)),
               ),
               child: const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,

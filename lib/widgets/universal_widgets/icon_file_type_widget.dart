@@ -3,30 +3,30 @@ import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-Icon fileTypeIcon(String mark) {
+Icon fileTypeIcon({required String mark, required bool isWindow}) {
   switch (mark) {
     case '.pdf':
-      return const Icon(
+      return Icon(
         FontAwesomeIcons.solidFilePdf,
-        size: iconSizeItemCard,
+        size: isWindow ? iconSizeWindow : iconSizeItemCard,
         color: brown,
       );
     case '.txt':
-      return const Icon(
+      return Icon(
         FontAwesomeIcons.solidFileLines,
-        size: iconSizeItemCard,
+        size: isWindow ? iconSizeWindow : iconSizeItemCard,
         color: brown,
       );
     case 'folder':
-      return const Icon(
+      return Icon(
         FontAwesomeIcons.solidFileImage,
-        size: iconSizeItemCard,
+        size: isWindow ? iconSizeWindow : iconSizeItemCard,
         color: brown,
       );
     default:
-      return const Icon(
+      return Icon(
         FontAwesomeIcons.solidFileImage,
-        size: iconSizeItemCard,
+        size: isWindow ? iconSizeWindow : iconSizeItemCard,
         color: brown,
       );
   }
