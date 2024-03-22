@@ -106,6 +106,7 @@ const sortLastModifiedText = 'Last Modified';
 const sortLastOpenedText = 'Last Opened';
 const lastModifiedByMeText = "Last Modified by me";
 const lastOpenedByMeText = "Last Opened by me";
+const modifiedText = 'Modified';
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -132,6 +133,7 @@ const double radiusOfCard = 10;
 const int itemCardCountPlaceHolder = 1;
 const double iconSizeItemCard = 40;
 const double iconSizeWindow = 70;
+const double iconSizeModified = 20;
 
 //Screen Body Widget
 const int selectIndexValue = 0;
@@ -244,6 +246,7 @@ const double gapFileExplorerScreenTop = 20;
 const double gapSharedScreenTop = 20;
 const double gapBottomModalSeparator = 10;
 const double gapItemListCardSeparator = 10;
+const double gapModifiedSeparatorIcon = 5;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;

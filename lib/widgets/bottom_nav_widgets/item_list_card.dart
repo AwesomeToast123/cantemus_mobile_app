@@ -67,7 +67,7 @@ class _ListItemCardState extends State<ListItemCard> {
                           ),
                         ),
                         child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Row(
@@ -100,7 +100,33 @@ class _ListItemCardState extends State<ListItemCard> {
                                         ),
                                       ),
                                     ),
-                                    Text(data.data[index].dateModified),
+                                    //Text(data.data[index].dateModified),
+                                    Row(
+                                      children: [
+                                        const Icon(
+                                          FontAwesomeIcons.circleUser,
+                                          color: brown,
+                                          size: iconSizeModified,
+                                        ),
+                                        const Gap(gapModifiedSeparatorIcon),
+                                        RichText(
+                                          text: TextSpan(
+                                            style: const TextStyle(
+                                              fontSize: eventNameFont,
+                                              color: brown,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                            text: modifiedText,
+                                            children: [
+                                              TextSpan(
+                                                text: data
+                                                    .data[index].dateModified,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ],
                                 ),
                               ],
@@ -109,22 +135,6 @@ class _ListItemCardState extends State<ListItemCard> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: [
-                                ConstrainedBox(
-                                  constraints: const BoxConstraints(
-                                    minHeight: minHeight,
-                                    minWidth: minWidth,
-                                    maxHeight: maxHeight,
-                                    maxWidth: maxWidth,
-                                  ),
-                                  child: Text(
-                                    data.data[index].owner,
-                                    style: const TextStyle(
-                                      color: charcoal,
-                                      fontSize: eventDescriptionFont,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
                                 IconButton(
                                   onPressed: () => dialogBuilder(
                                       context, upcomingEventNamePlaceHolder),
