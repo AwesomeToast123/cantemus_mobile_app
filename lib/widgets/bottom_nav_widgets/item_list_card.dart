@@ -100,7 +100,6 @@ class _ListItemCardState extends State<ListItemCard> {
                                         ),
                                       ),
                                     ),
-                                    //Text(data.data[index].dateModified),
                                     Row(
                                       children: [
                                         const Icon(

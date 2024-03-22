@@ -65,54 +65,34 @@ class _ItemScreenWindowState extends State<ItemScreenWindow> {
               ),
             ),
             const Gap(gapWindowBottomSeparator),
-            FittedBox(
+            Center(
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Row(
-                    children: [
-                      const Gap(gapFavoriteCardSeparator),
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(
-                            width: sizedBoxWidth,
-                            child: Text(
-                              widget.title,
-                              style: const TextStyle(
-                                fontSize: eventNameFont,
-                                color: brown,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                          Text(widget.modified),
-                        ],
-                      ),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      SizedBox(
-                        child: Text(
-                          widget.owner,
-                          style: const TextStyle(
-                            color: charcoal,
-                            fontSize: eventDescriptionFontWindow,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                      IconButton(
-                        onPressed: () => dialogBuilder(
-                            context, upcomingEventNamePlaceHolder),
-                        icon: const Icon(
-                          FontAwesomeIcons.ellipsisVertical,
+                  //const Gap(50),
+                  SizedBox(
+                    width: sizeBoxWindowWidth,
+                    child: Center(
+                      child: Text(
+                        widget.title,
+                        style: const TextStyle(
+                          fontSize: fontSizeWindow,
                           color: brown,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
-                    ],
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => dialogBuilder(
+                      context,
+                      upcomingEventNamePlaceHolder,
+                    ),
+                    icon: const Icon(
+                      FontAwesomeIcons.ellipsisVertical,
+                      color: brown,
+                    ),
                   ),
                 ],
               ),

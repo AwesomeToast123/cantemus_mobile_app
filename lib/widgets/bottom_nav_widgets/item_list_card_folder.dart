@@ -103,7 +103,6 @@ class _ListItemCardFolderState extends State<ListItemCardFolder> {
                                             ),
                                           ),
                                         ),
-                                        //Text(data.dataSampleFolder[index].dateModified),
                                         Row(
                                           children: [
                                             const Icon(

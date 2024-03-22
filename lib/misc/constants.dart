@@ -140,7 +140,7 @@ const int selectIndexValue = 0;
 
 //Upcoming event card widget
 const int itemCountPlaceHolder = 4;
-const double sizedBoxWidth = 140;
+const double sizedBoxWidth = 180;
 const double containerHeight = 65;
 const double eventNameFont = 15;
 const double eventDescriptionFont = 10;
@@ -415,3 +415,7 @@ const double sizeFromHeight = 50;
 
 //folder_content_screen
 const double paddingFolderContent = 20;
+
+//Item Screen window folder
+const double sizeBoxWindowWidth = 100;
+const double fontSizeWindow = 13;
