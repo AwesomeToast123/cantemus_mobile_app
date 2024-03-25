@@ -103,7 +103,7 @@ class _ListItemCardState extends State<ListItemCard> {
                                     Row(
                                       children: [
                                         const Icon(
-                                          FontAwesomeIcons.circleUser,
+                                          FontAwesomeIcons.solidUser,
                                           color: brown,
                                           size: iconSizeModified,
                                         ),

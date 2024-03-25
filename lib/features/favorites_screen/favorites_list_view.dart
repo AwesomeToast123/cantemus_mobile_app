@@ -1,6 +1,6 @@
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/item_list_card.dart';
+import 'package:cantemus_mobile/widgets/bottom_nav_widgets/favorites_item_card.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
@@ -26,7 +26,7 @@ class _FavoritesViewListState extends State<FavoritesViewList> {
           SizedBox(
             height: sizedBoxHeightToggle,
             width: sizedBoxWidthToggle,
-            child: ListItemCard(),
+            child: FavoritesItemCard(),
           ),
         ],
       ),

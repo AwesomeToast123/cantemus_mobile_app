@@ -419,3 +419,9 @@ const double paddingFolderContent = 20;
 //Item Screen window folder
 const double sizeBoxWindowWidth = 100;
 const double fontSizeWindow = 13;
+
+//Shared Item Card
+const double positionLeftShared = 50;
+const double positionRightShared = 50;
+const double sizedBoxStackHeight = 40;
+const double sizedBoxStackWidth = 105;
