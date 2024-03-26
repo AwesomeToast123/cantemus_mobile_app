@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 
-class ItemScreenWindow extends StatefulWidget {
+class ItemScreenWindow extends StatelessWidget {
   const ItemScreenWindow({
     this.owner = ownerPlaceHolder,
     this.title = upcomingEventNamePlaceHolder,
@@ -25,11 +25,6 @@ class ItemScreenWindow extends StatefulWidget {
   final bool isFolder;
 
   @override
-  State<ItemScreenWindow> createState() => _ItemScreenWindowState();
-}
-
-class _ItemScreenWindowState extends State<ItemScreenWindow> {
-  @override
   Widget build(BuildContext context) {
     return Card(
       child: Padding(
@@ -42,26 +37,48 @@ class _ItemScreenWindowState extends State<ItemScreenWindow> {
             GestureDetector(
               onTap: () => Navigator.push(
                 context,
-                widget.isFolder
+                isFolder
                     ? MaterialPageRoute(
-                        builder: (context) =>
-                            FolderContentScreen(title: widget.title),
+                        builder: (context) => FolderContentScreen(title: title),
                       )
                     : MaterialPageRoute(
                         builder: (context) => const PdfViewerWidget(),
                       ),
               ),
-              child: Center(
-                child: widget.isFolder
-                    ? const Icon(
-                        FontAwesomeIcons.solidFolder,
-                        size: iconSizeWindow,
-                        color: brown,
-                      )
-                    : fileTypeIcon(
-                        isWindow: true,
-                        mark: widget.fileExtension,
+              child: Stack(
+                children: [
+                  Center(
+                    child: isFolder
+                        ? const Icon(
+                            FontAwesomeIcons.solidFolder,
+                            size: iconSizeWindow,
+                            color: brown,
+                          )
+                        : fileTypeIcon(
+                            isWindow: true,
+                            mark: fileExtension,
+                          ),
+                  ),
+                  Positioned(
+                    left: leftPositionedFavorites,
+                    top: topPositionedFavorites,
+                    child: Container(
+                      width: widthFavoritesWindowIcons,
+                      height: heightFavoritesWindowIcons,
+                      decoration: BoxDecoration(
+                        color:
+                            Colors.black.withOpacity(opacityIconsWindowValue),
+                        borderRadius:
+                            BorderRadius.circular(circularIconsWindowValue),
                       ),
+                      child: const Icon(
+                        FontAwesomeIcons.userGroup,
+                        color: boldGray,
+                        size: iconSetsWindowSize,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
             const Gap(gapWindowBottomSeparator),
@@ -70,12 +87,17 @@ class _ItemScreenWindowState extends State<ItemScreenWindow> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  //const Gap(50),
+                  const Icon(
+                    FontAwesomeIcons.solidFileLines,
+                    size: iconFileTypeWindowSize,
+                    color: brown,
+                  ),
+                  const Gap(gapIconSetsWindowSeparator),
                   SizedBox(
                     width: sizeBoxWindowWidth,
                     child: Center(
                       child: Text(
-                        widget.title,
+                        title,
                         style: const TextStyle(
                           fontSize: fontSizeWindow,
                           color: brown,
