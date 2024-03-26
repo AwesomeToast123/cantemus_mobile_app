@@ -61,6 +61,7 @@ class _ItemScreenWindowFolderState extends State<ItemScreenWindowFolder> {
                     : fileTypeIcon(
                         isWindow: true,
                         mark: widget.fileExtension,
+                        size: iconSizeWindow,
                       ),
               ),
             ),

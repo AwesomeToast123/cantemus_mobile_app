@@ -57,6 +57,7 @@ class FavoritesWindowMode extends StatelessWidget {
                         : fileTypeIcon(
                             isWindow: true,
                             mark: fileExtension,
+                            size: iconSizeWindow,
                           ),
                   ),
                   Positioned(
@@ -98,10 +99,10 @@ class FavoritesWindowMode extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(
-                    FontAwesomeIcons.solidFileLines,
+                  fileTypeIcon(
+                    isWindow: true,
+                    mark: fileExtension,
                     size: iconFileTypeWindowSize,
-                    color: brown,
                   ),
                   const Gap(gapIconSetsWindowSeparator),
                   SizedBox(

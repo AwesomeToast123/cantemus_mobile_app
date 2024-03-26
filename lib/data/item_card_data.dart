@@ -7,7 +7,7 @@ class ItemCardData {
       dateModified: "13-02-2023",
       owner: "Ramona Flowers",
       isFolder: true,
-      fileExtension: '.pdf',
+      fileExtension: 'folder',
     ),
     ItemCardModel(
       title: "Choir Rehearsal2",
@@ -31,11 +31,12 @@ class ItemCardData {
       fileExtension: '.pdf',
     ),
     ItemCardModel(
-        title: "Choir Rehearsal5",
-        dateModified: "13-02-2023",
-        owner: "Scott Pilgrim",
-        isFolder: true,
-        fileExtension: '.pdf'),
+      title: "Choir Rehearsal5",
+      dateModified: "13-02-2023",
+      owner: "Scott Pilgrim",
+      isFolder: false,
+      fileExtension: 'folder',
+    ),
     ItemCardModel(
       title: "Choir Rehearsal6",
       dateModified: "13-04-2023",
@@ -75,7 +76,7 @@ class ItemCardData {
       fileExtension: '.txt',
     ),
     ItemCardModel(
-      title: "Choir Rehearsal8",
+      title: "OJT",
       dateModified: "13-07-2023",
       owner: "Michael Sandevo",
       isFolder: false,

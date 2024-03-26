@@ -93,17 +93,19 @@ class _SharedItemCardState extends State<SharedItemCard> {
                                           backgroundColor: brown,
                                           child: CircleAvatar(
                                             child: data.data[index].isFolder
-                                                ? const Icon(FontAwesomeIcons
-                                                    .solidFolder)
+                                                ? const Icon(
+                                                    FontAwesomeIcons
+                                                        .solidFolder,
+                                                  )
                                                 : sharedIconFileType(
-                                                    mark: widget.fileExtension),
+                                                    mark: widget.fileExtension,
+                                                  ),
                                           ),
                                         ),
                                       ),
                                     ],
                                   ),
                                 ),
-                                const Gap(gapFavoriteCardSeparator),
                                 Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   crossAxisAlignment: CrossAxisAlignment.start,
