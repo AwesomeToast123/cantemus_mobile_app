@@ -247,6 +247,7 @@ const double gapSharedScreenTop = 20;
 const double gapBottomModalSeparator = 10;
 const double gapItemListCardSeparator = 10;
 const double gapModifiedSeparatorIcon = 5;
+const double gapIconSetsWindowSeparator = 10;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -417,7 +418,7 @@ const double sizeFromHeight = 50;
 const double paddingFolderContent = 20;
 
 //Item Screen window folder
-const double sizeBoxWindowWidth = 100;
+const double sizeBoxWindowWidth = 70;
 const double fontSizeWindow = 13;
 
 //Shared Item Card
@@ -425,3 +426,14 @@ const double positionLeftShared = 50;
 const double positionRightShared = 50;
 const double sizedBoxStackHeight = 40;
 const double sizedBoxStackWidth = 105;
+
+//Window mode Icon sets
+const double widthFavoritesWindowIcons = 50;
+const double heightFavoritesWindowIcons = 20;
+const double opacityIconsWindowValue = 0.09;
+const double circularIconsWindowValue = 10;
+const double circularIconsWindowValueSingle = 10;
+const double iconSetsWindowSize = 15;
+const double iconFileTypeWindowSize = 30;
+const double leftPositionedFavorites = 110;
+const double topPositionedFavorites = 50;

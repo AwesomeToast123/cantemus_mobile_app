@@ -8,22 +8,33 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   const AppBarWidget({
     required this.headerText,
+    this.isPop = false,
     super.key,
   });
 
   final String headerText;
+  final bool isPop;
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      leading: IconButton(
+        icon: const Icon(
+          Icons.arrow_back,
+          color: boldGray,
+        ),
+        onPressed: () => Navigator.pop(context),
+      ),
       iconTheme: const IconThemeData(color: grey),
       scrolledUnderElevation: elevationShadowButton,
       backgroundColor: gold,
       automaticallyImplyLeading: false,
+      elevation: 0.0,
+      titleSpacing: 10.0,
       title: Text(
         headerText,
         style: const TextStyle(
-          color: grey,
+          color: boldGray,
           fontSize: fontSizeHeader,
           fontWeight: FontWeight.bold,
         ),

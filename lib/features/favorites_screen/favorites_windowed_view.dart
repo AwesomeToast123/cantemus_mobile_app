@@ -1,6 +1,6 @@
 import 'package:cantemus_mobile/data/item_card_data.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/item_screen_window_mode.dart';
+import 'package:cantemus_mobile/widgets/bottom_nav_widgets/favorites_window_mode.dart';
 import 'package:flutter/material.dart';
 
 class FavoritesScreenWindow extends StatefulWidget {
@@ -27,7 +27,7 @@ class _FavoritesScreenWindowState extends State<FavoritesScreenWindow> {
         return SizedBox(
           height: sizedBoxWidthWindow,
           width: sizedBoxHeightWindow,
-          child: ItemScreenWindow(
+          child: FavoritesWindowMode(
             isFolder: data.data[index].isFolder,
             title: data.data[index].title,
             fileExtension: data.data[index].fileExtension,

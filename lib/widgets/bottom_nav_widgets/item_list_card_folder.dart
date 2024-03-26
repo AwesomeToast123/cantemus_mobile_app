@@ -65,7 +65,7 @@ class _ListItemCardFolderState extends State<ListItemCardFolder> {
                             decoration: const BoxDecoration(
                               color: white,
                               borderRadius: BorderRadius.all(
-                                Radius.circular(radiusOfCard)),
+                                  Radius.circular(radiusOfCard)),
                             ),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -106,7 +106,7 @@ class _ListItemCardFolderState extends State<ListItemCardFolder> {
                                         Row(
                                           children: [
                                             const Icon(
-                                              FontAwesomeIcons.circleUser,
+                                              FontAwesomeIcons.solidUser,
                                               color: brown,
                                               size: iconSizeModified,
                                             ),
