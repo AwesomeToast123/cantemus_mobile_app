@@ -3,7 +3,7 @@ import 'package:cantemus_mobile/features/folder_content_screen/folder_content_sc
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/dialog_share_widget.dart';
-import 'package:cantemus_mobile/widgets/universal_widgets/icon_repo_shared.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/icon_file_type_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -97,8 +97,10 @@ class _SharedItemCardState extends State<SharedItemCard> {
                                                     FontAwesomeIcons
                                                         .solidFolder,
                                                   )
-                                                : sharedIconFileType(
+                                                : fileTypeIcon(
                                                     mark: widget.fileExtension,
+                                                    size: iconDefaultSize,
+                                                    color: white,
                                                   ),
                                           ),
                                         ),
@@ -136,7 +138,7 @@ class _SharedItemCardState extends State<SharedItemCard> {
                                               color: brown,
                                               fontWeight: FontWeight.bold,
                                             ),
-                                            text: "Shared",
+                                            text: sharedHeaderText,
                                             children: [
                                               TextSpan(
                                                 text: data

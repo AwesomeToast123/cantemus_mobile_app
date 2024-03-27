@@ -55,7 +55,6 @@ class FavoritesWindowMode extends StatelessWidget {
                             color: brown,
                           )
                         : fileTypeIcon(
-                            isWindow: true,
                             mark: fileExtension,
                             size: iconSizeWindow,
                           ),
@@ -100,7 +99,6 @@ class FavoritesWindowMode extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   fileTypeIcon(
-                    isWindow: true,
                     mark: fileExtension,
                     size: iconFileTypeWindowSize,
                   ),

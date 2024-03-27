@@ -59,7 +59,6 @@ class _ItemScreenWindowFolderState extends State<ItemScreenWindowFolder> {
                         color: brown,
                       )
                     : fileTypeIcon(
-                        isWindow: true,
                         mark: widget.fileExtension,
                         size: iconSizeWindow,
                       ),

@@ -81,7 +81,6 @@ class _FavoritesItemCardState extends State<FavoritesItemCard> {
                                         color: brown,
                                       )
                                     : fileTypeIcon(
-                                        isWindow: false,
                                         mark: widget.fileExtension,
                                         size: iconSizeItemCard),
                                 const Gap(gapFavoriteCardSeparator),

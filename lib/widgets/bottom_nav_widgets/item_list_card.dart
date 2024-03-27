@@ -81,7 +81,6 @@ class _ListItemCardState extends State<ListItemCard> {
                                         color: brown,
                                       )
                                     : fileTypeIcon(
-                                        isWindow: false,
                                         mark: widget.fileExtension,
                                         size: iconSizeItemCard),
                                 const Gap(gapFavoriteCardSeparator),

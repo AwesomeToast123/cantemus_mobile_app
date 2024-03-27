@@ -89,46 +89,44 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
               children: [
                 const SizedBox(
                   width: sizeBoxFilterSortWidth,
-                    height: sizeBoxFilterSortHeight,
-                    child: ButtonSortWidget(),
-                  ),
-                  ToggleButtons(
-                    isSelected: isSelect,
-                    selectedColor: Colors.white,
-                    color: brown,
-                    fillColor: brown,
-                    textStyle: const TextStyle(fontWeight: FontWeight.bold),
-                    renderBorder: true,
-                    borderColor: brown,
-                    borderRadius: BorderRadius.circular(radiusToggleButton),
-                    children: const [
-                      Icon(FontAwesomeIcons.alignJustify),
-                      Icon(FontAwesomeIcons.tableCells),
-                    ],
-                    onPressed: (int newIndex) {
-                      setState(
-                        () {
-                          for (int index = 0;
-                              index < isSelect.length;
-                              index++) {
-                            if (index == newIndex) {
-                              isSelect[index] = true;
-                            } else {
-                              isSelect[index] = false;
-                            }
+                  height: sizeBoxFilterSortHeight,
+                  child: ButtonSortWidget(),
+                ),
+                ToggleButtons(
+                  isSelected: isSelect,
+                  selectedColor: Colors.white,
+                  color: brown,
+                  fillColor: brown,
+                  textStyle: const TextStyle(fontWeight: FontWeight.bold),
+                  renderBorder: true,
+                  borderColor: brown,
+                  borderRadius: BorderRadius.circular(radiusToggleButton),
+                  children: const [
+                    Icon(FontAwesomeIcons.alignJustify),
+                    Icon(FontAwesomeIcons.tableCells),
+                  ],
+                  onPressed: (int newIndex) {
+                    setState(
+                      () {
+                        for (int index = 0; index < isSelect.length; index++) {
+                          if (index == newIndex) {
+                            isSelect[index] = true;
+                          } else {
+                            isSelect[index] = false;
                           }
-                        },
-                      );
-                    },
-                  ),
-                ],
-              ),
-              const Gap(gapToggleButtonsAndHeader),
-              Expanded(
-                child: screensFolder[isSelect.indexOf(true)],
-              ),
-            ],
-          ),
+                        }
+                      },
+                    );
+                  },
+                ),
+              ],
+            ),
+            const Gap(gapToggleButtonsAndHeader),
+            Expanded(
+              child: screensFolder[isSelect.indexOf(true)],
+            ),
+          ],
+        ),
       ),
       floatingActionButton: const FloatingActionButtonWidget(
         icon: FontAwesomeIcons.squarePlus,

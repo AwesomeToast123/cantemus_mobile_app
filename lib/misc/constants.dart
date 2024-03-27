@@ -437,3 +437,5 @@ const double iconSetsWindowSize = 15;
 const double iconFileTypeWindowSize = 30;
 const double leftPositionedFavorites = 110;
 const double topPositionedFavorites = 50;
+
+const double iconDefaultSize = 24.0;
