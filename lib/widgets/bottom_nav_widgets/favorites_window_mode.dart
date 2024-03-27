@@ -60,8 +60,8 @@ class FavoritesWindowMode extends StatelessWidget {
                           ),
                   ),
                   Positioned(
-                    left: leftPositionedFavorites,
-                    top: topPositionedFavorites,
+                    left: leftPositionedFavoritesGroup,
+                    top: topPositionedFavoritesGroup,
                     child: Container(
                       width: widthFavoritesWindowIcons,
                       height: heightFavoritesWindowIcons,

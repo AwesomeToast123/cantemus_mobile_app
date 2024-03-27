@@ -60,17 +60,12 @@ class ItemScreenWindow extends StatelessWidget {
                           ),
                   ),
                   Positioned(
-                    left: leftPositionedFavorites,
-                    top: topPositionedFavorites,
-                    child: Container(
-                      width: widthFavoritesWindowIcons,
-                      height: heightFavoritesWindowIcons,
-                      decoration: BoxDecoration(
-                        color:
-                            Colors.black.withOpacity(opacityIconsWindowValue),
-                        borderRadius:
-                            BorderRadius.circular(circularIconsWindowValue),
-                      ),
+                    left: leftPositionedFavoritesSingle,
+                    top: topPositionedFavoritesSingle,
+                    child: CircleAvatar(
+                      radius: radiusCircleWindow,
+                      backgroundColor:
+                          Colors.black.withOpacity(opacityIconsWindowValue),
                       child: const Icon(
                         FontAwesomeIcons.userGroup,
                         color: boldGray,

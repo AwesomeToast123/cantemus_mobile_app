@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 
-class ItemScreenWindowFolder extends StatefulWidget {
+class ItemScreenWindowFolder extends StatelessWidget {
   const ItemScreenWindowFolder({
     this.owner = ownerPlaceHolder,
     this.title = upcomingEventNamePlaceHolder,
@@ -25,11 +25,6 @@ class ItemScreenWindowFolder extends StatefulWidget {
   final bool isFolder;
 
   @override
-  State<ItemScreenWindowFolder> createState() => _ItemScreenWindowFolderState();
-}
-
-class _ItemScreenWindowFolderState extends State<ItemScreenWindowFolder> {
-  @override
   Widget build(BuildContext context) {
     return Card(
       child: Padding(
@@ -42,26 +37,43 @@ class _ItemScreenWindowFolderState extends State<ItemScreenWindowFolder> {
             GestureDetector(
               onTap: () => Navigator.push(
                 context,
-                widget.isFolder
+                isFolder
                     ? MaterialPageRoute(
-                        builder: (context) =>
-                            FolderContentScreen(title: widget.title),
+                        builder: (context) => FolderContentScreen(title: title),
                       )
                     : MaterialPageRoute(
                         builder: (context) => const PdfViewerWidget(),
                       ),
               ),
-              child: Center(
-                child: widget.isFolder
-                    ? const Icon(
-                        FontAwesomeIcons.solidFolder,
-                        size: iconSizeWindow,
-                        color: brown,
-                      )
-                    : fileTypeIcon(
-                        mark: widget.fileExtension,
-                        size: iconSizeWindow,
+              child: Stack(
+                children: [
+                  Center(
+                    child: isFolder
+                        ? const Icon(
+                            FontAwesomeIcons.solidFolder,
+                            size: iconSizeWindow,
+                            color: brown,
+                          )
+                        : fileTypeIcon(
+                            mark: fileExtension,
+                            size: iconSizeWindow,
+                          ),
+                  ),
+                  Positioned(
+                    left: leftPositionedFavoritesSingle,
+                    top: topPositionedFavoritesSingle,
+                    child: CircleAvatar(
+                      radius: radiusCircleWindow,
+                      backgroundColor:
+                          Colors.black.withOpacity(opacityIconsWindowValue),
+                      child: const Icon(
+                        FontAwesomeIcons.userGroup,
+                        color: boldGray,
+                        size: iconSetsWindowSize,
                       ),
+                    ),
+                  ),
+                ],
               ),
             ),
             const Gap(gapWindowBottomSeparator),
@@ -70,12 +82,16 @@ class _ItemScreenWindowFolderState extends State<ItemScreenWindowFolder> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  //const Gap(50),
+                  fileTypeIcon(
+                    mark: fileExtension,
+                    size: iconFileTypeWindowSize,
+                  ),
+                  const Gap(gapIconSetsWindowSeparator),
                   SizedBox(
                     width: sizeBoxWindowWidth,
                     child: Center(
                       child: Text(
-                        widget.title,
+                        title,
                         style: const TextStyle(
                           fontSize: fontSizeWindow,
                           color: brown,

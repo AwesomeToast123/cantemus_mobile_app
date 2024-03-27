@@ -433,9 +433,12 @@ const double heightFavoritesWindowIcons = 20;
 const double opacityIconsWindowValue = 0.09;
 const double circularIconsWindowValue = 10;
 const double circularIconsWindowValueSingle = 10;
-const double iconSetsWindowSize = 15;
+const double iconSetsWindowSize = 13;
 const double iconFileTypeWindowSize = 30;
-const double leftPositionedFavorites = 110;
-const double topPositionedFavorites = 50;
+const double leftPositionedFavoritesGroup = 115;
+const double topPositionedFavoritesGroup = 50;
+const double leftPositionedFavoritesSingle = 130;
+const double topPositionedFavoritesSingle = 35;
+const double radiusCircleWindow = 15;
 
 const double iconDefaultSize = 24.0;
