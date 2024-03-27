@@ -143,7 +143,7 @@ const int itemCountPlaceHolder = 4;
 const double sizedBoxWidth = 180;
 const double containerHeight = 65;
 const double eventNameFont = 15;
-const double eventDescriptionFont = 10;
+const double eventDescriptionFont = 13;
 const double eventDescriptionFontWindow = 15;
 
 //Todays event widget
@@ -159,7 +159,7 @@ const double radiusCardFavorite = 10;
 const int itemCountPlaceHolderValue = 1;
 
 //Header
-const double radiusHeader = 10;
+const double radiusHeader = 6;
 const double titleFontHeader = 25;
 const double viewMoreFontHeader = 12;
 const double headerHeight = 50;
@@ -377,7 +377,7 @@ const double paddingHorizontalToggle = 20;
 //Favorite item card folder
 const int placeholderItemCountFolder = 2;
 const double sizedBoxWidthToggle = 500;
-const double sizedBoxHeightToggle = 450;
+const double sizedBoxHeightToggle = 520;
 
 //Folder items
 const double folderIconSize = 40;

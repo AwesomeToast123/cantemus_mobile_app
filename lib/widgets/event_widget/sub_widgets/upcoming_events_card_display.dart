@@ -74,8 +74,9 @@ class _UpcomingEventsCardDisplayState extends State<UpcomingEventsCardDisplay> {
                           child: Text(
                             placeHolderDescription,
                             style: TextStyle(
-                              color: grey,
+                              color: boldGray,
                               fontSize: eventDescriptionFont,
+                              fontWeight: FontWeight.w400,
                             ),
                           ),
                         ),
