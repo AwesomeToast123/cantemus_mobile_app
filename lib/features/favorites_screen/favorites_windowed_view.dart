@@ -1,6 +1,6 @@
 import 'package:cantemus_mobile/data/item_card_data.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/favorites_window_mode.dart';
+import 'package:cantemus_mobile/widgets/favorites_tab_widget/favorites_window_mode.dart';
 import 'package:flutter/material.dart';
 
 class FavoritesScreenWindow extends StatefulWidget {

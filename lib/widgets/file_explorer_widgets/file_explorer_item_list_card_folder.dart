@@ -83,7 +83,7 @@ class _ListItemCardFolderState extends State<ListItemCardFolder> {
                                           )
                                         : fileTypeIcon(
                                             mark: widget.fileExtension,
-                                             size: iconSizeItemCard),
+                                            size: iconSizeItemCard),
                                     const Gap(gapFavoriteCardSeparator),
                                     Column(
                                       mainAxisAlignment:

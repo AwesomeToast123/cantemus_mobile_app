@@ -1,6 +1,6 @@
 import 'package:cantemus_mobile/data/item_card_data.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/shared_window_mode.dart';
+import 'package:cantemus_mobile/widgets/shared_tab_widgets/shared_window_mode.dart';
 import 'package:flutter/material.dart';
 
 class SharedScreenWindowed extends StatefulWidget {

@@ -1,6 +1,6 @@
 import 'package:cantemus_mobile/data/item_card_data.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/item_screen_window_folder.dart';
+import 'package:cantemus_mobile/widgets/file_explorer_widgets/file_explorer_item_screen_window_folder.dart';
 import 'package:flutter/material.dart';
 
 class FolderWindowView extends StatefulWidget {

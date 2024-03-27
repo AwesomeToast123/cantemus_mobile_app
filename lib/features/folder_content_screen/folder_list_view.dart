@@ -1,6 +1,6 @@
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/item_list_card_folder.dart';
+import 'package:cantemus_mobile/widgets/file_explorer_widgets/file_explorer_item_list_card_folder.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 

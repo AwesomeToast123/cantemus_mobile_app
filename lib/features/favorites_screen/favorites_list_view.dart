@@ -1,6 +1,6 @@
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/favorites_item_card.dart';
+import 'package:cantemus_mobile/widgets/favorites_tab_widget/favorites_item_card.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
