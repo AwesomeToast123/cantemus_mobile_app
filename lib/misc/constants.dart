@@ -413,6 +413,8 @@ const double maxWidth = 55.0;
 
 //Appbar widget
 const double sizeFromHeight = 50;
+const double titleSpacingValue = 25.0;
+const double elevationValue = 0.0;
 
 //folder_content_screen
 const double paddingFolderContent = 20;

@@ -72,7 +72,10 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBarWidget(headerText: widget.title),
+      appBar: AppBarWidget(
+        headerText: widget.title,
+        isLeading: true,
+      ),
       backgroundColor: gold,
       body: Container(
         height: MediaQuery.of(context).size.height,
