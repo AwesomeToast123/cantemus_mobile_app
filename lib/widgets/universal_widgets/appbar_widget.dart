@@ -10,12 +10,14 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     required this.headerText,
     this.isLeading = false,
     this.isPop = false,
+    this.titleSpacingValue = titleSpacingDefaultValue,
     super.key,
   });
 
   final String headerText;
   final bool isPop;
   final bool isLeading;
+  final double titleSpacingValue;
 
   @override
   Widget build(BuildContext context) {

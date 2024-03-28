@@ -174,7 +174,7 @@ const double fontSizeHeaderWelcome = 32;
 const double paddingHomeScreen = 20;
 
 //appbar
-const double fontSizeHeader = 20;
+const double fontSizeHeader = 23;
 const double paddingValueSeperate = 18;
 const double iconSizeAppBar = 30;
 
@@ -413,7 +413,8 @@ const double maxWidth = 55.0;
 
 //Appbar widget
 const double sizeFromHeight = 50;
-const double titleSpacingValue = 25.0;
+const double titleSpacingDefaultValue = 25.0;
+const double titleSpacingPopValue = 5.0;
 const double elevationValue = 0.0;
 
 //folder_content_screen

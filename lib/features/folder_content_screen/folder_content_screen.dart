@@ -75,6 +75,7 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
       appBar: AppBarWidget(
         headerText: widget.title,
         isLeading: true,
+        titleSpacingValue: titleSpacingPopValue,
       ),
       backgroundColor: gold,
       body: Container(
