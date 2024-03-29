@@ -98,7 +98,8 @@ class _SharedItemCardState extends State<SharedItemCard> {
                                                         .solidFolder,
                                                   )
                                                 : fileTypeIcon(
-                                                    mark: widget.fileExtension,
+                                                    mark: data.data[index]
+                                                        .fileExtension,
                                                     size: iconDefaultSize,
                                                     color: white,
                                                   ),
