@@ -4,14 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class ButtonSortItem extends StatefulWidget {
-  const ButtonSortItem({
+  ButtonSortItem({
     required this.text,
     required this.icon,
+    required this.isSelected,
     super.key,
   });
 
   final String text;
   final IconData icon;
+  bool isSelected;
 
   @override
   State<ButtonSortItem> createState() => _ButtonSortItemState();
@@ -25,7 +27,7 @@ class _ButtonSortItemState extends State<ButtonSortItem> {
     return GestureDetector(
       child: Row(
         children: [
-          isPressed == false
+          widget.isSelected == false
               ? Container()
               : Icon(
                   widget.icon,
@@ -43,7 +45,7 @@ class _ButtonSortItemState extends State<ButtonSortItem> {
         ],
       ),
       onTap: () {
-        setState(() => isPressed = true);
+        setState(() => widget.isSelected = !widget.isSelected);
       },
     );
   }

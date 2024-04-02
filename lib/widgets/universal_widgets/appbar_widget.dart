@@ -22,7 +22,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      iconTheme: const IconThemeData(color: grey),
+      iconTheme: const IconThemeData(color: boldGray),
       scrolledUnderElevation: elevationShadowButton,
       backgroundColor: gold,
       automaticallyImplyLeading: isLeading,

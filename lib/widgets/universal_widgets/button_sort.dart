@@ -12,6 +12,10 @@ class ButtonSortWidget extends StatefulWidget {
 }
 
 class _ButtonSortWidgetState extends State<ButtonSortWidget> {
+  List<bool> _isSelected = [true, false, false, false, false];
+
+  //final String
+
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
@@ -30,12 +34,12 @@ class _ButtonSortWidgetState extends State<ButtonSortWidget> {
                     topRight: Radius.circular(radiusFilterButton),
                   ),
                 ),
-                child: const Column(
+                child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
-                    Padding(
+                    const Padding(
                       padding: EdgeInsets.only(
                         left: paddingSortLeft,
                         top: paddingSortTop,
@@ -49,12 +53,11 @@ class _ButtonSortWidgetState extends State<ButtonSortWidget> {
                         ),
                       ),
                     ),
-                    Divider(color: grey),
+                    const Divider(color: grey),
                     Padding(
-                      padding: EdgeInsets.all(paddingSortItem),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                      padding: const EdgeInsets.all(paddingSortItem),
+                      child: ToggleButtons(
+                        isSelected: _isSelected,
                         children: [
                           SizedBox(
                             width: sizedBoxWidthSortItem,
@@ -62,45 +65,57 @@ class _ButtonSortWidgetState extends State<ButtonSortWidget> {
                             child: ButtonSortItem(
                               text: nameItemHeader,
                               icon: Icons.arrow_upward,
+                              isSelected: _isSelected[0],
                             ),
                           ),
-                          Gap(gapBottomModalSeparator),
                           SizedBox(
                             width: sizedBoxWidthSortItem,
                             height: sizedBoxHeightSortItem,
                             child: ButtonSortItem(
                               text: sortLastModifiedText,
                               icon: Icons.arrow_downward,
+                              isSelected: _isSelected[1],
                             ),
                           ),
-                          Gap(gapBottomModalSeparator),
                           SizedBox(
                             width: sizedBoxWidthSortItem,
                             height: sizedBoxHeightSortItem,
                             child: ButtonSortItem(
                               text: sortLastOpenedText,
                               icon: Icons.arrow_downward,
+                              isSelected: _isSelected[2],
                             ),
                           ),
-                          Gap(gapBottomModalSeparator),
                           SizedBox(
                             width: sizedBoxWidthSortItem,
                             height: sizedBoxHeightSortItem,
                             child: ButtonSortItem(
                               text: lastModifiedByMeText,
                               icon: Icons.arrow_downward,
+                              isSelected: _isSelected[3],
                             ),
                           ),
-                          Gap(gapBottomModalSeparator),
                           SizedBox(
                             width: sizedBoxWidthSortItem,
                             height: sizedBoxHeightSortItem,
                             child: ButtonSortItem(
-                              text: lastOpenedByMeText,
+                              text: sortLastOpenedText,
                               icon: Icons.arrow_downward,
+                              isSelected: _isSelected[4],
                             ),
                           ),
                         ],
+                        onPressed: (int newIndex) {
+                          setState(() {
+                            for (int index = 0;
+                                index < _isSelected.length;
+                                index++) {
+                              if (index == newIndex) {
+                                _isSelected[index] = !_isSelected[index];
+                              }
+                            }
+                          });
+                        },
                       ),
                     ),
                   ],
