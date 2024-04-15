@@ -107,6 +107,8 @@ const sortLastOpenedText = 'Last Opened';
 const lastModifiedByMeText = "Last Modified by me";
 const lastOpenedByMeText = "Last Opened by me";
 const modifiedText = 'Modified';
+const fileEmptyText = "File tab is empty";
+const fileEmptySuggestion = "Add files to populate the screen";
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -248,6 +250,7 @@ const double gapBottomModalSeparator = 10;
 const double gapItemListCardSeparator = 10;
 const double gapModifiedSeparatorIcon = 5;
 const double gapIconSetsWindowSeparator = 10;
+const double gapEmptyScreen = 10;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;

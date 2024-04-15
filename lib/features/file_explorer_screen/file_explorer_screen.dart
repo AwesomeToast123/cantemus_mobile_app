@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/features/creation_screens/create_folder_screen/create_folder_screen.dart';
+import 'package:cantemus_mobile/features/file_explorer_screen/file_empty.dart';
 import 'package:cantemus_mobile/features/file_explorer_screen/file_explorer_list.dart';
 import 'package:cantemus_mobile/features/file_explorer_screen/file_explorer_window.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -26,6 +27,8 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
   ];
 
   List<bool> isSelect = [true, false];
+
+  bool isEmpty = true;
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +86,11 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
               ),
               const Gap(gapToggleButtonsAndHeader),
               Expanded(
-                child: screens[isSelect.indexOf(true)],
+                child: Center(
+                  child: isEmpty == true
+                      ? const FileEmptyScreen()
+                      : screens[isSelect.indexOf(true)],
+                ),
               ),
             ],
           ),
