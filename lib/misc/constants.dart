@@ -109,6 +109,8 @@ const lastOpenedByMeText = "Last Opened by me";
 const modifiedText = 'Modified';
 const fileEmptyText = "File tab is empty";
 const fileEmptySuggestion = "Add files to populate the screen";
+const folderEmptyText = "Folder content is empty";
+const folderEmptySuggestion = "Add contents to the folder to populate it";
 
 //profile screen
 const double paddingProfileScreen = 45;

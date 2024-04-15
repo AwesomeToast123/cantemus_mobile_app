@@ -13,13 +13,11 @@ class ArchivedItemsWidget extends StatefulWidget {
 class _ArchivedItemsWidgetState extends State<ArchivedItemsWidget> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      child: Column(
-        children: [
-          HeaderCardWidget(title: archivedItemsText, navigateScreen: () {}),
-          const EmptyWidget(),
-        ],
-      ),
+    return Column(
+      children: [
+        HeaderCardWidget(title: archivedItemsText, navigateScreen: () {}),
+        const EmptyWidget(),
+      ],
     );
   }
 }

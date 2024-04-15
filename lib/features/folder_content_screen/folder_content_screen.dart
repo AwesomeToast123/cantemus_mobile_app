@@ -2,6 +2,7 @@ import 'package:cantemus_mobile/features/creation_screens/create_folder_screen/c
 import 'package:cantemus_mobile/features/events_screen/event_list_screen/events_list_screen.dart';
 import 'package:cantemus_mobile/features/favorites_screen/favorites_screen.dart';
 import 'package:cantemus_mobile/features/file_explorer_screen/file_explorer_screen.dart';
+import 'package:cantemus_mobile/features/folder_content_screen/folder_empty.dart';
 import 'package:cantemus_mobile/features/folder_content_screen/folder_list_view.dart';
 import 'package:cantemus_mobile/features/folder_content_screen/folder_window_view.dart';
 import 'package:cantemus_mobile/features/home_screen/home_screen_content.dart';
@@ -33,6 +34,7 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
   TextEditingController sharedSearch = TextEditingController();
 
   int _selectedIndex = 0;
+  bool isEmpty = true;
 
   final screens = [
     const HomeScreenContent(),
@@ -127,7 +129,11 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
             ),
             const Gap(gapToggleButtonsAndHeader),
             Expanded(
-              child: screensFolder[isSelect.indexOf(true)],
+              child: Center(
+                child: isEmpty == true
+                    ? const FolderEmptyScreen()
+                    : screensFolder[isSelect.indexOf(true)],
+              ),
             ),
           ],
         ),
