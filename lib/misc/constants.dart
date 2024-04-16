@@ -111,6 +111,8 @@ const fileEmptyText = "File tab is empty";
 const fileEmptySuggestion = "Add files to populate the screen";
 const folderEmptyText = "Folder content is empty";
 const folderEmptySuggestion = "Add contents to the folder to populate it";
+const sharedEmptyText = "Shared tab empty";
+const sharedEmptyTextSuggestion = "Share some files to populate the tab";
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -127,10 +129,10 @@ const double sizeBoxFilterSortWidth = 110;
 const double sizeBoxFilterSortHeight = 40;
 
 //Empty Items widget
-const double fontSizeNoItems = 20;
-const double fontSizeSuggestion = 15;
+const double fontSizeNoItems = 25;
+const double fontSizeSuggestion = 20;
 const double paddingEmptyWidget = 10;
-const double iconSize = 110;
+const double iconSize = 150;
 
 //Item card
 const double radiusOfCard = 10;
@@ -454,3 +456,6 @@ const double topPositionedFavoritesSingle = 35;
 const double radiusCircleWindow = 15;
 
 const double iconDefaultSize = 24.0;
+
+//file_empty
+const double paddingBottom = 180;

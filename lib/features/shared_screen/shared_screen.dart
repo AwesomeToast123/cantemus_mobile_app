@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/features/creation_screens/create_folder_screen/create_folder_screen.dart';
+import 'package:cantemus_mobile/features/shared_screen/shared_empty.dart';
 import 'package:cantemus_mobile/features/shared_screen/shared_screen_list_view.dart';
 import 'package:cantemus_mobile/features/shared_screen/shared_screen_windowed_view.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -27,6 +28,7 @@ class _SharedScreenState extends State<SharedScreen> {
   }
 
   List<bool> isSelected = [true, false];
+  bool isEmpty = true;
 
   final screens = [
     const SharedScreenList(),
@@ -88,7 +90,11 @@ class _SharedScreenState extends State<SharedScreen> {
             ),
             const Gap(gapToggleButtonsAndHeader),
             Expanded(
-              child: screens[isSelected.indexOf(true)],
+              child: Center(
+                child: isEmpty == true
+                    ? const SharedEmptyScreen()
+                    : screens[isSelected.indexOf(true)],
+              ),
             ),
           ],
         ),
