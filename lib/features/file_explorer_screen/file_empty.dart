@@ -9,34 +9,38 @@ class FileEmptyScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Icon(
-          FontAwesomeIcons.fileImage,
-          size: iconSize,
-          color: brown,
-        ),
-        Gap(gapEmptyScreen),
-        Text(
-          fileEmptyText,
-          style: TextStyle(
+    return const Padding(
+      padding: EdgeInsets.only(bottom: paddingBottom),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Icon(
+            FontAwesomeIcons.fileImage,
+            size: iconSize,
             color: brown,
-            fontSize: fontSizeNoItems,
-            fontWeight: FontWeight.w600,
           ),
-        ),
-        Gap(gapEmptyScreen),
-        Text(
-          fileEmptySuggestion,
-          style: TextStyle(
-            color: brown,
-            fontSize: fontSizeSuggestion,
-            fontWeight: FontWeight.w600,
+          Gap(gapEmptyScreen),
+          Text(
+            fileEmptyText,
+            style: TextStyle(
+              color: brown,
+              fontSize: fontSizeNoItems,
+              fontWeight: FontWeight.w600,
+            ),
           ),
-        ),
-      ],
+          Gap(gapEmptyScreen),
+          Text(
+            fileEmptySuggestion,
+            style: TextStyle(
+              color: brown,
+              fontSize: fontSizeSuggestion,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          //Gap(230),
+        ],
+      ),
     );
   }
 }
