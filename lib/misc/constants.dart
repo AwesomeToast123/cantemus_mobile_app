@@ -113,6 +113,9 @@ const folderEmptyText = "Folder content is empty";
 const folderEmptySuggestion = "Add contents to the folder to populate it";
 const sharedEmptyText = "Shared tab empty";
 const sharedEmptyTextSuggestion = "Share some files to populate the tab";
+const favoritesEmptyText = "Favorites tab is empty";
+const favoritesEmptyTextSuggestion =
+    "Add a start to the files to populate the tab";
 
 //profile screen
 const double paddingProfileScreen = 45;
