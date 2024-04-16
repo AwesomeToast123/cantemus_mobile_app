@@ -1,7 +1,6 @@
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 
 class ButtonSortItem extends StatefulWidget {
   ButtonSortItem({
@@ -24,29 +23,35 @@ class _ButtonSortItemState extends State<ButtonSortItem> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      child: Row(
-        children: [
-          widget.isSelected == false
-              ? Container()
-              : Icon(
-                  widget.icon,
-                  color: brown,
-                ),
-          const Gap(gapBottomModalSeparator),
-          Text(
-            widget.text,
-            style: const TextStyle(
-              fontSize: itemSortFontSize,
-              fontWeight: FontWeight.w600,
-              color: brown,
+    return Container(
+      decoration: BoxDecoration(
+          color: widget.isSelected == false ? white : brown,
+          borderRadius: const BorderRadius.all(Radius.circular(20))),
+      child: GestureDetector(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            widget.isSelected == false
+                ? Container()
+                : Icon(
+                    widget.icon,
+                    color: white,
+                  ),
+            Text(
+              widget.text,
+              style: TextStyle(
+                fontSize: itemSortFontSize,
+                fontWeight: FontWeight.w600,
+                color: widget.isSelected ? white : brown,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
+        onTap: () {
+          setState(() => widget.isSelected = !widget.isSelected);
+        },
       ),
-      onTap: () {
-        setState(() => widget.isSelected = !widget.isSelected);
-      },
     );
   }
 }

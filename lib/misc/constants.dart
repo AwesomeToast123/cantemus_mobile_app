@@ -400,15 +400,19 @@ const int windowCrossAxisCount = 2;
 const int windowItemCount = 2;
 
 //button_sort widget
-const double itemSortFontSize = 20;
-const double headerSortFontSize = 18;
+const double itemSortFontSize = 23;
+const double headerSortFontSize = 25;
 const double heightBottomModal = 300;
 const double sizedBoxWidthSortItem = 300;
 const double sizedBoxHeightSortItem = 30;
 const double paddingSortItem = 15;
 const double paddingSortLeft = 20;
-const double paddingSortTop = 10;
+const double paddingSortTop = 5;
 const double fontSizeSortButtonText = 18;
+const double buttonSortCollectionHeight = 600;
+
+//button_sort_collection
+const double buttonSortCollectionWidth = 400;
 
 //box constrained placeholders
 const double minHeight = 15.0;

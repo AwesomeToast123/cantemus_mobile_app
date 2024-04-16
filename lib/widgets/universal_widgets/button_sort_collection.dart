@@ -10,7 +10,7 @@ class ButtonSortCollection extends StatefulWidget {
 }
 
 class _ButtonSortCollectionState extends State<ButtonSortCollection> {
-  List<bool> _isSelected = [true, false, false, false, false];
+  final List<bool> _isSelected = [true, false, false, false, false];
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +20,7 @@ class _ButtonSortCollectionState extends State<ButtonSortCollection> {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           SizedBox(
-            width: 1000,
+            width: buttonSortCollectionWidth,
             child: ToggleButtons(
               direction: Axis.vertical,
               isSelected: _isSelected,
@@ -76,6 +76,11 @@ class _ButtonSortCollectionState extends State<ButtonSortCollection> {
                   for (int index = 0; index < _isSelected.length; index++) {
                     if (index == newIndex) {
                       _isSelected[index] = !_isSelected[index];
+                      _isSelected[0] = !_isSelected[0];
+                      _isSelected[1] = !_isSelected[1];
+                      _isSelected[2] = !_isSelected[2];
+                      _isSelected[3] = !_isSelected[3];
+                      _isSelected[4] = !_isSelected[4];
                     }
                   }
                 });

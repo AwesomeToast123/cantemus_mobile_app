@@ -21,7 +21,6 @@ class _ButtonSortWidgetState extends State<ButtonSortWidget> {
           builder: (BuildContext context) {
             return SingleChildScrollView(
               child: Container(
-                height: heightBottomModal,
                 decoration: const BoxDecoration(
                   color: white,
                   borderRadius: BorderRadius.only(
@@ -31,14 +30,11 @@ class _ButtonSortWidgetState extends State<ButtonSortWidget> {
                 ),
                 child: const Column(
                   mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
                     Padding(
-                      padding: EdgeInsets.only(
-                        left: paddingSortLeft,
-                        top: paddingSortTop,
-                      ),
+                      padding: EdgeInsets.all(paddingSortItem),
                       child: Text(
                         sortByText,
                         style: TextStyle(
@@ -48,9 +44,9 @@ class _ButtonSortWidgetState extends State<ButtonSortWidget> {
                         ),
                       ),
                     ),
-                    Divider(color: grey),
+                    //Divider(color: grey),
                     SizedBox(
-                      height: 1000,
+                      height: buttonSortCollectionHeight,
                       child: ButtonSortCollection(),
                     ),
                   ],
