@@ -114,8 +114,7 @@ const folderEmptySuggestion = "Add contents to the folder to populate it";
 const sharedEmptyText = "Shared tab empty";
 const sharedEmptyTextSuggestion = "Share some files to populate the tab";
 const favoritesEmptyText = "Favorites tab is empty";
-const favoritesEmptyTextSuggestion =
-    "Add a start to the files to populate the tab";
+const favoritesEmptyTextSuggestion = "Add a star to a file to populate the tab";
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -134,8 +133,11 @@ const double sizeBoxFilterSortHeight = 40;
 //Empty Items widget
 const double fontSizeNoItems = 25;
 const double fontSizeSuggestion = 20;
+const double fontSizeSuggestionCard = 12;
+const double fontSizeNoItemsCard = 15;
 const double paddingEmptyWidget = 10;
 const double iconSize = 150;
+const double iconSizeCard = 90;
 
 //Item card
 const double radiusOfCard = 10;
