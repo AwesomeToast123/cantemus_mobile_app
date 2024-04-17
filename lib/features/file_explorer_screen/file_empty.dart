@@ -16,7 +16,7 @@ class FileEmptyScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Icon(
-            FontAwesomeIcons.fileImage,
+            FontAwesomeIcons.folder,
             size: iconSize,
             color: brown,
           ),
