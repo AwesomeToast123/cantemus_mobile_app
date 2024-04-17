@@ -16,12 +16,12 @@ class EmptyWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(FontAwesomeIcons.boxOpen, size: iconSize, color: brown),
+          Icon(FontAwesomeIcons.boxOpen, size: iconSizeCard, color: brown),
           Text(
             noItemsHere,
             style: TextStyle(
               color: brown,
-              fontSize: fontSizeNoItems,
+              fontSize: fontSizeNoItemsCard,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -29,7 +29,7 @@ class EmptyWidget extends StatelessWidget {
             noItemsSuggestion,
             style: TextStyle(
               color: brown,
-              fontSize: fontSizeSuggestion,
+              fontSize: fontSizeSuggestionCard,
               fontWeight: FontWeight.w600,
             ),
           ),
