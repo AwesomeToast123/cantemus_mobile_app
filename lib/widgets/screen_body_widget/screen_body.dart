@@ -54,9 +54,7 @@ class _ScreenBodyState extends State<ScreenBody> {
       appBar: AppBarWidget(headerText: headerTexts[_selectedIndex]),
       body: screens[_selectedIndex],
       bottomNavigationBar: Theme(
-        data: Theme.of(context).copyWith(
-          canvasColor: brown,
-        ),
+        data: Theme.of(context).copyWith(canvasColor: brown),
         child: BottomNavWidget(
           screenIndex: _selectedIndex,
           onItemTapped: _onItemTapped,

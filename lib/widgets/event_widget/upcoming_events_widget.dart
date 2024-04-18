@@ -1,3 +1,4 @@
+import 'package:cantemus_mobile/widgets/home_widgets/empty_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:cantemus_mobile/features/events_screen/event_list_screen/events_list_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -12,6 +13,8 @@ class UpcomingEventsWidget extends StatefulWidget {
 }
 
 class _UpcomingEventsWidgetState extends State<UpcomingEventsWidget> {
+  final bool isEmpty = true;
+
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -24,7 +27,7 @@ class _UpcomingEventsWidgetState extends State<UpcomingEventsWidget> {
               MaterialPageRoute(builder: (context) => const EventsScreen()),
             ),
           ),
-          const UpcomingEventsCardDisplay(),
+          isEmpty ? const EmptyWidget() : const UpcomingEventsCardDisplay(),
         ],
       ),
     );

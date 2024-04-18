@@ -164,6 +164,7 @@ const double radiusOfCardEvent = 12;
 const double fontSizeEventHeader = 20;
 const double fontSizeViewMore = 15;
 const double fontSizeEventNameAndPlace = 15;
+const double paddingTodaysEventWidget = 6;
 
 //favorites screen content
 const double radiusCardFavorite = 10;

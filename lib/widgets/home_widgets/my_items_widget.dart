@@ -1,3 +1,4 @@
+import 'package:cantemus_mobile/widgets/home_widgets/empty_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:cantemus_mobile/features/my_items_screen/my_items_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -12,6 +13,8 @@ class MyItemsWidget extends StatefulWidget {
 }
 
 class _MyItemsWidgetState extends State<MyItemsWidget> {
+  final bool isEmpty = true;
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -23,7 +26,7 @@ class _MyItemsWidgetState extends State<MyItemsWidget> {
             MaterialPageRoute(builder: (context) => const MyItemsScreen()),
           ),
         ),
-        const MyItemsCardDisplay(),
+        isEmpty ? const EmptyWidget() : const MyItemsCardDisplay(),
       ],
     );
   }
