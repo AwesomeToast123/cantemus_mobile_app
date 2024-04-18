@@ -12,12 +12,24 @@ class TodaysEventEmptyWidget extends StatelessWidget {
       padding: const EdgeInsets.all(paddingEmptyWidget),
       width: MediaQuery.of(context).size.width,
       decoration: const BoxDecoration(color: white),
-      child: const Column(
+      child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(FontAwesomeIcons.boxOpen, size: iconSizeCard, color: brown),
-          Text(
+          Container(
+            alignment: Alignment.centerLeft,
+            child: const Text(
+              todaysEventText,
+              style: TextStyle(
+                color: brown,
+                fontWeight: FontWeight.bold,
+                fontSize: fontSizeEventHeader,
+              ),
+            ),
+          ),
+          const Icon(FontAwesomeIcons.boxOpen,
+              size: iconSizeCard, color: brown),
+          const Text(
             noItemsHere,
             style: TextStyle(
               color: brown,
@@ -25,7 +37,7 @@ class TodaysEventEmptyWidget extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
-          Text(
+          const Text(
             noItemsSuggestion,
             style: TextStyle(
               color: brown,

@@ -1,4 +1,4 @@
-import 'package:cantemus_mobile/widgets/home_widgets/empty_widget.dart';
+import 'package:cantemus_mobile/widgets/event_widget/todays_event_empty_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -47,14 +47,14 @@ class TodaysEventWidget extends StatelessWidget {
                         ),
                       ),
                     ],
-            ),
-          ),
-          const Gap(gapBetweenEventAndPlace),
-          Container(
-            alignment: Alignment.centerLeft,
-            child: const Row(
-              children: [
-                Gap(gapAdjustmentPositionNamePlace),
+                  ),
+                ),
+                const Gap(gapBetweenEventAndPlace),
+                Container(
+                  alignment: Alignment.centerLeft,
+                  child: const Row(
+                    children: [
+                      Gap(gapAdjustmentPositionNamePlace),
                       Text(
                         eventPlacePlaceHolder,
                         style: TextStyle(
@@ -86,6 +86,6 @@ class TodaysEventWidget extends StatelessWidget {
               ],
             ),
           )
-        : const EmptyWidget();
+        : const TodaysEventEmptyWidget();
   }
 }
