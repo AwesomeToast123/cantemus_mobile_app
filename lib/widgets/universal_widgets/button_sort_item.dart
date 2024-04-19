@@ -25,10 +25,10 @@ class _ButtonSortItemState extends State<ButtonSortItem> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 400,
+      height: buttonSortItemHeight,
       decoration: BoxDecoration(
         color: widget.isSelected == false ? white : brown,
-        borderRadius: const BorderRadius.all(Radius.circular(20)),
+        borderRadius: const BorderRadius.all(Radius.circular(buttonSortRadius)),
       ),
       child: GestureDetector(
         child: Row(
@@ -44,7 +44,7 @@ class _ButtonSortItemState extends State<ButtonSortItem> {
                     widget.icon,
                     color: white,
                   ),
-            const Gap(20),
+            const Gap(gapButtonSortItemSeparator),
             Text(
               widget.text,
               style: TextStyle(

@@ -264,6 +264,7 @@ const double gapItemListCardSeparator = 10;
 const double gapModifiedSeparatorIcon = 5;
 const double gapIconSetsWindowSeparator = 10;
 const double gapEmptyScreen = 10;
+const double gapButtonSortItemSeparator = 20;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -420,10 +421,14 @@ const double paddingSortItem = 15;
 const double paddingSortLeft = 20;
 const double paddingSortTop = 5;
 const double fontSizeSortButtonText = 18;
-const double buttonSortCollectionHeight = 600;
 
 //button_sort_collection
 const double buttonSortCollectionWidth = 400;
+const double buttonSortCollectionHeight = 300;
+
+//button_sort_item
+const double buttonSortItemHeight = 300;
+const double buttonSortRadius = 20;
 
 //box constrained placeholders
 const double minHeight = 15.0;

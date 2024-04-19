@@ -20,7 +20,7 @@ class _ButtonSortCollectionState extends State<ButtonSortCollection> {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           SizedBox(
-            height: 300,
+            height: buttonSortCollectionHeight,
             width: buttonSortCollectionWidth,
             child: ToggleButtons(
               direction: Axis.vertical,
