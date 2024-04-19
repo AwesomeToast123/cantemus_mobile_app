@@ -21,6 +21,7 @@ class _EventsScreenState extends State<EventsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
+        height: eventListHeight,
         decoration: const BoxDecoration(color: gold),
         padding: const EdgeInsets.all(paddingHomeScreen),
         child: const SingleChildScrollView(

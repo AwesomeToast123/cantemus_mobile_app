@@ -39,64 +39,66 @@ class _SharedScreenState extends State<SharedScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: gold,
-      body: Container(
-        height: MediaQuery.of(context).size.height,
-        decoration: const BoxDecoration(color: gold),
-        padding: const EdgeInsets.all(paddingHomeScreen),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SearchBarWidget(searchText: sharedSearch),
-            const Gap(gapSharedScreenTop),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const SizedBox(
-                  width: sizeBoxFilterSortWidth,
-                  height: sizeBoxFilterSortHeight,
-                  child: ButtonSortWidget(),
-                ),
-                ToggleButtons(
-                  isSelected: isSelected,
-                  selectedColor: Colors.white,
-                  color: brown,
-                  fillColor: brown,
-                  textStyle: const TextStyle(fontWeight: FontWeight.bold),
-                  renderBorder: true,
-                  borderColor: brown,
-                  borderRadius: BorderRadius.circular(radiusToggleButton),
-                  children: const [
-                    Icon(FontAwesomeIcons.alignJustify),
-                    Icon(FontAwesomeIcons.tableCells),
-                  ],
-                  onPressed: (int newIndex) {
-                    setState(
-                      () {
-                        for (int index = 0;
-                            index < isSelected.length;
-                            index++) {
-                          if (index == newIndex) {
-                            isSelected[index] = true;
-                          } else {
-                            isSelected[index] = false;
+      body: SingleChildScrollView(
+        child: Container(
+          height: MediaQuery.of(context).size.height,
+          decoration: const BoxDecoration(color: gold),
+          padding: const EdgeInsets.all(paddingHomeScreen),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SearchBarWidget(searchText: sharedSearch),
+              const Gap(gapSharedScreenTop),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const SizedBox(
+                    width: sizeBoxFilterSortWidth,
+                    height: sizeBoxFilterSortHeight,
+                    child: ButtonSortWidget(),
+                  ),
+                  ToggleButtons(
+                    isSelected: isSelected,
+                    selectedColor: Colors.white,
+                    color: brown,
+                    fillColor: brown,
+                    textStyle: const TextStyle(fontWeight: FontWeight.bold),
+                    renderBorder: true,
+                    borderColor: brown,
+                    borderRadius: BorderRadius.circular(radiusToggleButton),
+                    children: const [
+                      Icon(FontAwesomeIcons.alignJustify),
+                      Icon(FontAwesomeIcons.tableCells),
+                    ],
+                    onPressed: (int newIndex) {
+                      setState(
+                        () {
+                          for (int index = 0;
+                              index < isSelected.length;
+                              index++) {
+                            if (index == newIndex) {
+                              isSelected[index] = true;
+                            } else {
+                              isSelected[index] = false;
+                            }
                           }
-                        }
-                      },
-                    );
-                  },
-                ),
-              ],
-            ),
-            const Gap(gapToggleButtonsAndHeader),
-            Expanded(
-              child: Center(
-                child: isEmpty == true
-                    ? const SharedEmptyScreen()
-                    : screens[isSelected.indexOf(true)],
+                        },
+                      );
+                    },
+                  ),
+                ],
               ),
-            ),
-          ],
+              const Gap(gapToggleButtonsAndHeader),
+              Expanded(
+                child: Center(
+                  child: isEmpty == true
+                      ? const SharedEmptyScreen()
+                      : screens[isSelected.indexOf(true)],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
       floatingActionButton: const FloatingActionButtonWidget(

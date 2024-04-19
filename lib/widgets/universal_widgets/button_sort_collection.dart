@@ -10,7 +10,7 @@ class ButtonSortCollection extends StatefulWidget {
 }
 
 class _ButtonSortCollectionState extends State<ButtonSortCollection> {
-  final List<bool> _isSelected = [true, false, false, false, false];
+  final List<bool> _isSelected = [false, false, false, false, false];
 
   @override
   Widget build(BuildContext context) {
@@ -20,6 +20,7 @@ class _ButtonSortCollectionState extends State<ButtonSortCollection> {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           SizedBox(
+            height: 300,
             width: buttonSortCollectionWidth,
             child: ToggleButtons(
               direction: Axis.vertical,
@@ -31,7 +32,7 @@ class _ButtonSortCollectionState extends State<ButtonSortCollection> {
                   child: ButtonSortItem(
                     text: nameItemHeader,
                     icon: Icons.arrow_upward,
-                    isSelected: _isSelected[0],
+                    isSelected: _isSelected.first,
                   ),
                 ),
                 SizedBox(
@@ -40,7 +41,7 @@ class _ButtonSortCollectionState extends State<ButtonSortCollection> {
                   child: ButtonSortItem(
                     text: sortLastModifiedText,
                     icon: Icons.arrow_downward,
-                    isSelected: _isSelected[1],
+                    isSelected: _isSelected.first,
                   ),
                 ),
                 SizedBox(
@@ -49,7 +50,7 @@ class _ButtonSortCollectionState extends State<ButtonSortCollection> {
                   child: ButtonSortItem(
                     text: sortLastOpenedText,
                     icon: Icons.arrow_downward,
-                    isSelected: _isSelected[2],
+                    isSelected: _isSelected.first,
                   ),
                 ),
                 SizedBox(
@@ -58,7 +59,7 @@ class _ButtonSortCollectionState extends State<ButtonSortCollection> {
                   child: ButtonSortItem(
                     text: lastModifiedByMeText,
                     icon: Icons.arrow_downward,
-                    isSelected: _isSelected[3],
+                    isSelected: _isSelected.first,
                   ),
                 ),
                 SizedBox(
@@ -67,7 +68,7 @@ class _ButtonSortCollectionState extends State<ButtonSortCollection> {
                   child: ButtonSortItem(
                     text: sortLastOpenedText,
                     icon: Icons.arrow_downward,
-                    isSelected: _isSelected[4],
+                    isSelected: _isSelected.first,
                   ),
                 ),
               ],
@@ -76,11 +77,6 @@ class _ButtonSortCollectionState extends State<ButtonSortCollection> {
                   for (int index = 0; index < _isSelected.length; index++) {
                     if (index == newIndex) {
                       _isSelected[index] = !_isSelected[index];
-                      _isSelected[0] = !_isSelected[0];
-                      _isSelected[1] = !_isSelected[1];
-                      _isSelected[2] = !_isSelected[2];
-                      _isSelected[3] = !_isSelected[3];
-                      _isSelected[4] = !_isSelected[4];
                     }
                   }
                 });

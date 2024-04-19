@@ -44,6 +44,7 @@ class HeaderCardWidget extends StatelessWidget {
               style: TextStyle(
                 color: white,
                 fontSize: viewMoreFontHeader,
+                fontWeight: FontWeight.bold,
               ),
             ),
           ),

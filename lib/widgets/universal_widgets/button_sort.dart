@@ -44,7 +44,7 @@ class _ButtonSortWidgetState extends State<ButtonSortWidget> {
                         ),
                       ),
                     ),
-                    //Divider(color: grey),
+                    Divider(color: grey),
                     SizedBox(
                       height: buttonSortCollectionHeight,
                       child: ButtonSortCollection(),

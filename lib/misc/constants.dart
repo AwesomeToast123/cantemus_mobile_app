@@ -157,6 +157,9 @@ const double eventNameFont = 15;
 const double eventDescriptionFont = 13;
 const double eventDescriptionFontWindow = 15;
 
+//Events List screen
+const double eventListHeight = 1000;
+
 //Todays event widget
 const double widthTodaysEvent = 334;
 const double heightTodaysEvent = 154;
@@ -173,7 +176,7 @@ const int itemCountPlaceHolderValue = 1;
 //Header
 const double radiusHeader = 6;
 const double titleFontHeader = 25;
-const double viewMoreFontHeader = 12;
+const double viewMoreFontHeader = 15;
 const double headerHeight = 50;
 const double paddingHeaderCard = 6;
 
