@@ -15,30 +15,34 @@ class NavigationRailWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Theme(
-      data: Theme.of(context).copyWith(
-        canvasColor: brown,
-        focusColor: brown,
-      ),
+    return Container(
+      decoration: const BoxDecoration(color: brown),
       child: NavigationRail(
+        groupAlignment: groupAlignmentValue,
         backgroundColor: brown,
+        indicatorColor: brown,
         selectedIndex: screenIndex,
+        selectedIconTheme: const IconThemeData(color: brown),
         onDestinationSelected: onItemTapped,
         destinations: const <NavigationRailDestination>[
           NavigationRailDestination(
-            indicatorColor: brown,
             icon: Icon(
               FontAwesomeIcons.house,
               color: white,
-              size: iconSizeBotNav,
+              size: iconSizeNavRail,
             ),
-            label: Text(emptyLabel),
+            label: Text(
+              emptyLabel,
+              style: TextStyle(
+                color: brown,
+              ),
+            ),
           ),
           NavigationRailDestination(
             icon: Icon(
               FontAwesomeIcons.squareShareNodes,
               color: white,
-              size: iconSizeBotNav,
+              size: iconSizeNavRail,
             ),
             label: Text(emptyLabel),
           ),
@@ -46,7 +50,7 @@ class NavigationRailWidget extends StatelessWidget {
             icon: Icon(
               Icons.star,
               color: white,
-              size: iconSizeBotNav,
+              size: iconSizeNavRail,
             ),
             label: Text(emptyLabel),
           ),
@@ -54,7 +58,7 @@ class NavigationRailWidget extends StatelessWidget {
             icon: Icon(
               Icons.event,
               color: white,
-              size: iconSizeBotNav,
+              size: iconSizeNavRail,
             ),
             label: Text(emptyLabel),
           ),
@@ -62,14 +66,11 @@ class NavigationRailWidget extends StatelessWidget {
             icon: Icon(
               Icons.folder_rounded,
               color: white,
-              size: iconSizeBotNav,
+              size: iconSizeNavRail,
             ),
             label: Text(emptyLabel),
           ),
         ],
-        selectedIconTheme: IconThemeData(color: brown),
-        unselectedIconTheme: IconThemeData(color: brown),
-        selectedLabelTextStyle: TextStyle(color: brown),
       ),
     );
   }

@@ -185,7 +185,8 @@ const double iconSizeBotNav = 40;
 const double fontSizeLabelStyle = 14;
 
 //navigation rail
-const double iconSizeNavRail = 25;
+const double iconSizeNavRail = 27;
+const double groupAlignmentValue = 0.0;
 
 //home screen
 const double fontSizeHeaderWelcome = 32;
