@@ -184,6 +184,9 @@ const double paddingHeaderCard = 6;
 const double iconSizeBotNav = 40;
 const double fontSizeLabelStyle = 14;
 
+//navigation rail
+const double iconSizeNavRail = 25;
+
 //home screen
 const double fontSizeHeaderWelcome = 32;
 const double paddingHomeScreen = 20;
@@ -265,6 +268,8 @@ const double gapModifiedSeparatorIcon = 5;
 const double gapIconSetsWindowSeparator = 10;
 const double gapEmptyScreen = 10;
 const double gapButtonSortItemSeparator = 20;
+const double gapSearchBarLandScapeIconSeparator = 120;
+const double gapLandScapeSeparator = 10;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -473,3 +478,10 @@ const double iconDefaultSize = 24.0;
 
 //file_empty
 const double paddingBottom = 180;
+
+//search_bar_landscape
+const double searchBarHeightLandScape = 40;
+const double searchBarWidthLandScape = 500;
+const double searchBarLandScapeRadius = 15;
+const double searchBarLandScapeIconHeight = 50;
+const double searchBarLandScapeIconWidth = 50;

@@ -28,7 +28,7 @@ class _SharedScreenState extends State<SharedScreen> {
   }
 
   List<bool> isSelected = [true, false];
-  bool isEmpty = true;
+  bool isEmpty = false;
 
   final screens = [
     const SharedScreenList(),
