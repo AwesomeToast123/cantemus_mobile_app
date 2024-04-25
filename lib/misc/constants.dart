@@ -271,6 +271,7 @@ const double gapEmptyScreen = 10;
 const double gapButtonSortItemSeparator = 20;
 const double gapSearchBarLandScapeIconSeparator = 120;
 const double gapLandScapeSeparator = 10;
+const double gapToggleButtonAndSortButtonSeparator = 10;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -486,3 +487,11 @@ const double searchBarWidthLandScape = 500;
 const double searchBarLandScapeRadius = 15;
 const double searchBarLandScapeIconHeight = 50;
 const double searchBarLandScapeIconWidth = 50;
+
+//shared_screen_lanscape
+const double toggleLandscapeIconSize = 20;
+const double buttonSortLandscapeSizeWidth = 110;
+const double buttonSortLandscapeSizeHeight = 30;
+const double toggleButtonLandscapeSizeHeight = 30;
+const double toggleButtonLandscapeSizeWidth = 130;
+const double toggleButtonLandscapeRadius = 15;
