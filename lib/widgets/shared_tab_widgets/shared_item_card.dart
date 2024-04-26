@@ -33,6 +33,8 @@ class _SharedItemCardState extends State<SharedItemCard> {
 
   @override
   Widget build(BuildContext context) {
+    var isPortrait = MediaQuery.of(context).orientation == Orientation.portrait;
+
     return Scaffold(
       backgroundColor: gold,
       body: Column(
@@ -50,15 +52,16 @@ class _SharedItemCardState extends State<SharedItemCard> {
                         context,
                         data.data[index].isFolder
                             ? MaterialPageRoute(
-                                builder: (context) => FolderContentScreen(
-                                  title: data.data[index].title,
-                                ),
-                              )
+                          builder: (context) => FolderContentScreen(
+                            title: data.data[index].title,
+                          ),
+                        )
                             : MaterialPageRoute(
-                                builder: (context) => Container(),
-                              ),
+                          builder: (context) => Container(),
+                        ),
                       ),
                       child: Container(
+                        width: isPortrait ? 0 : 1000,
                         height: containerHeight,
                         decoration: const BoxDecoration(
                           color: white,
@@ -67,7 +70,9 @@ class _SharedItemCardState extends State<SharedItemCard> {
                           ),
                         ),
                         child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          mainAxisAlignment: isPortrait
+                              ? MainAxisAlignment.spaceAround
+                              : MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Row(
@@ -75,7 +80,10 @@ class _SharedItemCardState extends State<SharedItemCard> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
                                 SizedBox(
-                                  width: sizedBoxStackWidth,
+                                  width: MediaQuery.of(context).orientation ==
+                                          Orientation.portrait
+                                      ? sizedBoxStackWidth
+                                      : 100,
                                   height: sizedBoxStackHeight,
                                   child: Stack(
                                     children: <Widget>[
@@ -94,15 +102,15 @@ class _SharedItemCardState extends State<SharedItemCard> {
                                           child: CircleAvatar(
                                             child: data.data[index].isFolder
                                                 ? const Icon(
-                                                    FontAwesomeIcons
-                                                        .solidFolder,
-                                                  )
+                                              FontAwesomeIcons
+                                                  .solidFolder,
+                                            )
                                                 : fileTypeIcon(
-                                                    mark: data.data[index]
-                                                        .fileExtension,
-                                                    size: iconDefaultSize,
-                                                    color: white,
-                                                  ),
+                                              mark: data.data[index]
+                                                  .fileExtension,
+                                              size: iconDefaultSize,
+                                              color: white,
+                                            ),
                                           ),
                                         ),
                                       ),

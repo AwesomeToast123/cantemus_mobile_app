@@ -14,17 +14,24 @@ class SharedScreenList extends StatefulWidget {
 class _SharedScreenListState extends State<SharedScreenList> {
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    var isPortrait = MediaQuery.of(context).orientation == Orientation.portrait;
+    return Scaffold(
       backgroundColor: gold,
-      body: Column(
-        children: [
-          Gap(gapFavoriteCardSeparator),
-          SizedBox(
-            height: sizedBoxHeightToggle,
-            width: sizedBoxWidthToggle,
-            child: SharedItemCard(),
-          ),
-        ],
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            const Gap(gapFavoriteCardSeparator),
+            SizedBox(
+              height: isPortrait
+                  ? sizedBoxHeightToggle
+                  : sizedBoxHeightLandscapeToggle,
+              width: isPortrait
+                  ? sizedBoxWidthToggle
+                  : sizedBoxWidthLandscapeToggle,
+              child: const SharedItemCard(),
+            ),
+          ],
+        ),
       ),
     );
   }

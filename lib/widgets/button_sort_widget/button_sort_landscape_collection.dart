@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:flutter/material.dart';
 
 import 'button_sort_item.dart';
@@ -18,6 +19,7 @@ class _ButtonSortLandscapeCollectionState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: gold,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.start,

@@ -5,7 +5,7 @@ import 'package:cantemus_mobile/features/shared_screen/shared_screen_windowed_vi
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
-import 'package:cantemus_mobile/widgets/universal_widgets/button_sort.dart';
+import 'package:cantemus_mobile/widgets/button_sort_widget/button_sort.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/floating_action_button.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';

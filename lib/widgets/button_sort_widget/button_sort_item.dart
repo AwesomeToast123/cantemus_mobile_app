@@ -24,10 +24,12 @@ class _ButtonSortItemState extends State<ButtonSortItem> {
 
   @override
   Widget build(BuildContext context) {
+    var isPortrait = MediaQuery.of(context).orientation == Orientation.portrait;
+
     return Container(
       height: buttonSortItemHeight,
       decoration: BoxDecoration(
-        color: widget.isSelected == false ? white : brown,
+        color: widget.isSelected == false ? gold : brown,
         borderRadius: const BorderRadius.all(Radius.circular(buttonSortRadius)),
       ),
       child: GestureDetector(
@@ -37,18 +39,21 @@ class _ButtonSortItemState extends State<ButtonSortItem> {
           children: [
             widget.isSelected == false
                 ? Icon(
-                    widget.icon,
+              widget.icon,
                     color: brown,
+                    size: isPortrait ? null : iconSizeLandscape,
                   )
                 : Icon(
-                    widget.icon,
+              widget.icon,
                     color: white,
+                    size: isPortrait ? null : iconSizeLandscape,
                   ),
             const Gap(gapButtonSortItemSeparator),
             Text(
               widget.text,
               style: TextStyle(
-                fontSize: itemSortFontSize,
+                fontSize:
+                    isPortrait ? itemSortFontSize : itemSortFontSizeLandscape,
                 fontWeight: FontWeight.w600,
                 color: widget.isSelected ? white : brown,
               ),

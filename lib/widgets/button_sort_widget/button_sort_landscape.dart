@@ -25,6 +25,7 @@ class _ButtonSortLandscapeWidgetState extends State<ButtonSortLandscapeWidget> {
                 sortByText,
                 style: TextStyle(
                   color: brown,
+                  fontSize: fontSizeHeaderLandscape,
                 ),
               ),
               content: SingleChildScrollView(

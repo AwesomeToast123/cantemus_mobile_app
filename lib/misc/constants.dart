@@ -402,6 +402,8 @@ const double paddingHorizontalToggle = 20;
 const int placeholderItemCountFolder = 2;
 const double sizedBoxWidthToggle = 500;
 const double sizedBoxHeightToggle = 520;
+const double sizedBoxWidthLandscapeToggle = 1000;
+const double sizedBoxHeightLandscapeToggle = 400;
 
 //Folder items
 const double folderIconSize = 40;
@@ -429,6 +431,9 @@ const double paddingSortLeft = 20;
 const double paddingSortTop = 5;
 const double fontSizeSortButtonText = 18;
 
+//button_sort_landscape
+const double fontSizeHeaderLandscape = 18;
+
 //button_sort_collection
 const double buttonSortCollectionWidth = 400;
 const double buttonSortCollectionHeight = 300;
@@ -436,6 +441,8 @@ const double buttonSortCollectionHeight = 300;
 //button_sort_item
 const double buttonSortItemHeight = 300;
 const double buttonSortRadius = 20;
+const double iconSizeLandscape = 20;
+const double itemSortFontSizeLandscape = 15;
 
 //box constrained placeholders
 const double minHeight = 15.0;
