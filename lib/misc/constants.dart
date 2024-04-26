@@ -468,6 +468,8 @@ const double positionLeftShared = 50;
 const double positionRightShared = 50;
 const double sizedBoxStackHeight = 40;
 const double sizedBoxStackWidth = 105;
+const double sizedBoxContainerWidthLandscape = 1000;
+const double sizedBoxContainerWidthPortrait = 0;
 
 //Window mode Icon sets
 const double widthFavoritesWindowIcons = 50;

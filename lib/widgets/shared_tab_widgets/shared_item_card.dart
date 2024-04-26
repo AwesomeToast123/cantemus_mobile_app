@@ -52,16 +52,18 @@ class _SharedItemCardState extends State<SharedItemCard> {
                         context,
                         data.data[index].isFolder
                             ? MaterialPageRoute(
-                          builder: (context) => FolderContentScreen(
-                            title: data.data[index].title,
-                          ),
-                        )
+                                builder: (context) => FolderContentScreen(
+                                  title: data.data[index].title,
+                                ),
+                              )
                             : MaterialPageRoute(
-                          builder: (context) => Container(),
-                        ),
+                                builder: (context) => Container(),
+                              ),
                       ),
                       child: Container(
-                        width: isPortrait ? 0 : 1000,
+                        width: isPortrait
+                            ? sizedBoxContainerWidthPortrait
+                            : sizedBoxContainerWidthLandscape,
                         height: containerHeight,
                         decoration: const BoxDecoration(
                           color: white,
@@ -102,15 +104,15 @@ class _SharedItemCardState extends State<SharedItemCard> {
                                           child: CircleAvatar(
                                             child: data.data[index].isFolder
                                                 ? const Icon(
-                                              FontAwesomeIcons
-                                                  .solidFolder,
-                                            )
+                                                    FontAwesomeIcons
+                                                        .solidFolder,
+                                                  )
                                                 : fileTypeIcon(
-                                              mark: data.data[index]
-                                                  .fileExtension,
-                                              size: iconDefaultSize,
-                                              color: white,
-                                            ),
+                                                    mark: data.data[index]
+                                                        .fileExtension,
+                                                    size: iconDefaultSize,
+                                                    color: white,
+                                                  ),
                                           ),
                                         ),
                                       ),
