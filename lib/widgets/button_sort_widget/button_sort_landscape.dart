@@ -1,6 +1,6 @@
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/universal_widgets/button_sort_landscape_collection.dart';
+import 'package:cantemus_mobile/widgets/button_sort_widget/button_sort_landscape_collection.dart';
 import 'package:flutter/material.dart';
 
 class ButtonSortLandscapeWidget extends StatefulWidget {

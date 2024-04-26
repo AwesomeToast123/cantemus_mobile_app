@@ -1,5 +1,5 @@
 import 'package:cantemus_mobile/misc/constants.dart';
-import 'package:cantemus_mobile/widgets/universal_widgets/button_sort_item.dart';
+import 'package:cantemus_mobile/widgets/button_sort_widget/button_sort_item.dart';
 import 'package:flutter/material.dart';
 
 class ButtonSortCollection extends StatefulWidget {
