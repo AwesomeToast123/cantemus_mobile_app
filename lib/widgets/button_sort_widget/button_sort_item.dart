@@ -29,7 +29,7 @@ class _ButtonSortItemState extends State<ButtonSortItem> {
     return Container(
       height: buttonSortItemHeight,
       decoration: BoxDecoration(
-        color: widget.isSelected == false ? gold : brown,
+        color: widget.isSelected == false ? white : brown,
         borderRadius: const BorderRadius.all(Radius.circular(buttonSortRadius)),
       ),
       child: GestureDetector(
