@@ -417,6 +417,8 @@ const double paddingWindow = 2.5;
 const double cantemusWindow = 70;
 const double windowCrossAxisSpacing = 2;
 const double windowMainAxisSpacing = 5;
+const double windowMainAxisSpacingLandscape = 1;
+const int windowCrossAxisCountLandscape = 1;
 const int windowCrossAxisCount = 2;
 const int windowItemCount = 2;
 
@@ -497,10 +499,13 @@ const double searchBarLandScapeRadius = 15;
 const double searchBarLandScapeIconHeight = 50;
 const double searchBarLandScapeIconWidth = 50;
 
-//shared_screen_lanscape
+//shared_screen_landscape
 const double toggleLandscapeIconSize = 20;
 const double buttonSortLandscapeSizeWidth = 110;
 const double buttonSortLandscapeSizeHeight = 30;
 const double toggleButtonLandscapeSizeHeight = 30;
 const double toggleButtonLandscapeSizeWidth = 130;
 const double toggleButtonLandscapeRadius = 15;
+
+//shared_item_card
+const double sizedBoxStackHeightLandscape = 100;

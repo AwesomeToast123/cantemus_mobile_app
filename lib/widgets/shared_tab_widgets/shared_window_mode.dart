@@ -15,6 +15,7 @@ class SharedWindowMode extends StatelessWidget {
     this.modified = placeHolderDate,
     this.isFolder = true,
     this.fileExtension = ".pdf",
+    required this.isPortrait,
     super.key,
   });
 
@@ -23,97 +24,103 @@ class SharedWindowMode extends StatelessWidget {
   final String modified;
   final String fileExtension;
   final bool isFolder;
+  final bool isPortrait;
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(paddingWindow),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Gap(gapWindowTopSeparator),
-            GestureDetector(
-              onTap: () => Navigator.push(
-                context,
-                isFolder
-                    ? MaterialPageRoute(
-                        builder: (context) => FolderContentScreen(title: title),
-                      )
-                    : MaterialPageRoute(
-                        builder: (context) => const PdfViewerWidget(),
-                      ),
-              ),
-              child: Stack(
-                children: [
-                  Center(
-                    child: isFolder
-                        ? const Icon(
-                            FontAwesomeIcons.solidFolder,
-                            size: iconSizeWindow,
-                            color: brown,
-                          )
-                        : fileTypeIcon(
-                            mark: fileExtension,
-                            size: iconSizeWindow,
-                          ),
-                  ),
-                  Positioned(
-                    left: leftPositionedFavoritesSingle,
-                    top: topPositionedFavoritesSingle,
-                    child: CircleAvatar(
-                      radius: radiusCircleWindow,
-                      backgroundColor:
-                          Colors.black.withOpacity(opacityIconsWindowValue),
-                      child: const Icon(
-                        FontAwesomeIcons.userGroup,
-                        color: boldGray,
-                        size: iconSetsWindowSize,
-                      ),
+    return Container(
+      height: isPortrait ? null : 150,
+      width: isPortrait ? null : 150,
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(paddingWindow),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Gap(gapWindowTopSeparator),
+              GestureDetector(
+                onTap: () => Navigator.push(
+                  context,
+                  isFolder
+                      ? MaterialPageRoute(
+                          builder: (context) =>
+                              FolderContentScreen(title: title),
+                        )
+                      : MaterialPageRoute(
+                          builder: (context) => const PdfViewerWidget(),
+                        ),
+                ),
+                child: Stack(
+                  children: [
+                    Center(
+                      child: isFolder
+                          ? Icon(
+                              FontAwesomeIcons.solidFolder,
+                              size: isPortrait ? iconSizeWindow : 150,
+                              color: brown,
+                            )
+                          : fileTypeIcon(
+                              mark: fileExtension,
+                              size: isPortrait ? iconSizeWindow : 150,
+                            ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-            const Gap(gapWindowBottomSeparator),
-            Center(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  fileTypeIcon(
-                    mark: fileExtension,
-                    size: iconFileTypeWindowSize,
-                  ),
-                  const Gap(gapIconSetsWindowSeparator),
-                  SizedBox(
-                    width: sizeBoxWindowWidth,
-                    child: Center(
-                      child: Text(
-                        title,
-                        style: const TextStyle(
-                          fontSize: fontSizeWindow,
-                          color: brown,
-                          fontWeight: FontWeight.w500,
+                    Positioned(
+                      left: leftPositionedFavoritesSingle,
+                      top: topPositionedFavoritesSingle,
+                      child: CircleAvatar(
+                        radius: radiusCircleWindow,
+                        backgroundColor:
+                            Colors.black.withOpacity(opacityIconsWindowValue),
+                        child: const Icon(
+                          FontAwesomeIcons.userGroup,
+                          color: boldGray,
+                          size: iconSetsWindowSize,
                         ),
                       ),
                     ),
-                  ),
-                  IconButton(
-                    onPressed: () => dialogBuilder(
-                      context,
-                      upcomingEventNamePlaceHolder,
-                    ),
-                    icon: const Icon(
-                      FontAwesomeIcons.ellipsisVertical,
-                      color: brown,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+              const Gap(gapWindowBottomSeparator),
+              Center(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    fileTypeIcon(
+                      mark: fileExtension,
+                      size: isPortrait ? iconFileTypeWindowSize : 80,
+                    ),
+                    const Gap(gapIconSetsWindowSeparator),
+                    SizedBox(
+                      width: sizeBoxWindowWidth,
+                      child: Center(
+                        child: Text(
+                          title,
+                          style: TextStyle(
+                            fontSize: isPortrait ? fontSizeWindow : 30,
+                            color: brown,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => dialogBuilder(
+                        context,
+                        upcomingEventNamePlaceHolder,
+                      ),
+                      icon: const Icon(
+                        FontAwesomeIcons.ellipsisVertical,
+                        color: brown,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

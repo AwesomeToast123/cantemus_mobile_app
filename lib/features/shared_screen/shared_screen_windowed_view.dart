@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/data/item_card_data.dart';
+import 'package:cantemus_mobile/features/shared_screen/shared_screen_windowed%20_view_landscape.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/widgets/shared_tab_widgets/shared_window_mode.dart';
 import 'package:flutter/material.dart';
@@ -15,25 +16,40 @@ class _SharedScreenWindowedState extends State<SharedScreenWindowed> {
 
   @override
   Widget build(BuildContext context) {
+    var isPortrait = MediaQuery.of(context).orientation == Orientation.portrait;
+
     return GridView.builder(
       shrinkWrap: true,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisSpacing: windowCrossAxisSpacing,
-        mainAxisSpacing: windowMainAxisSpacing,
-        crossAxisCount: windowCrossAxisCount,
+        childAspectRatio: (1 / .4),
+        mainAxisSpacing:
+            isPortrait ? windowMainAxisSpacing : windowMainAxisSpacingLandscape,
+        crossAxisCount:
+            isPortrait ? windowCrossAxisCount : windowCrossAxisCountLandscape,
       ),
       itemCount: data.data.length,
       itemBuilder: (context, index) {
         return SizedBox(
-          height: sizedBoxWidthWindow,
-          width: sizedBoxHeightWindow,
-          child: SharedWindowMode(
-            isFolder: data.data[index].isFolder,
-            title: data.data[index].title,
-            fileExtension: data.data[index].fileExtension,
-            modified: data.data[index].dateModified,
-            owner: data.data[index].owner,
-          ),
+          height: isPortrait ? sizedBoxWidthWindow : 50,
+          width: isPortrait ? sizedBoxHeightWindow : 100,
+          child: isPortrait
+              ? SharedWindowMode(
+                  isFolder: data.data[index].isFolder,
+                  title: data.data[index].title,
+                  fileExtension: data.data[index].fileExtension,
+                  modified: data.data[index].dateModified,
+                  owner: data.data[index].owner,
+                  isPortrait: isPortrait,
+                )
+              : SharedScreenWindowLandscape(
+                  isFolder: data.data[index].isFolder,
+                  title: data.data[index].title,
+                  fileExtension: data.data[index].fileExtension,
+                  modified: data.data[index].dateModified,
+                  owner: data.data[index].owner,
+                  isPortrait: isPortrait,
+                ),
         );
       },
     );

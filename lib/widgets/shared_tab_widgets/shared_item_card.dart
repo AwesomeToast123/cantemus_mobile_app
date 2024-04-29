@@ -67,9 +67,8 @@ class _SharedItemCardState extends State<SharedItemCard> {
                         height: containerHeight,
                         decoration: const BoxDecoration(
                           color: white,
-                          borderRadius: BorderRadius.all(
-                            Radius.circular(radiusOfCard),
-                          ),
+                          borderRadius:
+                              BorderRadius.all(Radius.circular(radiusOfCard)),
                         ),
                         child: Row(
                           mainAxisAlignment: isPortrait
@@ -85,7 +84,7 @@ class _SharedItemCardState extends State<SharedItemCard> {
                                   width: MediaQuery.of(context).orientation ==
                                           Orientation.portrait
                                       ? sizedBoxStackWidth
-                                      : 100,
+                                      : sizedBoxStackHeightLandscape,
                                   height: sizedBoxStackHeight,
                                   child: Stack(
                                     children: <Widget>[
