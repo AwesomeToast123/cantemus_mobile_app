@@ -1,4 +1,6 @@
+import 'package:cantemus_mobile/widgets/screen_body_widget/screen_body.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/features/authentication_screens/forgot_password_screen.dart';
@@ -8,7 +10,6 @@ import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/auth_button.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/signin_radio_button.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/text_field_auth_widget.dart';
-import 'package:cantemus_mobile/widgets/screen_body_widget/screen_body.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -22,7 +23,22 @@ class _SignInScreenState extends State<SignInScreen> {
   final TextEditingController _password = TextEditingController();
 
   @override
+  void initState() {
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
+  }
+
+  @override
   void dispose() {
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+      DeviceOrientation.landscapeLeft,
+      DeviceOrientation.landscapeRight,
+    ]);
+
     _email.dispose();
     _password.dispose();
     super.dispose();
