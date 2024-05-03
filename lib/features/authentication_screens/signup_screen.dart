@@ -1,8 +1,5 @@
-import 'package:cantemus_mobile/api/api_client.dart';
 import 'package:cantemus_mobile/api/api_service.dart';
-import 'package:cantemus_mobile/api/handler/authentication_api.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/features/authentication_screens/signin_screen.dart';
@@ -86,8 +83,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 callBackFunction: () => setState(
                   () {
                     ApiService().authenticationApi.signUp(
-                          email: _registerEmail.toString(),
-                          password: _registerPassword.toString(),
+                          email: _registerEmail.text,
+                          password: _registerPassword.text,
                         );
                   },
                 ),
