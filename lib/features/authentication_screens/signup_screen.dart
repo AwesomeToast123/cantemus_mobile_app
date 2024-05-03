@@ -1,3 +1,6 @@
+import 'package:cantemus_mobile/api/api_client.dart';
+import 'package:cantemus_mobile/api/api_service.dart';
+import 'package:cantemus_mobile/api/handler/authentication_api.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -18,28 +21,6 @@ class SignUpScreen extends StatefulWidget {
 class _SignUpScreenState extends State<SignUpScreen> {
   final TextEditingController _registerEmail = TextEditingController();
   final TextEditingController _registerPassword = TextEditingController();
-
-  @override
-  void initState() {
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
-    ]);
-  }
-
-  @override
-  void dispose() {
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
-      DeviceOrientation.landscapeLeft,
-      DeviceOrientation.landscapeRight,
-    ]);
-
-    _registerEmail.dispose();
-    _registerPassword.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -102,7 +83,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
               const Gap(gapBetweenFormsAndButton),
               AuthenticationButton(
                 buttonText: signUpTextHeader,
-                callBackFunction: () => {},
+                callBackFunction: () => setState(
+                  () {
+                    ApiService().authenticationApi.signUp(
+                          email: _registerEmail.toString(),
+                          password: _registerPassword.toString(),
+                        );
+                  },
+                ),
                 isColored: true,
                 isTextColored: false,
               ),
