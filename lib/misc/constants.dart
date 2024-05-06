@@ -412,7 +412,9 @@ const double folderIconSize = 40;
 const double imageWidthWindow = 100.0;
 const double imageHeightWindow = 100.0;
 const double sizedBoxWidthWindow = 100.0;
-const double sizedBoxHeightWindow = 80.0;
+const double sizedBoxHeightWindow = 100.0;
+const double sizedBoxWidthWindowLandscape = 50.0;
+const double sizedBoxHeightWindowLandscape = 100.0;
 const double paddingWindow = 2.5;
 const double cantemusWindow = 70;
 const double windowCrossAxisSpacing = 2;
@@ -421,6 +423,8 @@ const double windowMainAxisSpacingLandscape = 1;
 const int windowCrossAxisCountLandscape = 1;
 const int windowCrossAxisCount = 2;
 const int windowItemCount = 2;
+const double childAspectRatioWidth = 1;
+const double childAspectRatioHeight = 0.4;
 
 //button_sort widget
 const double itemSortFontSize = 23;
@@ -509,3 +513,11 @@ const double toggleButtonLandscapeRadius = 15;
 
 //shared_item_card
 const double sizedBoxStackHeightLandscape = 100;
+
+//favorites_view_landscape
+const double iconSizeWindowLandscape = 150;
+const double sizedBoxWindowLandscape = 50;
+const double iconFileTypeWindowSizeLandscape = 80;
+const double sizedBoxTitleSizeLandscape = 500;
+const double fontSizeWindowLandscape = 25;
+const int itemCountSampleLandscape = 6;

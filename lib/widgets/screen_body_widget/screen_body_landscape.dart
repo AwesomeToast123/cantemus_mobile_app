@@ -1,5 +1,5 @@
 import 'package:cantemus_mobile/features/events_screen/event_list_screen/events_list_screen.dart';
-import 'package:cantemus_mobile/features/favorites_screen/favorites_screen.dart';
+import 'package:cantemus_mobile/features/favorites_screen/favorites_screen_portrait.dart';
 import 'package:cantemus_mobile/features/file_explorer_screen/file_explorer_screen.dart';
 import 'package:cantemus_mobile/features/home_screen/home_screen.dart';
 import 'package:cantemus_mobile/features/shared_screen/shared_screen_portrait.dart';
