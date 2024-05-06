@@ -20,15 +20,14 @@ class SharedScreenLandscape extends StatefulWidget {
 
 class _SharedScreenLandscapeState extends State<SharedScreenLandscape> {
   TextEditingController sharedSearch = TextEditingController();
+  List<bool> isSelected = [true, false];
+  bool isEmpty = false;
 
   @override
   void dispose() {
     sharedSearch.dispose();
     super.dispose();
   }
-
-  List<bool> isSelected = [true, false];
-  bool isEmpty = false;
 
   final screens = [
     const SharedScreenList(),

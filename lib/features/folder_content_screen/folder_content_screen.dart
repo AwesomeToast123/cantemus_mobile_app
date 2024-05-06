@@ -6,13 +6,12 @@ import 'package:cantemus_mobile/features/folder_content_screen/folder_empty.dart
 import 'package:cantemus_mobile/features/folder_content_screen/folder_list_view.dart';
 import 'package:cantemus_mobile/features/folder_content_screen/folder_window_view.dart';
 import 'package:cantemus_mobile/features/home_screen/home_screen_content.dart';
-import 'package:cantemus_mobile/features/shared_screen/shared_screen.dart';
+import 'package:cantemus_mobile/features/shared_screen/shared_screen_portrait.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/appbar_widget.dart';
-import 'package:cantemus_mobile/widgets/universal_widgets/bottom_nav_widget.dart';
-import 'package:cantemus_mobile/widgets/universal_widgets/button_sort.dart';
+import 'package:cantemus_mobile/widgets/button_sort_widget/button_sort.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/floating_action_button.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -33,7 +32,6 @@ class FolderContentScreen extends StatefulWidget {
 class _FolderContentScreenState extends State<FolderContentScreen> {
   TextEditingController sharedSearch = TextEditingController();
 
-  int _selectedIndex = 0;
   bool isEmpty = true;
 
   final screens = [
@@ -51,12 +49,6 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
     eventsHeaderText,
     fileExplorerText,
   ];
-
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-  }
 
   @override
   void dispose() {
@@ -142,10 +134,6 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
         icon: FontAwesomeIcons.squarePlus,
         function: CreateFolderScreen(),
         innerColor: gold,
-      ),
-      bottomNavigationBar: BottomNavWidget(
-        screenIndex: _selectedIndex,
-        onItemTapped: _onItemTapped,
       ),
     );
   }

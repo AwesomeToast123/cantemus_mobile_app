@@ -33,11 +33,15 @@ class SharedScreenWindowLandscape extends StatelessWidget {
     return Scaffold(
       backgroundColor: gold,
       body: Expanded(
-          child: ListView.builder(
-              shrinkWrap: true,
-              itemCount: 6,
-              itemBuilder: (context, index) {
-                return Card(
+        child: ListView.builder(
+          shrinkWrap: true,
+          itemCount: 6,
+          itemBuilder: (context, index) {
+            return Padding(
+              padding: const EdgeInsets.all(paddingWindow),
+              child: SizedBox(
+                width: 50,
+                child: Card(
                   child: Padding(
                     padding: const EdgeInsets.all(paddingWindow),
                     child: Column(
@@ -101,13 +105,13 @@ class SharedScreenWindowLandscape extends StatelessWidget {
                               ),
                               const Gap(gapIconSetsWindowSeparator),
                               SizedBox(
-                                width: sizeBoxWindowWidth,
+                                width: 500,
                                 child: Center(
                                   child: Text(
                                     title,
                                     style: TextStyle(
                                       fontSize:
-                                          isPortrait ? fontSizeWindow : 10,
+                                          isPortrait ? fontSizeWindow : 25,
                                       color: brown,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -130,8 +134,12 @@ class SharedScreenWindowLandscape extends StatelessWidget {
                       ],
                     ),
                   ),
-                );
-              })),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
     );
   }
 }

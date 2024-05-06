@@ -1,7 +1,7 @@
 import 'package:cantemus_mobile/features/file_explorer_screen/file_explorer_screen.dart';
-import 'package:cantemus_mobile/features/shared_screen/shared_screen_content.dart';
+import 'package:cantemus_mobile/features/shared_screen/shared_screen_portrait.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/appbar_widget.dart';
-import 'package:cantemus_mobile/widgets/universal_widgets/bottom_nav_widget.dart';
+import 'package:cantemus_mobile/widgets/bottom_nav_widgets/bottom_nav_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:cantemus_mobile/features/events_screen/event_list_screen/events_list_screen.dart';
 import 'package:cantemus_mobile/features/favorites_screen/favorites_screen.dart';
@@ -28,7 +28,7 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
 
   final screens = [
     const HomeScreenContent(),
-    const SharedScreenContent(),
+    const SharedScreen(),
     const FavoritesScreen(),
     const EventsScreen(),
     const FileExplorerScreen(),
