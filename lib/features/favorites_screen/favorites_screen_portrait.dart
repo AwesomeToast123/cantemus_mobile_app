@@ -11,14 +11,15 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 
-class FavoritesScreen extends StatefulWidget {
-  const FavoritesScreen({super.key});
+class FavoritesScreenPortrait extends StatefulWidget {
+  const FavoritesScreenPortrait({super.key});
 
   @override
-  State<FavoritesScreen> createState() => _FavoritesScreenState();
+  State<FavoritesScreenPortrait> createState() =>
+      _FavoritesScreenPortraitState();
 }
 
-class _FavoritesScreenState extends State<FavoritesScreen> {
+class _FavoritesScreenPortraitState extends State<FavoritesScreenPortrait> {
   TextEditingController sharedSearch = TextEditingController();
 
   @override

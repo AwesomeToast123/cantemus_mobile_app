@@ -15,8 +15,8 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
     return Scaffold(
       body: OrientationBuilder(builder: (context, orientation) {
         return orientation == Orientation.portrait
-            ? const FavoritesScreen()
-            : const FavoriteScreenLandscape();
+            ? const FavoritesScreenPortrait()
+            : const FavoritesScreenLandscape();
       }),
     );
   }

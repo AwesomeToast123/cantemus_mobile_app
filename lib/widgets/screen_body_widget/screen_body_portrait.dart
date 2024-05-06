@@ -28,8 +28,8 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
 
   final screens = [
     const HomeScreenContent(),
-    const SharedScreen(),
-    const FavoritesScreen(),
+    const SharedScreenPortrait(),
+    const FavoritesScreenPortrait(),
     const EventsScreen(),
     const FileExplorerScreen(),
   ];

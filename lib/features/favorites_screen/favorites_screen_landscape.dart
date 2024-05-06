@@ -1,5 +1,6 @@
 import 'package:cantemus_mobile/features/creation_screens/create_folder_screen/create_folder_screen.dart';
 import 'package:cantemus_mobile/features/favorites_screen/favorites_empty.dart';
+import 'package:cantemus_mobile/features/favorites_screen/favorites_list_view.dart';
 import 'package:cantemus_mobile/features/favorites_screen/favorites_windowed_view.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
@@ -10,15 +11,15 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 
-class FavoriteScreenLandscape extends StatefulWidget {
-  const FavoriteScreenLandscape({super.key});
+class FavoritesScreenLandscape extends StatefulWidget {
+  const FavoritesScreenLandscape({super.key});
 
   @override
-  State<FavoriteScreenLandscape> createState() =>
-      _FavoriteScreenLandscapeState();
+  State<FavoritesScreenLandscape> createState() =>
+      _FavoritesScreenLandscapeState();
 }
 
-class _FavoriteScreenLandscapeState extends State<FavoriteScreenLandscape> {
+class _FavoritesScreenLandscapeState extends State<FavoritesScreenLandscape> {
   TextEditingController favoritesSearch = TextEditingController();
   List<bool> isSelected = [true, false];
   bool isEmpty = false;
@@ -30,7 +31,7 @@ class _FavoriteScreenLandscapeState extends State<FavoriteScreenLandscape> {
   }
 
   final screens = [
-    const FavoriteScreenLandscape(),
+    const FavoritesViewList(),
     const FavoritesScreenWindow(),
   ];
 

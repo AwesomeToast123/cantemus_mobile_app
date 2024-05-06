@@ -1,8 +1,8 @@
 import 'package:cantemus_mobile/features/events_screen/event_list_screen/events_list_screen.dart';
-import 'package:cantemus_mobile/features/favorites_screen/favorites_screen_portrait.dart';
+import 'package:cantemus_mobile/features/favorites_screen/favorites_screen_landscape.dart';
 import 'package:cantemus_mobile/features/file_explorer_screen/file_explorer_screen.dart';
 import 'package:cantemus_mobile/features/home_screen/home_screen.dart';
-import 'package:cantemus_mobile/features/shared_screen/shared_screen_portrait.dart';
+import 'package:cantemus_mobile/features/shared_screen/shared_screen_landscape.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/navigation_rail_widget.dart';
@@ -20,8 +20,8 @@ class _ScreenBodyLandscapeState extends State<ScreenBodyLandscape> {
 
   final screens = [
     const HomeScreen(),
-    const SharedScreen(),
-    const FavoritesScreen(),
+    const SharedScreenLandscape(),
+    const FavoritesScreenLandscape(),
     const EventsScreen(),
     const FileExplorerScreen(),
   ];
