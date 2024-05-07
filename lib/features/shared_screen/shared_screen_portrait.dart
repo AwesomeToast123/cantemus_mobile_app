@@ -11,14 +11,14 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 
-class SharedScreen extends StatefulWidget {
-  const SharedScreen({super.key});
+class SharedScreenPortrait extends StatefulWidget {
+  const SharedScreenPortrait({super.key});
 
   @override
-  State<SharedScreen> createState() => _SharedScreenState();
+  State<SharedScreenPortrait> createState() => _SharedScreenPortraitState();
 }
 
-class _SharedScreenState extends State<SharedScreen> {
+class _SharedScreenPortraitState extends State<SharedScreenPortrait> {
   TextEditingController sharedSearch = TextEditingController();
 
   @override

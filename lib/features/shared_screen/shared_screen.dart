@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/features/shared_screen/shared_screen_landscape.dart';
+import 'package:cantemus_mobile/features/shared_screen/shared_screen_portrait.dart';
 import 'package:flutter/material.dart';
 
 class SharedScreen extends StatefulWidget {
@@ -14,7 +15,7 @@ class _SharedScreenState extends State<SharedScreen> {
     return Scaffold(
       body: OrientationBuilder(builder: (context, orientation) {
         return orientation == Orientation.portrait
-            ? const SharedScreen()
+            ? const SharedScreenPortrait()
             : const SharedScreenLandscape();
       }),
     );

@@ -22,7 +22,7 @@ class _SharedScreenWindowedState extends State<SharedScreenWindowed> {
       shrinkWrap: true,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisSpacing: windowCrossAxisSpacing,
-        childAspectRatio: (1 / .4),
+        //childAspectRatio: (childAspectRatioWidth / childAspectRatioHeight),
         mainAxisSpacing:
             isPortrait ? windowMainAxisSpacing : windowMainAxisSpacingLandscape,
         crossAxisCount:
@@ -31,8 +31,10 @@ class _SharedScreenWindowedState extends State<SharedScreenWindowed> {
       itemCount: data.data.length,
       itemBuilder: (context, index) {
         return SizedBox(
-          height: isPortrait ? sizedBoxWidthWindow : 50,
-          width: isPortrait ? sizedBoxHeightWindow : 100,
+          height:
+              isPortrait ? sizedBoxWidthWindow : sizedBoxContainerWidthPortrait,
+          width:
+              isPortrait ? sizedBoxHeightWindow : sizedBoxStackHeightLandscape,
           child: isPortrait
               ? SharedWindowMode(
                   isFolder: data.data[index].isFolder,

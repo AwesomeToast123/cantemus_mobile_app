@@ -35,12 +35,12 @@ class SharedScreenWindowLandscape extends StatelessWidget {
       body: Expanded(
         child: ListView.builder(
           shrinkWrap: true,
-          itemCount: 6,
+          itemCount: itemCountSampleLandscape,
           itemBuilder: (context, index) {
             return Padding(
               padding: const EdgeInsets.all(paddingWindow),
               child: SizedBox(
-                width: 50,
+                width: sizedBoxWindowLandscape,
                 child: Card(
                   child: Padding(
                     padding: const EdgeInsets.all(paddingWindow),
@@ -67,13 +67,17 @@ class SharedScreenWindowLandscape extends StatelessWidget {
                               Center(
                                 child: isFolder
                                     ? Icon(
-                                        FontAwesomeIcons.solidFolder,
-                                        size: isPortrait ? iconSizeWindow : 150,
+                                  FontAwesomeIcons.solidFolder,
+                                        size: isPortrait
+                                            ? iconSizeWindow
+                                            : iconSizeLandscape,
                                         color: brown,
                                       )
                                     : fileTypeIcon(
-                                        mark: fileExtension,
-                                        size: isPortrait ? iconSizeWindow : 150,
+                                  mark: fileExtension,
+                                        size: isPortrait
+                                            ? iconSizeWindow
+                                            : iconSizeLandscape,
                                       ),
                               ),
                               Positioned(
@@ -101,17 +105,20 @@ class SharedScreenWindowLandscape extends StatelessWidget {
                             children: [
                               fileTypeIcon(
                                 mark: fileExtension,
-                                size: isPortrait ? iconFileTypeWindowSize : 80,
+                                size: isPortrait
+                                    ? iconFileTypeWindowSize
+                                    : iconFileTypeWindowSizeLandscape,
                               ),
                               const Gap(gapIconSetsWindowSeparator),
                               SizedBox(
-                                width: 500,
+                                width: sizedBoxTitleSizeLandscape,
                                 child: Center(
                                   child: Text(
                                     title,
                                     style: TextStyle(
-                                      fontSize:
-                                          isPortrait ? fontSizeWindow : 25,
+                                      fontSize: isPortrait
+                                          ? fontSizeWindow
+                                          : fontSizeWindowLandscape,
                                       color: brown,
                                       fontWeight: FontWeight.w500,
                                     ),

@@ -29,8 +29,8 @@ class SharedWindowMode extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: isPortrait ? null : 150,
-      width: isPortrait ? null : 150,
+      height: isPortrait ? null : 250,
+      width: isPortrait ? null : 250,
       child: Card(
         child: Padding(
           padding: const EdgeInsets.all(paddingWindow),
