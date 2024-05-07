@@ -8,9 +8,11 @@ class ApiClient {
   ApiClient() {
     dio = Dio()
       ..options.baseUrl = baseUrl
-      ..interceptors.add(QueuedInterceptorsWrapper(
-        onRequest: (options, handler) => handler.next(options),
-        onError: (error, handler) => handler.reject(error),
-      ));
+      ..interceptors.add(
+        QueuedInterceptorsWrapper(
+          onRequest: (options, handler) => handler.next(options),
+          onError: (error, handler) => handler.reject(error),
+        ),
+      );
   }
 }
