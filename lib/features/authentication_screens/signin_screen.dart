@@ -1,6 +1,6 @@
-import 'package:cantemus_mobile/widgets/screen_body_widget/screen_body.dart';
+import 'package:cantemus_mobile/api/api_service.dart';
+import 'package:cantemus_mobile/features/home_screen/home_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/features/authentication_screens/forgot_password_screen.dart';
@@ -110,12 +110,30 @@ class _SignInScreenState extends State<SignInScreen> {
                 const Gap(gapBetweenFormsAndButton),
                 AuthenticationButton(
                   buttonText: signInText,
-                  callBackFunction: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const ScreenBody(),
-                    ),
-                  ),
+                  callBackFunction: () => setState(() {
+                    dynamic res = ApiService().authenticationApi.signIn(
+                          email: _email.text,
+                          password: _password.text,
+                        );
+                    if (res != null) {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const HomeScreen(),
+                        ),
+                      );
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            incorrectEmailAndPassword,
+                            style: TextStyle(color: white),
+                          ),
+                          backgroundColor: gold,
+                        ),
+                      );
+                    }
+                  }),
                   isColored: true,
                   isTextColored: false,
                 ),

@@ -115,6 +115,7 @@ const sharedEmptyText = "Shared tab empty";
 const sharedEmptyTextSuggestion = "Share some files to populate the tab";
 const favoritesEmptyText = "Favorites tab is empty";
 const favoritesEmptyTextSuggestion = "Add a star to a file to populate the tab";
+const incorrectEmailAndPassword = "Incorrect email and password";
 
 //profile screen
 const double paddingProfileScreen = 45;

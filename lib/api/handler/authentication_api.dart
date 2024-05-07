@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/api/api_client.dart';
+import 'package:cantemus_mobile/api/models/authentication/change_password_model.dart';
 import 'package:cantemus_mobile/api/models/authentication/signin_model.dart';
 import 'package:cantemus_mobile/api/models/authentication/signup_model.dart';
 
@@ -50,14 +51,34 @@ class AuthenticationApi {
         "method": "auth.SignIn",
         "params": [
           {
-            "email": email,
-            "pass": password,
+            "email": email.toString(),
+            "pass": password.toString(),
           }
         ],
         "id": 1
       },
     ).then((response) {
-      return SignInModel.fromJson(response.data);
+      var body = response.data;
+      return SignInModel.fromJson(body['jwt']);
+    });
+  }
+
+  Future<ChangePasswordModel> changePassword({required String password}) async {
+    final uri = baseUrl.replace(
+      path: '${baseUrl.path}/login',
+    );
+
+    return await apiClient.dio.putUri(uri, data: {
+      "jsonrpc": "2.0",
+      "method": "auth.ChangePassword",
+      "params": [
+        {
+          "pass": password.toString(),
+        }
+      ],
+      "id": 1
+    }).then((response) {
+      return ChangePasswordModel.fromJson(response.data);
     });
   }
 }
