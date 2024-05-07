@@ -1,8 +1,18 @@
+import 'package:cantemus_mobile/api/api_service.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:flutter/material.dart';
 
-Future<void> dialogBuilderCreateEvent(BuildContext context, String title) {
+Future<void> dialogBuilderCreateEvent({
+  required BuildContext context,
+  required String title,
+  required String eventTitle,
+  required String comment,
+  required List<String> tags,
+  required List<String> label,
+  required String location,
+  required int qty,
+}) {
   return showDialog<void>(
     context: context,
     builder: (BuildContext context) {
@@ -38,7 +48,18 @@ Future<void> dialogBuilderCreateEvent(BuildContext context, String title) {
                 ),
               ),
               GestureDetector(
-                onTap: () {},
+                onTap: () {
+                  ApiService().eventApi.createEvent(
+                        title: eventTitle,
+                        comment: comment,
+                        image: "Image Sample",
+                        location: location,
+                        qty: qty,
+                        labels: label,
+                        tags: tags,
+                        color: 1,
+                      );
+                },
                 child: const Text(
                   sendText,
                   style: TextStyle(

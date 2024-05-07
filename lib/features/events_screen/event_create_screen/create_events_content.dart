@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/widgets/universal_widgets/dialog_create_event_widget.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -49,6 +50,9 @@ class _CreateEventContentState extends State<CreateEventContent> {
 
   @override
   Widget build(BuildContext context) {
+    String convertToIntQty = _quantityOfBookletsToPrint.text;
+    int convertQty = int.parse(convertToIntQty);
+
     return Material(
       color: gold,
       child: SingleChildScrollView(
@@ -126,9 +130,18 @@ class _CreateEventContentState extends State<CreateEventContent> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   UniversalButton(
-                      text: saveText,
-                      function: () => dialogBuilderCreateEvent(
-                          context, dialogCreateEventText)),
+                    text: saveText,
+                    function: () => dialogBuilderCreateEvent(
+                      context: context,
+                      title: dialogCreateEventText,
+                      eventTitle: _title.text,
+                      label: ["Label", "Sample"],
+                      comment: _comments.text,
+                      location: _location.text,
+                      qty: convertQty,
+                      tags: ["Sample", "Sample1"],
+                    ),
+                  ),
                   const Gap(gapFooterProfile),
                   UniversalButton(
                     text: saveAndSendText,
