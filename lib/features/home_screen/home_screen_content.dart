@@ -19,9 +19,7 @@ class _HomeScreenContentState extends State<HomeScreenContent> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
-          color: gold,
-        ),
+        decoration: const BoxDecoration(color: gold),
         padding: const EdgeInsets.all(paddingHomeScreen),
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
