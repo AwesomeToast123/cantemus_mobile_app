@@ -4,8 +4,8 @@ import 'package:cantemus_mobile/features/favorites_screen/favorites_list_view.da
 import 'package:cantemus_mobile/features/favorites_screen/favorites_windowed_view.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
-import 'package:cantemus_mobile/widgets/button_sort_widget/button_sort.dart';
+import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_landscape.dart';
+import 'package:cantemus_mobile/widgets/button_sort_widget/button_sort_landscape.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/floating_action_button.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -48,44 +48,60 @@ class _FavoritesScreenLandscapeState extends State<FavoritesScreenLandscape> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SearchBarWidget(searchText: favoritesSearch),
+              const SearchBarLandscape(),
               const Gap(gapSharedScreenTop),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const SizedBox(
-                    width: sizeBoxFilterSortWidth,
-                    height: sizeBoxFilterSortHeight,
-                    child: ButtonSortWidget(),
+                    width: buttonSortLandscapeSizeWidth,
+                    height: buttonSortLandscapeSizeHeight,
+                    child: ButtonSortLandscapeWidget(),
                   ),
-                  ToggleButtons(
-                    isSelected: isSelected,
-                    selectedColor: Colors.white,
-                    color: brown,
-                    fillColor: brown,
-                    textStyle: const TextStyle(fontWeight: FontWeight.bold),
-                    renderBorder: true,
-                    borderColor: brown,
-                    borderRadius: BorderRadius.circular(radiusToggleButton),
-                    children: const [
-                      Icon(FontAwesomeIcons.alignJustify),
-                      Icon(FontAwesomeIcons.tableCells),
+                  Wrap(
+                    children: [
+                      SizedBox(
+                        height: toggleButtonLandscapeSizeHeight,
+                        width: toggleButtonLandscapeSizeWidth,
+                        child: ToggleButtons(
+                          isSelected: isSelected,
+                          selectedColor: Colors.white,
+                          color: brown,
+                          fillColor: brown,
+                          textStyle:
+                              const TextStyle(fontWeight: FontWeight.bold),
+                          renderBorder: true,
+                          borderColor: brown,
+                          borderRadius: BorderRadius.circular(
+                              toggleButtonLandscapeRadius),
+                          children: const [
+                            Icon(
+                              FontAwesomeIcons.alignJustify,
+                              size: toggleLandscapeIconSize,
+                            ),
+                            Icon(
+                              FontAwesomeIcons.tableCells,
+                              size: toggleLandscapeIconSize,
+                            ),
+                          ],
+                          onPressed: (int newIndex) {
+                            setState(
+                              () {
+                                for (int index = 0;
+                                    index < isSelected.length;
+                                    index++) {
+                                  if (index == newIndex) {
+                                    isSelected[index] = true;
+                                  } else {
+                                    isSelected[index] = false;
+                                  }
+                                }
+                              },
+                            );
+                          },
+                        ),
+                      ),
                     ],
-                    onPressed: (int newIndex) {
-                      setState(
-                        () {
-                          for (int index = 0;
-                              index < isSelected.length;
-                              index++) {
-                            if (index == newIndex) {
-                              isSelected[index] = true;
-                            } else {
-                              isSelected[index] = false;
-                            }
-                          }
-                        },
-                      );
-                    },
                   ),
                 ],
               ),

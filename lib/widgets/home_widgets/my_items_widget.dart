@@ -13,7 +13,7 @@ class MyItemsWidget extends StatefulWidget {
 }
 
 class _MyItemsWidgetState extends State<MyItemsWidget> {
-  final bool isEmpty = true;
+  final bool isEmpty = false;
 
   @override
   Widget build(BuildContext context) {
