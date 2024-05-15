@@ -1,4 +1,4 @@
-import 'package:cantemus_mobile/model/item_card_model.dart';
+import 'package:cantemus_mobile/api/models/authentication/item_card_model.dart';
 
 class ItemCardData {
   final data = const <ItemCardModel>[
@@ -41,7 +41,7 @@ class ItemCardData {
       title: "Choir Rehearsal6",
       dateModified: "13-04-2023",
       owner: "Humphrey Dingleberg",
-      isFolder: true,
+      isFolder: false,
       fileExtension: '.txt',
     ),
     ItemCardModel(
