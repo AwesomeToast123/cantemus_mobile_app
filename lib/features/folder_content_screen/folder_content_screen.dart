@@ -1,6 +1,6 @@
 import 'package:cantemus_mobile/features/creation_screens/create_folder_screen/create_folder_screen.dart';
 import 'package:cantemus_mobile/features/events_screen/event_list_screen/events_list_screen.dart';
-import 'package:cantemus_mobile/features/favorites_screen/favorites_screen.dart';
+import 'package:cantemus_mobile/features/favorites_screen/favorites_screen_portrait.dart';
 import 'package:cantemus_mobile/features/file_explorer_screen/file_explorer_screen.dart';
 import 'package:cantemus_mobile/features/folder_content_screen/folder_empty.dart';
 import 'package:cantemus_mobile/features/folder_content_screen/folder_list_view.dart';
@@ -36,8 +36,8 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
 
   final screens = [
     const HomeScreenContent(),
-    const SharedScreen(),
-    const FavoritesScreen(),
+    const SharedScreenPortrait(),
+    const FavoritesScreenPortrait(),
     const EventsScreen(),
     const FileExplorerScreen(),
   ];
