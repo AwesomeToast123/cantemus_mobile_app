@@ -1,5 +1,4 @@
-import 'package:cantemus_mobile/api/api_service.dart';
-import 'package:cantemus_mobile/features/home_screen/home_screen.dart';
+import 'package:cantemus_mobile/widgets/screen_body_widget/screen_body.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -10,6 +9,7 @@ import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/auth_button.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/signin_radio_button.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/text_field_auth_widget.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -21,6 +21,12 @@ class SignInScreen extends StatefulWidget {
 class _SignInScreenState extends State<SignInScreen> {
   final TextEditingController _email = TextEditingController();
   final TextEditingController _password = TextEditingController();
+  SharedPreferences? sharedPreferences;
+
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -109,33 +115,17 @@ class _SignInScreenState extends State<SignInScreen> {
                 ),
                 const Gap(gapBetweenFormsAndButton),
                 AuthenticationButton(
-                  buttonText: signInText,
-                  callBackFunction: () => setState(() {
-                    dynamic res = ApiService().authenticationApi.signIn(
-                          email: _email.text,
-                          password: _password.text,
-                        );
-                    if (res != null) {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const HomeScreen(),
-                        ),
-                      );
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(
-                            incorrectEmailAndPassword,
-                            style: TextStyle(color: white),
-                          ),
-                          backgroundColor: gold,
-                        ),
-                      );
-                    }
-                  }),
                   isColored: true,
                   isTextColored: false,
+                  buttonText: signInText,
+                  callBackFunction: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ScreenBody(),
+                      ),
+                    );
+                  },
                 ),
                 const Gap(gapBetweenButtons),
                 AuthenticationButton(

@@ -1,4 +1,3 @@
-import 'package:cantemus_mobile/api/api_service.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -80,14 +79,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               const Gap(gapBetweenFormsAndButton),
               AuthenticationButton(
                 buttonText: signUpTextHeader,
-                callBackFunction: () => setState(
-                  () {
-                    ApiService().authenticationApi.signUp(
-                          email: _registerEmail.text,
-                          password: _registerPassword.text,
-                        );
-                  },
-                ),
+                callBackFunction: () {},
                 isColored: true,
                 isTextColored: false,
               ),
