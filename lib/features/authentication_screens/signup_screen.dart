@@ -26,77 +26,80 @@ class _SignUpScreenState extends State<SignUpScreen> {
       body: SafeArea(
         child: Container(
           padding: const EdgeInsets.all(signInScreenPadding),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Gap(gapTopOfTitle),
-              const Center(
-                child: Text(
-                  titleText,
-                  style: TextStyle(
-                    fontFamily: 'Nautigal Bold',
-                    fontSize: titleFont,
-                  ),
-                ),
-              ),
-              const Gap(gapBetweenHeader),
-              const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    signUpTextHeader,
+          child: SingleChildScrollView(
+            reverse: true,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Gap(gapTopOfTitle),
+                const Center(
+                  child: Text(
+                    titleText,
                     style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: signInTextFont,
-                      color: charcoal,
+                      fontFamily: 'Nautigal Bold',
+                      fontSize: titleFont,
                     ),
                   ),
-                  Text(
-                    createAnAccount,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: createAnAccountFont,
-                      color: charcoal,
+                ),
+                const Gap(gapBetweenHeader),
+                const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      signUpTextHeader,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: signInTextFont,
+                        color: charcoal,
+                      ),
+                    ),
+                    Text(
+                      createAnAccount,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: createAnAccountFont,
+                        color: charcoal,
+                      ),
+                    ),
+                  ],
+                ),
+                const Gap(gapBetweenHeaderAndForms),
+                AuthenticationTextFieldWidget(
+                  hintText: emailText,
+                  controller: _registerEmail,
+                  isPassword: false,
+                  icons: FontAwesomeIcons.envelopesBulk,
+                ),
+                const Gap(gapBetweenForms),
+                AuthenticationTextFieldWidget(
+                  hintText: passwordText,
+                  controller: _registerPassword,
+                  isPassword: true,
+                  icons: FontAwesomeIcons.lock,
+                ),
+                const Gap(gapBetweenFormsAndButton),
+                AuthenticationButton(
+                  buttonText: signUpTextHeader,
+                  callBackFunction: () {},
+                  isColored: true,
+                  isTextColored: false,
+                ),
+                const Gap(gapBetweenButtons),
+                AuthenticationButton(
+                  buttonText: alreadyHaveAnAccount,
+                  callBackFunction: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const SignInScreen(),
                     ),
                   ),
-                ],
-              ),
-              const Gap(gapBetweenHeaderAndForms),
-              AuthenticationTextFieldWidget(
-                hintText: emailText,
-                controller: _registerEmail,
-                isPassword: false,
-                icons: FontAwesomeIcons.envelopesBulk,
-              ),
-              const Gap(gapBetweenForms),
-              AuthenticationTextFieldWidget(
-                hintText: passwordText,
-                controller: _registerPassword,
-                isPassword: true,
-                icons: FontAwesomeIcons.lock,
-              ),
-              const Gap(gapBetweenFormsAndButton),
-              AuthenticationButton(
-                buttonText: signUpTextHeader,
-                callBackFunction: () {},
-                isColored: true,
-                isTextColored: false,
-              ),
-              const Gap(gapBetweenButtons),
-              AuthenticationButton(
-                buttonText: alreadyHaveAnAccount,
-                callBackFunction: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const SignInScreen(),
-                  ),
+                  isColored: false,
+                  isTextColored: true,
+                  fontSize: signUpTextFont,
                 ),
-                isColored: false,
-                isTextColored: true,
-                fontSize: signUpTextFont,
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

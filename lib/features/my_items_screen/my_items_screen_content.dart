@@ -1,9 +1,9 @@
-import 'package:cantemus_mobile/widgets/listview_cards_widgets/item_list_card.dart';
+import 'package:cantemus_mobile/features/file_explorer_screen/file_empty.dart';
+import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
 
 class MyItemsContent extends StatefulWidget {
   const MyItemsContent({super.key});
@@ -17,48 +17,18 @@ class _MyItemsContentState extends State<MyItemsContent> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(color: gold),
-      padding: const EdgeInsets.all(paddingHomeScreen),
-      child: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
+    return SingleChildScrollView(
+      physics: const BouncingScrollPhysics(),
+      child: Container(
+        decoration: const BoxDecoration(color: gold),
+        padding: const EdgeInsets.all(paddingHomeScreen),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SearchBarWidget(searchText: myItemsSearch),
-            const Gap(gapBetweenHomeScreenWidget),
-            Container(
-              height: containerHeight,
-              decoration: const BoxDecoration(
-                color: white,
-                borderRadius:
-                    BorderRadius.all(Radius.circular(radiusCardFavorite)),
-              ),
-              child: const Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Text(
-                    nameItemHeader,
-                    style: TextStyle(
-                      fontSize: eventNameFont,
-                      color: brown,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  Gap(gapNameAndOwner),
-                  Text(
-                    ownerItemHeader,
-                    style: TextStyle(
-                      fontSize: eventNameFont,
-                      color: brown,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const Gap(gapBottomNavTop),
-            const ListItemCard(),
             const Gap(gapItemCardSeperator),
+            const FileEmptyScreen(),
           ],
         ),
       ),

@@ -1,3 +1,6 @@
+import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/appbar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:cantemus_mobile/features/my_items_screen/my_items_screen_content.dart';
 
@@ -6,6 +9,12 @@ class MyItemsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MyItemsContent();
+    return const Scaffold(
+      backgroundColor: gold,
+      appBar: AppBarWidget(headerText: myItemsText),
+      body: SafeArea(
+        child: MyItemsContent(),
+      ),
+    );
   }
 }
