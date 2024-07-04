@@ -1,14 +1,22 @@
+import 'package:cantemus_mobile/api/api_service.dart';
+import 'package:cantemus_mobile/api/models/events/event_model.dart';
+import 'package:cantemus_mobile/misc/async.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:cantemus_mobile/features/authentication_screens/signin_screen.dart';
+import 'package:cantemus_mobile/features/authentication_screens/sign_in_feature/signin_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/auth_button.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/text_field_auth_widget.dart';
 
 class SignUpScreen extends StatefulWidget {
-  const SignUpScreen({super.key});
+  const SignUpScreen({
+    this.eventDetail,
+    super.key,
+  });
+
+  final Async<List<EventModel>>? eventDetail;
 
   @override
   State<SignUpScreen> createState() => _SignUpScreenState();
@@ -80,18 +88,23 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ),
                 const Gap(gapBetweenFormsAndButton),
                 AuthenticationButton(
-                  buttonText: signUpTextHeader,
-                  callBackFunction: () {},
-                  isColored: true,
-                  isTextColored: false,
-                ),
+                    buttonText: signUpTextHeader,
+                    isColored: true,
+                    isTextColored: false,
+                    callBackFunction: () async {
+                      await ApiService().authenticationApi.signUp(
+                            email: _registerEmail.text,
+                            password: _registerPassword.text,
+                          );
+                    }),
                 const Gap(gapBetweenButtons),
                 AuthenticationButton(
                   buttonText: alreadyHaveAnAccount,
                   callBackFunction: () => Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const SignInScreen(),
+                      builder: (context) =>
+                          SignInScreen(eventDetail: widget.eventDetail),
                     ),
                   ),
                   isColored: false,
