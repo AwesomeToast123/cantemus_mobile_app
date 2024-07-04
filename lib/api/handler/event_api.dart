@@ -1,8 +1,9 @@
+import 'dart:convert';
+
 import 'package:cantemus_mobile/api/api_client.dart';
-import 'package:cantemus_mobile/api/models/events/event_model.dart';
+import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:http/http.dart' as http;
 
 typedef Json = Map<String, dynamic>;
 
@@ -15,10 +16,143 @@ class EventApi {
   final ApiClient apiClient;
   final Uri baseUrl;
   SharedPreferences? sharedPreferences;
+  int idNumbers = 1;
 
   Future<void> createEvent({
     required String title,
     required String comment,
+    required String image,
+    required String location,
+    required List<String> labels,
+    required List<String> tags,
+    required String date,
+    int qty = 3,
+    int color = 123,
+  }) async {
+    int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
+
+    final uri = baseUrl.replace(
+      path: '${baseUrl.path}/rpc',
+    );
+
+    return await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
+      "jsonrpc": 2.0,
+      "method": "event.Create",
+      "params": [
+        {
+          "event": {
+            "title": title.toString(),
+            "comment": comment.toString(),
+            "image": image.toString(),
+            "location": location.toString(),
+            "qty": qty,
+            "color": color,
+            "labels": [],
+            "tags": [],
+            "isActive": true,
+            "isSendNotify": true,
+          }
+        }
+      ],
+      "id": idIncrement,
+    }).then((response) {
+      if (response.statusCode == 200) {
+        print("Success");
+        print(response);
+      } else {
+        print("Failed");
+      }
+    });
+  }
+
+  Future<void> eventInviteEmail(
+      {required String eventId, required String users}) async {
+    final uri = baseUrl.replace(
+      path: '${baseUrl.path}/rpc',
+    );
+
+    int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
+
+    return await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
+      "jsonrpc": 2.0,
+      "method": "event.Events",
+      "params": [
+        {
+          "page": {
+            "offset": 0,
+            "count": 10,
+          },
+          "filter": "",
+        }
+      ],
+      "id": idIncrement,
+    }).then((response) {
+      if (response.statusCode == 200) {
+        print("Success");
+        print(response);
+      } else {
+        print("Failed");
+      }
+    });
+  }
+
+  //Future<List<EventModel>>
+  Future<List<EventExtractModel>> getEventPost(
+      {required int offset, required int limit}) async {
+    final queryParam = <String, dynamic>{};
+
+    queryParam['limit'] = limit;
+    queryParam['offset'] = offset;
+
+    int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
+
+    return await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
+      "jsonrpc": 2.0,
+      "method": "event.Events",
+      "params": [
+        {
+          "page": {
+            "offset": offset,
+            "count": limit,
+          },
+        }
+      ],
+      "id": idIncrement,
+    }).then((response) {
+      return response.data["result"]["events"]
+          .map<EventExtractModel>(
+              (dynamic data) => EventExtractModel.fromJson(data as Json))
+          .toList();
+    });
+  }
+
+  Future<void> deleteEvent({required String eventId}) async {
+    final uri = baseUrl.replace(path: '${baseUrl.path}/rpc');
+
+    int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
+
+    try {
+      final Response response = await apiClient.dio.postUri(uri, data: {
+        "jsonrpc": 2.0,
+        "method": "event.Delete",
+        "params": [
+          {
+            "event": eventId,
+          }
+        ],
+        "id": idIncrement,
+      });
+      print('${response.data}');
+    } catch (e) {
+      print('Error: $e');
+    }
+  }
+
+  Future<void> updateEvent({
+    required String eventId,
+    required String title,
+    required String comment,
+    required String date,
     required String image,
     required String location,
     required int qty,
@@ -30,73 +164,7 @@ class EventApi {
       path: '${baseUrl.path}/rpc',
     );
 
-    sharedPreferences = await SharedPreferences.getInstance();
-    var jwtToken = sharedPreferences?.getString('jwt');
-    var rtfToken = sharedPreferences!.get('rft');
-
-    try {
-      final Response response = await apiClient.dio.postUri(uri,
-          options: Options(headers: {
-            "Content-Type": "application/json",
-            "Authorization": jwtToken.toString(),
-            "X-Token": rtfToken.toString(),
-            "Connection": "keep-alive",
-          }),
-          data: {
-            "jsonrpc": 2.0,
-            "method": "event.Create",
-            "params": [
-              {
-                "event": {
-                  "title": title.toString(),
-                  "comment": comment.toString(),
-                  "image": image.toString(),
-                  "location": location.toString(),
-                  "qty": 3,
-                  "labels": "labels",
-                  "tags": "tags",
-                  "isActive": true,
-                  "isSendNotify": true,
-                }
-              }
-            ],
-            "id": 1,
-          });
-      print('${response.data['result']['event']['id']}');
-    } catch (e) {
-      print('Error: $e');
-    }
-    print("Reached Here");
-  }
-
-  Future<void> eventInviteEmail(
-      {required String eventId, required String users}) async {
-    final uri = baseUrl.replace(
-      path: '${baseUrl.path}/rpc',
-    );
-
-    try {
-      final Response response = await apiClient.dio.postUri(uri, data: {
-        "jsonrpc": 2.0,
-        "method": "event.Invite",
-        "params": [
-          {
-            "event": "",
-            "users": [],
-          }
-        ],
-        "id": 1,
-      });
-      print('${response.data}');
-    } catch (e) {
-      print('Error: $e');
-    }
-  }
-
-  Future<void> deleteEvent({required String eventId}) async {
-    final uri = baseUrl.replace(
-      path: '${baseUrl.path}/rpc',
-    );
+    int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
 
     try {
       final Response response = await apiClient.dio.postUri(uri, data: {
@@ -104,10 +172,21 @@ class EventApi {
         "method": "event.Delete",
         "params": [
           {
-            "event": "",
+            "event": eventId,
+            "item": {
+              "title": title,
+              "comment": comment,
+              "image": image,
+              "location": location,
+              "qty": 3,
+              "beginAt": "2025-06-10 06:20:00",
+              "isActive": true,
+              "isSendNotify": true,
+              "keepAlive": true,
+            }
           }
         ],
-        "id": 1,
+        "id": idIncrement,
       });
       print('${response.data}');
     } catch (e) {
