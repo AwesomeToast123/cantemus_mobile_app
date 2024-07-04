@@ -1,8 +1,4 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:dio/dio.dart';
-import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 //increment id
@@ -19,6 +15,7 @@ class ApiClient {
   late Dio dio;
   String? accessToken;
   SharedPreferences? sharedPreferences;
+  int idNumbers = 1;
 
   static const String baseUrl = "http://54.37.227.143:4000";
 
@@ -31,16 +28,10 @@ class ApiClient {
             sharedPreferences = await SharedPreferences.getInstance();
             var jwtToken = sharedPreferences?.getString('jwt');
             var rtfToken = sharedPreferences!.get('rft');
-            options.headers["content-type"] = "application/json";
-            options.headers["Authorization"] = '$jwtToken';
-            options.headers["X-Token"] = "$rtfToken";
 
-            /*
-            var newToken = refreshTokenHttp(
-                dataJwt: jwtToken.toString(), dataRft: rtfToken.toString());
-            print(newToken);
-             */
-
+            options.headers["content-type"] = "application/json; charset=utf-8";
+            options.headers["Authorization"] = jwtToken.toString();
+            options.headers["X-Token"] = rtfToken.toString();
             return handler.next(options);
           },
           onError: (error, handler) async {
@@ -48,14 +39,17 @@ class ApiClient {
               sharedPreferences = await SharedPreferences.getInstance();
               var jwtToken = sharedPreferences!.get('jwt');
               var rtfToken = sharedPreferences!.get('rft');
-              /*
-              var newToken = refreshTokenHttp(
-                  dataJwt: jwtToken.toString(), dataRft: rtfToken.toString());
-              print(newToken);
-               */
 
-              return handler.resolve(await _retry(error.requestOptions));
+              var newToken = await refreshToken(
+                dataJwt: jwtToken.toString(),
+                dataRft: rtfToken.toString(),
+              );
+
+              error.requestOptions.headers['Authorization'] =
+                  newToken.toString();
+              return handler.resolve(await dio.fetch(error.requestOptions));
             }
+            return handler.next(error);
           },
         ),
       );
@@ -77,6 +71,8 @@ class ApiClient {
       {required String dataJwt, required String dataRft}) async {
     final Uri refreshUri = Uri.parse('http://54.37.227.143:4000/login');
 
+    int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
+
     final response = await dio.postUri(refreshUri,
         options: Options(headers: {
           "Content-Type": "application/json",
@@ -87,38 +83,8 @@ class ApiClient {
           "jsonrpc": "2.0",
           "method": "auth.Refresh",
           "params": [{}],
-          "id": 1
+          "id": idIncrement,
         });
-    var body = response.data['jwt'];
-    return body;
-  }
-
-  Future<String> refreshTokenHttp(
-      {required String dataJwt, required String dataRft}) async {
-    final Uri refreshUri = Uri.parse('http://54.37.227.143:4000/login');
-
-    final http.Response response = await http.post(
-      refreshUri,
-      headers: {
-        "content-type": "application/json",
-        "accept": "application/json",
-        "authorization": dataJwt,
-        "x-token": dataRft,
-      },
-      body: jsonEncode({
-        "jsonrpc": "2.0",
-        "method": "auth.Refresh",
-        "params": [{}],
-        "id": 1
-      }),
-    );
-
-    if (response.statusCode == 200) {
-      print(response.body);
-      return response.body;
-    } else {
-      print("Response failed");
-      return response.body;
-    }
+    return response.data["result"];
   }
 }

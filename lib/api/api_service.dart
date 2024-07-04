@@ -1,6 +1,7 @@
 import 'package:cantemus_mobile/api/api_client.dart';
 import 'package:cantemus_mobile/api/handler/authentication_api.dart';
 import 'package:cantemus_mobile/api/handler/event_api.dart';
+import 'package:cantemus_mobile/api/handler/event_api_invite.dart';
 import 'package:cantemus_mobile/api/handler/guest_api.dart';
 import 'package:cantemus_mobile/api/handler/users_api.dart';
 
@@ -24,6 +25,8 @@ class ApiService {
 
   GuestApi? _guestApi;
 
+  EventApiInvite? _eventApiInvite;
+
   GuestApi? get guestApi => _guestApi ??= GuestApi(
         apiClient: _apiClient,
         baseUrl: _baseUrl,
@@ -43,5 +46,12 @@ class ApiService {
   UsersApi get usersApi => _usersApi ??= UsersApi(
         apiClient: _apiClient,
         baseUrl: _baseUrl,
+      );
+
+  EventApiInvite get eventInviteApi =>
+      _eventApiInvite ??
+      EventApiInvite(
+        apiClient: _apiClient,
+        baseUri: _baseUrl,
       );
 }

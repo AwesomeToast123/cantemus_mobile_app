@@ -1,4 +1,9 @@
 import 'package:async_redux/async_redux.dart';
+import 'package:cantemus_mobile/api/models/authentication/signin_model.dart';
+import 'package:cantemus_mobile/api/models/authentication/signup_model.dart';
+import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/api/models/events/event_model.dart';
+import 'package:cantemus_mobile/api/models/guest/guest_list_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'app_state.freezed.dart';
@@ -8,7 +13,14 @@ part 'app_state.g.dart';
 @freezed
 class AppState with _$AppState {
   factory AppState({
-    @Default(Wait.empty) @JsonKey(includeFromJson: false) Wait wait,
+    @Default(<EventModel>[]) List<EventModel> events,
+    @Default(<EventExtractModel>[]) List<EventExtractModel> extractEvents,
+    @Default(<EventModel>[]) List<EventModel> filterEvents,
+    @Default(<GuestListModel>[]) List<GuestListModel> guestList,
+    @Default(null) SignInModel? signIn,
+    @Default(null) SignUpModel? signUp,
+    @Default(null) EventModel? eventSearch,
+    @Default(Wait.empty) @JsonKey(ignore: true) Wait wait,
   }) = _AppState;
 
   factory AppState.fromJson(Map<String, dynamic> json) =>
