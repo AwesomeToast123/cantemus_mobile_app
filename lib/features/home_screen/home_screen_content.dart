@@ -1,3 +1,4 @@
+import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -8,7 +9,12 @@ import 'package:cantemus_mobile/widgets/event_widget/todays_event_widget.dart';
 import 'package:cantemus_mobile/widgets/event_widget/upcoming_events_widget.dart';
 
 class HomeScreenContent extends StatefulWidget {
-  const HomeScreenContent({super.key});
+  const HomeScreenContent({
+    this.extractModel,
+    super.key,
+  });
+
+  final EventExtractModel? extractModel;
 
   @override
   State<HomeScreenContent> createState() => _HomeScreenContentState();
@@ -37,13 +43,16 @@ class _HomeScreenContentState extends State<HomeScreenContent> {
                 ),
               ),
               const Gap(gapBetweenHomeScreenWidget),
-              const TodaysEventWidget(),
+              TodaysEventWidget(
+                eventLocation: widget.extractModel!.eventLocation,
+                eventTitle: widget.extractModel!.eventTitle,
+              ),
               const Gap(gapBetweenHomeScreenWidget),
-              const UpcomingEventsWidget(),
+              UpcomingEventsWidget(eventDetails: widget.extractModel),
               const Gap(gapBetweenHomeScreenWidget),
-              const MyItemsWidget(),
+              MyItemsWidget(eventDetails: widget.extractModel),
               const Gap(gapBetweenHomeScreenWidget),
-              const ArchivedItemsWidget(),
+              ArchivedItemsWidget(eventDetails: widget.extractModel),
             ],
           ),
         ),
