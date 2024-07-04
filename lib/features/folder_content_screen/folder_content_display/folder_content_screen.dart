@@ -1,12 +1,12 @@
 import 'package:cantemus_mobile/features/creation_screens/create_folder_screen/create_folder_screen.dart';
-import 'package:cantemus_mobile/features/events_screen/event_list_screen/events_list_screen.dart';
-import 'package:cantemus_mobile/features/favorites_screen/favorites_screen_portrait.dart';
-import 'package:cantemus_mobile/features/file_explorer_screen/file_explorer_screen.dart';
-import 'package:cantemus_mobile/features/folder_content_screen/folder_empty.dart';
-import 'package:cantemus_mobile/features/folder_content_screen/folder_list_view.dart';
-import 'package:cantemus_mobile/features/folder_content_screen/folder_window_view.dart';
+import 'package:cantemus_mobile/features/events_screen_feature/event_list_screen/events_list_screen.dart';
+import 'package:cantemus_mobile/features/favorites_screen_feature/favorite_screen_connector.dart';
+import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_explorer_screen.dart';
+import 'package:cantemus_mobile/features/folder_content_screen/folder_content_display/folder_empty.dart';
+import 'package:cantemus_mobile/features/folder_content_screen/folder_content_display/folder_list_view.dart';
+import 'package:cantemus_mobile/features/folder_content_screen/folder_content_display/folder_window_view.dart';
 import 'package:cantemus_mobile/features/home_screen/home_screen_content.dart';
-import 'package:cantemus_mobile/features/shared_screen/shared_screen_portrait.dart';
+import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_display/shared_screen_portrait.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
@@ -37,7 +37,7 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
   final screens = [
     const HomeScreenContent(),
     const SharedScreenPortrait(),
-    const FavoritesScreenPortrait(),
+    const FavoriteScreenConnector(),
     const EventsScreen(),
     const FileExplorerScreen(),
   ];
