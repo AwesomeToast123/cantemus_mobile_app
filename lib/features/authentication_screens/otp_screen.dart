@@ -1,4 +1,6 @@
-import 'package:cantemus_mobile/features/authentication_screens/signin_screen.dart';
+import 'package:cantemus_mobile/api/models/events/event_model.dart';
+import 'package:cantemus_mobile/features/authentication_screens/sign_in_feature/signin_screen.dart';
+import 'package:cantemus_mobile/misc/async.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
@@ -8,14 +10,18 @@ import 'package:cantemus_mobile/widgets/authentication_widgets/auth_button.dart'
 import 'package:cantemus_mobile/widgets/authentication_widgets/otp_form_widget.dart';
 
 class OtpScreen extends StatefulWidget {
-  const OtpScreen({super.key});
+  const OtpScreen({
+    this.eventDetail,
+    super.key,
+  });
+
+  final Async<List<EventModel>>? eventDetail;
 
   @override
   State<OtpScreen> createState() => _OtpScreenState();
 }
 
 class _OtpScreenState extends State<OtpScreen> {
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -56,7 +62,8 @@ class _OtpScreenState extends State<OtpScreen> {
                 callBackFunction: () => Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const SignInScreen(),
+                    builder: (context) =>
+                        SignInScreen(eventDetail: widget.eventDetail),
                   ),
                 ),
                 isColored: true,
