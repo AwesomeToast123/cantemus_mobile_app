@@ -76,17 +76,15 @@ class AuthenticationApi {
       await sharedPreferences.setString('jwt', body['result']['jwt']);
       await sharedPreferences.setString('rft', body['result']['rft']);
       return true;
-    } else if (response.statusCode == 401) {
-      refreshToken(data: body['result']['jwt']);
-      return false;
     } else {
       return false;
     }
   }
 
-  Future<ChangePasswordModel> changePassword({required String password}) async {
-    final SharedPreferences sharedPreferences =
-        await SharedPreferences.getInstance();
+  Future<ChangePasswordModel> changePassword({
+    required String email,
+    required String password,
+  }) async {
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
 
     final uri = baseUrl.replace(
@@ -104,26 +102,6 @@ class AuthenticationApi {
       "id": idIncrement
     }).then((response) {
       return ChangePasswordModel.fromJson(response.data);
-    });
-  }
-
-  Future<void> refreshToken({required data}) async {
-    var jwtToken = sharedPreferences!.getString('jwt');
-    var rtfToken = sharedPreferences!.getString('rft');
-
-    final uri = baseUrl.replace(
-      path: '${baseUrl.path}/login',
-    );
-
-    return await apiClient.dio.postUri(uri, data: {
-      "jsonrpc": "2.0",
-      "method": "auth.Refresh",
-      "Authorization": jwtToken,
-      "X-token": rtfToken,
-      "params": [{}],
-      "id": 1,
-    }).then((response) {
-      print("Refresh success");
     });
   }
 }
