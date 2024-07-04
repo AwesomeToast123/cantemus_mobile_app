@@ -1,7 +1,9 @@
+import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:cantemus_mobile/features/creation_screens/create_folder_screen/create_folder_screen.dart';
-import 'package:cantemus_mobile/features/file_explorer_screen/file_empty.dart';
-import 'package:cantemus_mobile/features/file_explorer_screen/file_explorer_list.dart';
-import 'package:cantemus_mobile/features/file_explorer_screen/file_explorer_window.dart';
+import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_empty.dart';
+import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_explorer_list.dart';
+import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_explorer_window.dart';
+import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
@@ -12,7 +14,12 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 
 class FileExplorerScreen extends StatefulWidget {
-  const FileExplorerScreen({super.key});
+  const FileExplorerScreen({
+    this.eventResult,
+    super.key,
+  });
+
+  final Async<List<EventExtractModel>>? eventResult;
 
   @override
   State<FileExplorerScreen> createState() => _FileExplorerScreenState();
@@ -21,16 +28,17 @@ class FileExplorerScreen extends StatefulWidget {
 class _FileExplorerScreenState extends State<FileExplorerScreen> {
   TextEditingController sharedSearch = TextEditingController();
 
-  final screens = [
-    const FileExplorerList(),
-    const FileExplorerScreenWindow(),
-  ];
-
   List<bool> isSelect = [true, false];
+
   bool isEmpty = false;
 
   @override
   Widget build(BuildContext context) {
+    final screens = [
+      FileExplorerList(eventResult: widget.eventResult),
+      FileExplorerScreenWindow(eventResult: widget.eventResult),
+    ];
+
     return Scaffold(
       backgroundColor: gold,
       body: SingleChildScrollView(
@@ -67,10 +75,10 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
                     ],
                     onPressed: (int newIndex) {
                       setState(
-                        () {
+                            () {
                           for (int index = 0;
-                              index < isSelect.length;
-                              index++) {
+                          index < isSelect.length;
+                          index++) {
                             if (index == newIndex) {
                               isSelect[index] = true;
                             } else {
