@@ -5,7 +5,14 @@ import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 
 class MyItemsCardDisplay extends StatefulWidget {
-  const MyItemsCardDisplay({super.key});
+  const MyItemsCardDisplay({
+    this.eventTitle,
+    this.eventDateBegin,
+    super.key,
+  });
+
+  final String? eventTitle;
+  final String? eventDateBegin;
 
   @override
   State<MyItemsCardDisplay> createState() => _MyItemsCardDisplayState();
@@ -25,10 +32,10 @@ class _MyItemsCardDisplayState extends State<MyItemsCardDisplay> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                const Row(
+                Row(
                   children: [
-                    CircleAvatar(backgroundColor: brown),
-                    Gap(gapFavoriteCardSeparator),
+                    const CircleAvatar(backgroundColor: brown),
+                    const Gap(gapFavoriteCardSeparator),
                     Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,15 +43,15 @@ class _MyItemsCardDisplayState extends State<MyItemsCardDisplay> {
                         SizedBox(
                           width: sizedBoxWidth,
                           child: Text(
-                            upcomingEventNamePlaceHolder,
-                            style: TextStyle(
+                            widget.eventTitle ?? upcomingEventNamePlaceHolder,
+                            style: const TextStyle(
                               fontSize: eventNameFont,
                               color: brown,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                         ),
-                        Text(placeHolderDate),
+                        Text(widget.eventDateBegin ?? placeHolderDate),
                       ],
                     ),
                   ],

@@ -1,4 +1,4 @@
-import 'package:cantemus_mobile/features/file_explorer_screen/file_empty.dart';
+import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_empty.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
