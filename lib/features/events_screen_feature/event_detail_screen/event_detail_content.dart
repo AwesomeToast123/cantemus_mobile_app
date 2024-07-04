@@ -16,6 +16,8 @@ class EventDetailContent extends StatelessWidget {
     required this.guest,
     required this.pieces,
     required this.image,
+    required this.id,
+    required this.eventId,
     super.key,
   });
 
@@ -26,6 +28,8 @@ class EventDetailContent extends StatelessWidget {
   final String guest;
   final String pieces;
   final String image;
+  final String id;
+  final String eventId;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +44,8 @@ class EventDetailContent extends StatelessWidget {
               description: description,
               image: image,
               title: title,
+              id: id,
+              eventId: eventId,
             ),
             const Gap(gapBetweenHomeScreenWidget),
             SizedBox(

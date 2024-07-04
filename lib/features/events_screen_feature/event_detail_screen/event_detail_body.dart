@@ -1,10 +1,10 @@
+import 'package:cantemus_mobile/features/events_screen_feature/event_detail_screen/event_detail_content.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:cantemus_mobile/features/events_screen/event_detail_screen/event_detail_content.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 
-class EventDetailBody extends StatefulWidget {
+class EventDetailBody extends StatelessWidget {
   const EventDetailBody({
     required this.title,
     required this.description,
@@ -13,11 +13,10 @@ class EventDetailBody extends StatefulWidget {
     required this.guest,
     required this.pieces,
     required this.image,
+    required this.eventId,
+    required this.id,
     super.key,
   });
-
-  @override
-  State<EventDetailBody> createState() => _EventDetailBodyState();
 
   final String title;
   final String description;
@@ -26,9 +25,9 @@ class EventDetailBody extends StatefulWidget {
   final String guest;
   final String pieces;
   final String image;
-}
+  final String id;
+  final String eventId;
 
-class _EventDetailBodyState extends State<EventDetailBody> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -70,13 +69,15 @@ class _EventDetailBodyState extends State<EventDetailBody> {
       ),
       body: SingleChildScrollView(
         child: EventDetailContent(
-          image: widget.image,
-          title: widget.title,
-          comment: widget.comment,
-          description: widget.description,
-          guest: widget.guest,
-          pieces: widget.pieces,
-          tag: widget.tag,
+          image: image,
+          title: title,
+          comment: comment,
+          description: description,
+          guest: guest,
+          pieces: pieces,
+          eventId: eventId,
+          tag: tag,
+          id: id,
         ),
       ),
     );

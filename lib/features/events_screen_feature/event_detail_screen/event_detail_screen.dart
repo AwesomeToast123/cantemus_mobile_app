@@ -1,5 +1,5 @@
+import 'package:cantemus_mobile/features/events_screen_feature/event_detail_screen/event_detail_body.dart';
 import 'package:flutter/material.dart';
-import 'package:cantemus_mobile/features/events_screen/event_detail_screen/event_detail_body.dart';
 
 class EventDetailScreen extends StatelessWidget {
   const EventDetailScreen({
@@ -10,6 +10,8 @@ class EventDetailScreen extends StatelessWidget {
     required this.guest,
     required this.pieces,
     required this.image,
+    required this.id,
+    required this.eventId,
     super.key,
   });
 
@@ -20,17 +22,21 @@ class EventDetailScreen extends StatelessWidget {
   final String guest;
   final String pieces;
   final String image;
+  final String id;
+  final String eventId;
 
   @override
   Widget build(BuildContext context) {
     return EventDetailBody(
       title: title,
       description: description,
+      eventId: eventId,
       tag: tag,
       comment: comment,
       guest: guest,
       pieces: pieces,
       image: image,
+      id: id,
     );
   }
 }
