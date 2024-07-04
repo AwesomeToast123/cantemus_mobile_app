@@ -1,19 +1,25 @@
+import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/features/events_screen_feature/event_list_screen/events_list_screen.dart';
 import 'package:cantemus_mobile/widgets/home_widgets/empty_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:cantemus_mobile/features/events_screen/event_list_screen/events_list_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/widgets/home_widgets/sub_widgets/header_card.dart';
 import 'package:cantemus_mobile/widgets/event_widget/sub_widgets/upcoming_events_card_display.dart';
 
 class UpcomingEventsWidget extends StatefulWidget {
-  const UpcomingEventsWidget({super.key});
+  const UpcomingEventsWidget({
+    this.eventDetails,
+    super.key,
+  });
 
   @override
   State<UpcomingEventsWidget> createState() => _UpcomingEventsWidgetState();
+
+  final EventExtractModel? eventDetails;
 }
 
 class _UpcomingEventsWidgetState extends State<UpcomingEventsWidget> {
-  final bool isEmpty = true;
+  final bool isEmpty = false;
 
   @override
   Widget build(BuildContext context) {
@@ -24,10 +30,21 @@ class _UpcomingEventsWidgetState extends State<UpcomingEventsWidget> {
             title: upcomingEventsText,
             navigateScreen: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const EventsScreen()),
+              MaterialPageRoute(
+                builder: (context) => const EventsScreen(),
+              ),
             ),
           ),
-          isEmpty ? const EmptyWidget() : const UpcomingEventsCardDisplay(),
+          isEmpty
+              ? const EmptyWidget()
+              : UpcomingEventsCardDisplay(
+                  eventTitle: widget.eventDetails!.eventTitle,
+                  eventComment: widget.eventDetails!.eventComment,
+                  eventDescription: widget.eventDetails!.eventLocation,
+                  eventImage: widget.eventDetails!.uriImage,
+                  eventBegins: widget.eventDetails!.beginAtEvent,
+                  eventId: widget.eventDetails!.uuid,
+                ),
         ],
       ),
     );
