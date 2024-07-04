@@ -1,16 +1,19 @@
-import 'package:cantemus_mobile/features/favorites_screen/favorites_screen_portrait.dart';
-import 'package:cantemus_mobile/features/file_explorer_screen/file_explorer_screen.dart';
-import 'package:cantemus_mobile/features/shared_screen/shared_screen_portrait.dart';
+import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/features/events_screen_feature/events_screen_connector.dart';
+import 'package:cantemus_mobile/features/favorites_screen_feature/favorite_screen_connector.dart';
+import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_connector.dart';
+import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_connector.dart';
+import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/appbar_widget.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/bottom_nav_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:cantemus_mobile/features/events_screen/event_list_screen/events_list_screen.dart';
 import 'package:cantemus_mobile/features/home_screen/home_screen_content.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 
 class ScreenBodyPortrait extends StatefulWidget {
   const ScreenBodyPortrait({
+    required this.eventResult,
     this.hasFloatingButton = false,
     this.callback,
     super.key,
@@ -18,6 +21,7 @@ class ScreenBodyPortrait extends StatefulWidget {
 
   final bool hasFloatingButton;
   final VoidCallback? callback;
+  final Async<List<EventExtractModel>> eventResult;
 
   @override
   State<ScreenBodyPortrait> createState() => _ScreenBodyPortraitState();
@@ -25,14 +29,6 @@ class ScreenBodyPortrait extends StatefulWidget {
 
 class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
   int _selectedIndex = 0;
-
-  final screens = [
-    const HomeScreenContent(),
-    const SharedScreenPortrait(),
-    const FavoritesScreenPortrait(),
-    const EventsScreen(),
-    const FileExplorerScreen(),
-  ];
 
   final headerTexts = [
     homeHeaderText,
@@ -51,8 +47,6 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBarWidget(headerText: headerTexts[_selectedIndex]),
-      body: screens[_selectedIndex],
       bottomNavigationBar: Theme(
         data: Theme.of(context).copyWith(canvasColor: brown),
         child: BottomNavWidget(
@@ -60,6 +54,46 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
           onItemTapped: _onItemTapped,
         ),
       ),
+      appBar: AppBarWidget(headerText: headerTexts[_selectedIndex]),
+      body: widget.eventResult.when(
+        (data) {
+          return ListView.builder(
+            itemCount: 1,
+            itemBuilder: (context, index) {
+              final eventDetail = data[index];
+
+              final screens = [
+                HomeScreenContent(extractModel: eventDetail),
+                const SharedScreenConnector(),
+                const FavoriteScreenConnector(),
+                const EventsScreenConnector(),
+                const FileExplorerConnector(),
+              ];
+
+              return SizedBox(
+                height: MediaQuery.of(context).size.height,
+                child: GestureDetector(
+                  child: screens[_selectedIndex],
+                ),
+              );
+            },
+          );
+        },
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (errorMessage) {
+          WidgetsBinding.instance.addPostFrameCallback(
+              (_) => _showErrorMessageSnackbar(context, errorMessage));
+          return const Center(
+            child: Text(appIsOfflineText),
+          );
+        },
+      ),
     );
   }
+}
+
+void _showErrorMessageSnackbar(BuildContext context, String? errorMessage) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text(errorMessage ?? blankText)),
+  );
 }
