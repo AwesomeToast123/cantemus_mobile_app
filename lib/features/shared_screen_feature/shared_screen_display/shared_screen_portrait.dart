@@ -1,7 +1,7 @@
 import 'package:cantemus_mobile/features/creation_screens/create_folder_screen/create_folder_screen.dart';
-import 'package:cantemus_mobile/features/shared_screen/shared_empty.dart';
-import 'package:cantemus_mobile/features/shared_screen/shared_screen_list_view.dart';
-import 'package:cantemus_mobile/features/shared_screen/shared_screen_windowed_view.dart';
+import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_display/shared_empty.dart';
+import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_display/shared_screen_list_view.dart';
+import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_display/shared_screen_windowed_view.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
@@ -73,7 +73,7 @@ class _SharedScreenPortraitState extends State<SharedScreenPortrait> {
                     ],
                     onPressed: (int newIndex) {
                       setState(
-                        () {
+                            () {
                           for (int index = 0;
                               index < isSelected.length;
                               index++) {

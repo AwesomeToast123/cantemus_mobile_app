@@ -1,5 +1,4 @@
 import 'package:cantemus_mobile/data/item_card_data.dart';
-import 'package:cantemus_mobile/features/shared_screen/shared_screen_windowed%20_view_landscape.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/widgets/shared_tab_widgets/shared_window_mode.dart';
 import 'package:flutter/material.dart';
@@ -35,23 +34,14 @@ class _SharedScreenWindowedState extends State<SharedScreenWindowed> {
               isPortrait ? sizedBoxWidthWindow : sizedBoxContainerWidthPortrait,
           width:
               isPortrait ? sizedBoxHeightWindow : sizedBoxStackHeightLandscape,
-          child: isPortrait
-              ? SharedWindowMode(
-                  isFolder: data.data[index].isFolder,
-                  title: data.data[index].title,
-                  fileExtension: data.data[index].fileExtension,
-                  modified: data.data[index].dateModified,
-                  owner: data.data[index].owner,
-                  isPortrait: isPortrait,
-                )
-              : SharedScreenWindowLandscape(
-                  isFolder: data.data[index].isFolder,
-                  title: data.data[index].title,
-                  fileExtension: data.data[index].fileExtension,
-                  modified: data.data[index].dateModified,
-                  owner: data.data[index].owner,
-                  isPortrait: isPortrait,
-                ),
+          child: SharedWindowMode(
+            isFolder: data.data[index].isFolder,
+            title: data.data[index].title,
+            fileExtension: data.data[index].fileExtension,
+            modified: data.data[index].dateModified,
+            owner: data.data[index].owner,
+            isPortrait: isPortrait,
+          ),
         );
       },
     );
