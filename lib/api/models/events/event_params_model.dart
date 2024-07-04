@@ -8,7 +8,7 @@ part 'event_params_model.freezed.dart';
 @freezed
 class EventParamsModel with _$EventParamsModel {
   factory EventParamsModel({
-    @JsonKey(name: "params") required List<EventModel> params,
+    @JsonKey(name: "params") required EventModel params,
     @JsonKey(name: "id") required int id,
   }) = _EventParamsModel;
 
