@@ -5,13 +5,20 @@ import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 
 class TodaysEventWidget extends StatelessWidget {
-  const TodaysEventWidget({super.key});
+  const TodaysEventWidget({
+    this.eventTitle,
+    this.eventLocation,
+    super.key,
+  });
 
   final bool isEmpty = false;
 
+  final String? eventTitle;
+  final String? eventLocation;
+
   @override
   Widget build(BuildContext context) {
-    return isEmpty == true
+    return isEmpty == false
         ? Container(
             padding: const EdgeInsets.all(paddingTodaysEventWidget),
             height: heightTodaysEvent,
@@ -35,12 +42,12 @@ class TodaysEventWidget extends StatelessWidget {
                 const Gap(gapBetweenEventAndPlace),
                 Container(
                   alignment: Alignment.centerLeft,
-                  child: const Row(
+                  child: Row(
                     children: [
-                      Gap(gapAdjustmentPositionNamePlace),
+                      const Gap(gapAdjustmentPositionNamePlace),
                       Text(
-                        eventNamePlaceHolder,
-                        style: TextStyle(
+                        eventTitle!,
+                        style: const TextStyle(
                           color: charcoal,
                           fontWeight: FontWeight.w600,
                           fontSize: fontSizeEventNameAndPlace,
@@ -52,12 +59,12 @@ class TodaysEventWidget extends StatelessWidget {
                 const Gap(gapBetweenEventAndPlace),
                 Container(
                   alignment: Alignment.centerLeft,
-                  child: const Row(
+                  child: Row(
                     children: [
-                      Gap(gapAdjustmentPositionNamePlace),
+                      const Gap(gapAdjustmentPositionNamePlace),
                       Text(
-                        eventPlacePlaceHolder,
-                        style: TextStyle(
+                        eventLocation!,
+                        style: const TextStyle(
                           color: charcoal,
                           fontWeight: FontWeight.w600,
                           fontSize: fontSizeEventNameAndPlace,
