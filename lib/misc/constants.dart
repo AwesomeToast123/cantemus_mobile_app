@@ -115,7 +115,20 @@ const sharedEmptyText = "Shared tab empty";
 const sharedEmptyTextSuggestion = "Share some files to populate the tab";
 const favoritesEmptyText = "Favorites tab is empty";
 const favoritesEmptyTextSuggestion = "Add a star to a file to populate the tab";
-const incorrectEmailAndPassword = "Incorrect email and password";
+const incorrectEmailAndPassword = "Incorrect email or password";
+const appIsOfflineText = "App is offline";
+const blankText = "";
+const placeHolderLorem =
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras et enim pellentesque mauris blandit mattis. Nulla a enim et nisl tincidunt aliquet eu sit amet libero. Proin id bibendum risus. Pellentesque euismod odio nec efficitur fringilla. Vivamus mollis ante nibh, ac auctor mauris";
+const placeHolderComment = "This is a comment";
+const placeHolderGuest = "Gary Brolsma";
+const placeHolderPieces = "Piece 3";
+const placeHolderTitle = "Choir Event";
+const eventCreatedNotification = "Event has been created";
+const eventUpdatedNotification = "Event has been updated";
+const confirmationUpdate = "Are you sure you want to update?";
+const confirmationDelete = "Are you sure you want to delete?";
+const updateEventText = "Update Event";
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -215,6 +228,7 @@ const double elevationShadowButton = 6;
 const int flexRadioButton = 2;
 const int flexForgotPassword = 1;
 const double overlayOpacity = 0;
+const double itemCount = 1;
 
 //Text Fonts
 const double titleFont = 70;
@@ -273,6 +287,7 @@ const double gapButtonSortItemSeparator = 20;
 const double gapSearchBarLandScapeIconSeparator = 120;
 const double gapLandScapeSeparator = 10;
 const double gapToggleButtonAndSortButtonSeparator = 10;
+const double gapEventDetailHeaderSeparator = 110;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -341,14 +356,14 @@ const double shadowElevationValue = 0.0;
 const double paddingGuestListCard = 20;
 
 //Event Detail Header
-const double fontSizeBiography = 15;
+const double fontSizeBiography = 20;
 const double paddingBiography = 15;
 const double paddingBiographyLeft = 5;
 const double titleHeaderEventDetail = 32;
 const double tagChipWidth = 80;
 const double tagChipHeight = 30;
 const double circularRadiusTagChip = 5;
-const double paddingTitleRight = 170;
+const double paddingTitleRight = 10;
 const double imageHeight = 180;
 const double radiusCircularImageDetail = 10;
 const double eventPieceHeightSizedBox = 150;
@@ -522,3 +537,6 @@ const double iconFileTypeWindowSizeLandscape = 80;
 const double sizedBoxTitleSizeLandscape = 500;
 const double fontSizeWindowLandscape = 25;
 const int itemCountSampleLandscape = 6;
+
+//event_detail_header
+const double iconSizeEventHeader = 30;
