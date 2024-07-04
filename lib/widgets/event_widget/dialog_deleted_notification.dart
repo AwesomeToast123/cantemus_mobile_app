@@ -3,15 +3,9 @@ import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:flutter/material.dart';
 
-Future<void> dialogBuilderCreateEvent({
+Future<void> dialogBuilderDeletedEvent({
   required BuildContext context,
-  required String title,
-  required String eventTitle,
-  required String comment,
-  required List<String> tags,
-  required List<String> label,
-  required String location,
-  required int qty,
+  required String eventId,
 }) {
   return showDialog<void>(
     context: context,
@@ -22,12 +16,14 @@ Future<void> dialogBuilderCreateEvent({
         content: Container(
           padding: const EdgeInsets.all(paddingCreateEvents),
           decoration: const BoxDecoration(
-              borderRadius: BorderRadius.all(
-                  Radius.circular(radiusCircularCreateEvents))),
+            borderRadius: BorderRadius.all(
+              Radius.circular(radiusCircularCreateEvents),
+            ),
+          ),
           height: heightDialogCreateEvents,
-          child: Text(
-            title,
-            style: const TextStyle(
+          child: const Text(
+            confirmationUpdate,
+            style: TextStyle(
               color: boldGray,
               fontWeight: FontWeight.bold,
             ),
@@ -38,30 +34,12 @@ Future<void> dialogBuilderCreateEvent({
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               GestureDetector(
-                onTap: () => Navigator.pop(context),
-                child: const Text(
-                  backToEditingText,
-                  style: TextStyle(
-                    color: boldGray,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              GestureDetector(
                 onTap: () {
-                  ApiService().eventApi.createEvent(
-                        title: eventTitle,
-                        comment: comment,
-                        image: "Image Sample",
-                        location: location,
-                        qty: qty,
-                        labels: label,
-                        tags: tags,
-                        color: 1,
-                      );
+                  ApiService().eventApi.deleteEvent(eventId: eventId);
+                  Navigator.pop(context);
                 },
                 child: const Text(
-                  sendText,
+                  confirmText,
                   style: TextStyle(
                     color: brown,
                     fontWeight: FontWeight.bold,
