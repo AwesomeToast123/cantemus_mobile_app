@@ -1,6 +1,7 @@
-import 'package:cantemus_mobile/data/item_card_data.dart';
-import 'package:cantemus_mobile/features/folder_content_screen/folder_content_screen.dart';
-import 'package:cantemus_mobile/widgets/universal_widgets/dialog_share_widget.dart';
+import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/features/folder_content_screen/folder_content_display/folder_content_screen.dart';
+import 'package:cantemus_mobile/misc/async.dart';
+import 'package:cantemus_mobile/widgets/shared_tab_widgets/dialog_share_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/icon_file_type_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -8,13 +9,14 @@ import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 
-class ListItemCard extends StatefulWidget {
+class ListItemCard extends StatelessWidget {
   const ListItemCard({
     this.title = "Choir Rehearsal",
     this.dateModified = "13-02-2023",
     this.owner = "Me",
     this.isFolder = false,
     this.fileExtension = ".pdf",
+    this.eventResult,
     super.key,
   });
 
@@ -23,35 +25,29 @@ class ListItemCard extends StatefulWidget {
   final String owner;
   final String fileExtension;
   final bool isFolder;
-
-  @override
-  State<ListItemCard> createState() => _ListItemCardState();
-}
-
-class _ListItemCardState extends State<ListItemCard> {
-  final data = ItemCardData();
+  final Async<List<EventExtractModel>>? eventResult;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: gold,
-      body: Column(
-        children: [
-          Expanded(
-            child: ListView.builder(
-              shrinkWrap: true,
-              itemCount: data.data.length,
-              itemBuilder: (BuildContext context, int index) {
-                return Column(
+      body: eventResult?.when(
+        (data) {
+          return ListView.builder(
+            itemCount: data.length,
+            itemBuilder: (context, index) {
+              return SizedBox(
+                height: 1000,
+                child: Column(
                   children: [
                     const Gap(gapFavoriteCardSeparator),
                     GestureDetector(
                       onTap: () => Navigator.push(
                         context,
-                        data.data[index].isFolder
+                        isFolder
                             ? MaterialPageRoute(
                                 builder: (context) => FolderContentScreen(
-                                  title: data.data[index].title,
+                                  title: data[index].eventTitle,
                                 ),
                               )
                             : MaterialPageRoute(
@@ -74,15 +70,16 @@ class _ListItemCardState extends State<ListItemCard> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
                                 const Gap(gapFavoriteCardSeparator),
-                                data.data[index].isFolder
+                                isFolder
                                     ? const Icon(
                                         FontAwesomeIcons.solidFolder,
                                         size: iconSizeItemCard,
                                         color: brown,
                                       )
                                     : fileTypeIcon(
-                                        mark: data.data[index].fileExtension,
-                                        size: iconSizeItemCard),
+                                        mark: fileExtension,
+                                        size: iconSizeItemCard,
+                                      ),
                                 const Gap(gapFavoriteCardSeparator),
                                 Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
@@ -91,7 +88,7 @@ class _ListItemCardState extends State<ListItemCard> {
                                     SizedBox(
                                       width: sizedBoxWidth,
                                       child: Text(
-                                        data.data[index].title,
+                                        data[index].eventTitle,
                                         style: const TextStyle(
                                           fontSize: eventNameFont,
                                           color: brown,
@@ -117,8 +114,7 @@ class _ListItemCardState extends State<ListItemCard> {
                                             text: modifiedText,
                                             children: [
                                               TextSpan(
-                                                text: data
-                                                    .data[index].dateModified,
+                                                text: dateModified,
                                               ),
                                             ],
                                           ),
@@ -148,12 +144,24 @@ class _ListItemCardState extends State<ListItemCard> {
                       ),
                     ),
                   ],
-                );
-              },
-            ),
-          ),
-        ],
+                ),
+              );
+            },
+          );
+        },
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (errorMessage) {
+          WidgetsBinding.instance.addPostFrameCallback(
+              (_) => _showErrorMessageSnackbar(context, errorMessage));
+          return const Center(child: Text(""));
+        },
       ),
+    );
+  }
+
+  void _showErrorMessageSnackbar(BuildContext context, String? errorMessage) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(errorMessage ?? "")),
     );
   }
 }
