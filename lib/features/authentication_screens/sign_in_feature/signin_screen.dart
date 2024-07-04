@@ -1,9 +1,12 @@
-import 'package:cantemus_mobile/widgets/screen_body_widget/screen_body.dart';
+import 'package:cantemus_mobile/api/api_service.dart';
+import 'package:cantemus_mobile/api/models/events/event_model.dart';
+import 'package:cantemus_mobile/features/authentication_screens/sign_up_feature/sign_up_connector.dart';
+import 'package:cantemus_mobile/features/screen_body_feature/screen_body_connector.dart';
+import 'package:cantemus_mobile/misc/async.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/features/authentication_screens/forgot_password_screen.dart';
-import 'package:cantemus_mobile/features/authentication_screens/signup_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/auth_button.dart';
@@ -12,7 +15,12 @@ import 'package:cantemus_mobile/widgets/authentication_widgets/text_field_auth_w
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SignInScreen extends StatefulWidget {
-  const SignInScreen({super.key});
+  SignInScreen({
+    this.eventDetail,
+    super.key,
+  });
+
+  Async<List<EventModel>>? eventDetail;
 
   @override
   State<SignInScreen> createState() => _SignInScreenState();
@@ -22,6 +30,7 @@ class _SignInScreenState extends State<SignInScreen> {
   final TextEditingController _email = TextEditingController();
   final TextEditingController _password = TextEditingController();
   SharedPreferences? sharedPreferences;
+  late Future<List<EventModel>> event;
 
   @override
   void initState() {
@@ -99,7 +108,8 @@ class _SignInScreenState extends State<SignInScreen> {
                         onTap: () => Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => const ForgotPasswordScreen(),
+                            builder: (context) => ForgotPasswordScreen(
+                                eventDetail: widget.eventDetail),
                           ),
                         ),
                         child: const Text(
@@ -118,13 +128,30 @@ class _SignInScreenState extends State<SignInScreen> {
                   isColored: true,
                   isTextColored: false,
                   buttonText: signInText,
-                  callBackFunction: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const ScreenBody(),
-                      ),
-                    );
+                  callBackFunction: () async {
+                    final bool isLoggedIn =
+                        await ApiService().authenticationApi.signIn(
+                              email: _email.text,
+                              password: _password.text,
+                            );
+                    if (isLoggedIn == true) {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ScreenBodyConnector(),
+                        ),
+                      );
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            incorrectEmailAndPassword,
+                            style: TextStyle(color: white),
+                          ),
+                          backgroundColor: brown,
+                        ),
+                      );
+                    }
                   },
                 ),
                 const Gap(gapBetweenButtons),
@@ -133,7 +160,8 @@ class _SignInScreenState extends State<SignInScreen> {
                   callBackFunction: () => Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const SignUpScreen(),
+                      builder: (context) =>
+                          SignUpConnector(eventDetail: widget.eventDetail),
                     ),
                   ),
                   isColored: false,
