@@ -137,4 +137,20 @@ TheNautigal-Bold.ttf
 
  - once verified, type flutter run
 
+## lib used in this project 
+## (note that everything within the file mentioned are all important) 
+
+api - contains the calling of the api and also contains all of the models.
+
+features - includes the screens, connectors and vm's all of which are needed to retrieve and distribute the data to the appropriate screens.
+
+widgets - contains all the widgets/components needed for the screens 
+
+misc - contains the constants, themes and the async file for the necessary features 
+
+state - contains the actions and the state variables needed to retrieve and manipulate 
+        the api data. 
+
+
+
 ### Then you're done! good job :) 
