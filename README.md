@@ -57,6 +57,8 @@ With this app you can:
 
 - To ensure the installation went well type "flutter --version" to check if the sdk is installed properly
 
+- After that, in your terminal type dart run build_runner build --delete-conflicting-outputs to correctly install the freeze models  
+
 - Finally, install the following packages below or type "flutter pub get"
 
 ### Git
