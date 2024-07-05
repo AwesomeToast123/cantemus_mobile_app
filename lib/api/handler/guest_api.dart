@@ -1,6 +1,5 @@
 import 'package:cantemus_mobile/api/api_client.dart';
-import 'package:http/http.dart';
-import 'package:dio/dio.dart';
+import 'package:cantemus_mobile/api/models/guest/guest_list_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 typedef Json = Map<String, dynamic>;
@@ -30,5 +29,17 @@ class GuestApi {
     } catch (e) {
       print('Error: $e');
     }
+  }
+
+  Future<List<GuestListModel>> showGuest(
+      {required int offset, required int limit}) async {
+    final queryParam = <String, dynamic>{};
+
+    final uri = baseUrl.replace(
+        queryParameters: queryParam, path: '${baseUrl.path}/rpc');
+
+    return await apiClient.dio.getUri(uri).then((response) {
+      return response.data;
+    });
   }
 }
