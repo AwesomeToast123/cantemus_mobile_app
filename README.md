@@ -107,8 +107,6 @@ gap - https://pub.dev/packages/gap/install
 
 image_picker - https://pub.dev/packages/image_picker/install
 
-flutter_speed_dial - https://pub.dev/packages/flutter_speed_dial
-
 freezed - https://pub.dev/packages/freezed
 
 freezed_annotation - https://pub.dev/packages/freezed_annotation
@@ -117,6 +115,9 @@ build_runner - https://pub.dev/packages/build_runner
 
 pdf_thumbnail - https://pub.dev/packages/pdf_thumbnail
 
+json_serializable - https://pub.dev/packages/json_serializable
+
+dio - https://pub.dev/packages/dio
 
 ## Fonts Used
 
