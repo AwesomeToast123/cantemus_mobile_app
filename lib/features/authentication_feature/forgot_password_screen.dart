@@ -1,14 +1,21 @@
+import 'package:cantemus_mobile/api/models/events/event_model.dart';
+import 'package:cantemus_mobile/features/authentication_feature/otp_screen.dart';
+import 'package:cantemus_mobile/misc/async.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:cantemus_mobile/features/authentication_screens/otp_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/auth_button.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/text_field_auth_widget.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
-  const ForgotPasswordScreen({super.key});
+  const ForgotPasswordScreen({
+    this.eventDetail,
+    super.key,
+  });
+
+  final Async<List<EventModel>>? eventDetail;
 
   @override
   State<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
@@ -73,7 +80,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 callBackFunction: () => Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const OtpScreen(),
+                    builder: (context) =>
+                        OtpScreen(eventDetail: widget.eventDetail),
                   ),
                 ),
                 isColored: true,
