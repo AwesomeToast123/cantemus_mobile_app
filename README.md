@@ -150,7 +150,8 @@ misc - contains the constants, themes and the async file for the necessary featu
 
 state - contains the actions and the state variables needed to retrieve and manipulate 
         the api data. 
-
+        
+main.dart - the main file of the app cant run without it  
 
 
 ### Then you're done! good job :) 
