@@ -138,7 +138,7 @@ TheNautigal-Bold.ttf
  - once verified, type flutter run
 
 ## lib used in this project 
-## (note that everything within the file mentioned are all important) 
+#### (note that everything within the file mentioned are all important) 
 
 api - contains the calling of the api and also contains all of the models.
 
