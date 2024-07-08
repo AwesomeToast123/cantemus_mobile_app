@@ -1,12 +1,12 @@
 import 'package:cantemus_mobile/api/api_service.dart';
 import 'package:cantemus_mobile/api/models/events/event_model.dart';
-import 'package:cantemus_mobile/features/authentication_screens/sign_up_feature/sign_up_connector.dart';
+import 'package:cantemus_mobile/features/authentication_feature/forgot_password_screen.dart';
+import 'package:cantemus_mobile/features/authentication_feature/sign_up_feature/sign_up_connector.dart';
 import 'package:cantemus_mobile/features/screen_body_feature/screen_body_connector.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:cantemus_mobile/features/authentication_screens/forgot_password_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/auth_button.dart';

@@ -1,6 +1,6 @@
 import 'package:async_redux/async_redux.dart';
 import 'package:cantemus_mobile/api/models/authentication/signup_model.dart';
-import 'package:cantemus_mobile/features/authentication_screens/sign_up_feature/sign_up_connector.dart';
+import 'package:cantemus_mobile/features/authentication_feature/sign_up_feature/sign_up_connector.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/state/app_state.dart';
 
