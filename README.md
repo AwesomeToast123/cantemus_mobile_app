@@ -101,11 +101,11 @@ With this app you can:
 
 ## Packages 
 
-font_awesome_flutter - https://pub.dev/packages/font_awesome_flutter/install
+font_awesome_flutter - https://pub.dev/packages/font_awesome_flutter
 
 gap - https://pub.dev/packages/gap/install
 
-image_picker - https://pub.dev/packages/image_picker/install
+image_picker - https://pub.dev/packages/image_picker
 
 freezed - https://pub.dev/packages/freezed
 
@@ -118,6 +118,8 @@ pdf_thumbnail - https://pub.dev/packages/pdf_thumbnail
 json_serializable - https://pub.dev/packages/json_serializable
 
 dio - https://pub.dev/packages/dio
+
+async_redux - https://pub.dev/packages/async_redux
 
 ## Fonts Used
 
