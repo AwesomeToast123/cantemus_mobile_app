@@ -75,10 +75,10 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
                     ],
                     onPressed: (int newIndex) {
                       setState(
-                            () {
+                        () {
                           for (int index = 0;
-                          index < isSelect.length;
-                          index++) {
+                              index < isSelect.length;
+                              index++) {
                             if (index == newIndex) {
                               isSelect[index] = true;
                             } else {

@@ -27,6 +27,7 @@ class ItemScreenWindow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      color: white,
       child: Padding(
         padding: const EdgeInsets.all(paddingWindow),
         child: Column(
@@ -38,26 +39,26 @@ class ItemScreenWindow extends StatelessWidget {
               onTap: () => Navigator.push(
                 context,
                 isFolder
-                    ? MaterialPageRoute(
-                        builder: (context) => FolderContentScreen(title: title),
-                      )
-                    : MaterialPageRoute(
-                        builder: (context) => const PdfViewerWidget(),
-                      ),
-              ),
+                        ? MaterialPageRoute(
+                      builder: (context) => FolderContentScreen(title: title),
+                    )
+                        : MaterialPageRoute(
+                      builder: (context) => const PdfViewerWidget(),
+                    ),
+                  ),
               child: Stack(
                 children: [
                   Center(
                     child: isFolder
                         ? const Icon(
-                            FontAwesomeIcons.solidFolder,
-                            size: iconSizeWindow,
-                            color: brown,
-                          )
+                      FontAwesomeIcons.solidFolder,
+                      size: iconSizeWindow,
+                      color: brown,
+                    )
                         : fileTypeIcon(
-                            mark: fileExtension,
-                            size: iconSizeWindow,
-                          ),
+                      mark: fileExtension,
+                      size: iconSizeWindow,
+                    ),
                   ),
                   Positioned(
                     left: leftPositionedFavoritesSingle,
@@ -65,7 +66,7 @@ class ItemScreenWindow extends StatelessWidget {
                     child: CircleAvatar(
                       radius: radiusCircleWindow,
                       backgroundColor:
-                          Colors.black.withOpacity(opacityIconsWindowValue),
+                      Colors.black.withOpacity(opacityIconsWindowValue),
                       child: const Icon(
                         FontAwesomeIcons.userGroup,
                         color: boldGray,

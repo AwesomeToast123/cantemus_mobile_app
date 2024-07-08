@@ -23,16 +23,45 @@ class _FileExplorerListState extends State<FileExplorerList> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: gold,
-      body: Column(
-        children: [
-          const Gap(gapFavoriteCardSeparator),
-          SizedBox(
-            height: sizedBoxHeightToggle,
-            width: sizedBoxWidthToggle,
-            child: ListItemCard(eventResult: widget.eventResult),
-          ),
-        ],
+      body: widget.eventResult?.when(
+        (data) {
+          return ListView.builder(
+            itemCount: 3,
+            itemBuilder: (context, index) {
+              return Column(
+                children: [
+                  const Gap(gapFavoriteCardSeparator),
+                  SizedBox(
+                    height: sizedBoxHeightToggle,
+                    width: sizedBoxWidthToggle,
+                    child: SizedBox(
+                      height: 500,
+                      child: ListItemCard(
+                        eventTitle: data[index].eventTitle,
+                        dateModified: data[index].updatedAt,
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
+          );
+        },
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (errorMessage) {
+          WidgetsBinding.instance.addPostFrameCallback(
+              (_) => _showErrorMessageSnackbar(context, errorMessage));
+          return const Center(
+            child: Text(appIsOfflineText),
+          );
+        },
       ),
+    );
+  }
+
+  void _showErrorMessageSnackbar(BuildContext context, String? errorMessage) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(errorMessage ?? blankText)),
     );
   }
 }
