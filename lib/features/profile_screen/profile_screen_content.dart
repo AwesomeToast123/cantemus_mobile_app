@@ -1,3 +1,4 @@
+import 'package:cantemus_mobile/api/api_service.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -93,7 +94,20 @@ class _ProfileScreenContentState extends State<ProfileScreenContent> {
               children: [
                 const Text(cancelText),
                 const Gap(gapFooterProfile),
-                UniversalButton(text: saveText, function: () {}),
+                UniversalButton(
+                  text: saveText,
+                  function: () async {
+                    await ApiService().usersApi.profileUpdate(
+                          firstName: _firstName.text,
+                          lastName: _lastName.text,
+                          phone: _phoneNumber.text,
+                          voicePart: _voiceRange.text,
+                          birthDate: 'Feb 19 2021',
+                          comments: _comments.text,
+                          address: _address.text,
+                        );
+                  },
+                ),
               ],
             ),
           ],
