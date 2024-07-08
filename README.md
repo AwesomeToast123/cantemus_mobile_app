@@ -59,6 +59,8 @@ With this app you can:
 
 - Finally, install the following packages below or type "flutter pub get"
 
+- After that, in your terminal type dart run build_runner build --delete-conflicting-outputs to correctly install the freeze models  
+
 ### Git
 - Flutter website recommends installing Git 2.4 or later to manage source code<br>
   https://github.com/git-for-windows/git/releases/tag/v2.43.0.windows.1
@@ -99,13 +101,11 @@ With this app you can:
 
 ## Packages 
 
-font_awesome_flutter - https://pub.dev/packages/font_awesome_flutter/install
+font_awesome_flutter - https://pub.dev/packages/font_awesome_flutter
 
 gap - https://pub.dev/packages/gap/install
 
-image_picker - https://pub.dev/packages/image_picker/install
-
-flutter_speed_dial - https://pub.dev/packages/flutter_speed_dial
+image_picker - https://pub.dev/packages/image_picker
 
 freezed - https://pub.dev/packages/freezed
 
@@ -115,6 +115,11 @@ build_runner - https://pub.dev/packages/build_runner
 
 pdf_thumbnail - https://pub.dev/packages/pdf_thumbnail
 
+json_serializable - https://pub.dev/packages/json_serializable
+
+dio - https://pub.dev/packages/dio
+
+async_redux - https://pub.dev/packages/async_redux
 
 ## Fonts Used
 
@@ -134,5 +139,22 @@ TheNautigal-Bold.ttf
  - verify your connected device by typing "flutter devices"
 
  - once verified, type flutter run
+
+## lib used in this project 
+#### (note that everything within the file mentioned are all important) 
+
+api - contains the calling of the api and also contains all of the models.
+
+features - includes the screens, connectors and vm's all of which are needed to retrieve and distribute the data to the appropriate screens.
+
+widgets - contains all the widgets/components needed for the screens 
+
+misc - contains the constants, themes and the async file for the necessary features 
+
+state - contains the actions and the state variables needed to retrieve and manipulate 
+        the api data. 
+        
+main.dart - the main file of the app cant run without it  
+
 
 ### Then you're done! good job :) 
