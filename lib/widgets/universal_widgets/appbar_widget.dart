@@ -1,7 +1,8 @@
 import 'package:cantemus_mobile/features/chat_room_screens/chat_room_list/chat_room_list.dart';
-import 'package:cantemus_mobile/features/profile_screen/profile_screen.dart';
+import 'package:cantemus_mobile/features/profile_screen/profile_screen_display/profile_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/widgets/authentication_widgets/log_out_dialog_confirmation.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -59,6 +60,23 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
               MaterialPageRoute(builder: (context) => const ProfileScreen()),
             ),
             child: const CircleAvatar(backgroundColor: brown),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(right: paddingValueSeperate),
+          child: IconButton(
+            icon: const Icon(
+              FontAwesomeIcons.powerOff,
+              color: brown,
+              size: iconSizeAppBar,
+            ),
+            onPressed: () => {
+              dialogBuilderLogOut(
+                context: context,
+                userName: "",
+                password: "",
+              ),
+            },
           ),
         ),
       ],
