@@ -1,6 +1,9 @@
 import 'package:cantemus_mobile/api/api_client.dart';
+import 'package:cantemus_mobile/api/models/users/profile_extract_model.dart';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+typedef Json = Map<String, dynamic>;
 
 class UsersApi {
   UsersApi({
@@ -14,8 +17,6 @@ class UsersApi {
   SharedPreferences? sharedPreferences;
 
   Future<Response> logOut() async {
-    final SharedPreferences sharedPreferences =
-        await SharedPreferences.getInstance();
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
 
     final uri = baseUrl.replace(
@@ -27,20 +28,21 @@ class UsersApi {
       "method": "auth.SignIn",
       "params": [
         {
-          "login": "",
-          "pass": "",
+          "login": "nicoexpo@hotmail.com",
+          "pass": "Beeluga123ssss;",
         }
       ],
       "id": idIncrement
     });
   }
 
-  Future<Response> profileUpdate({
+  Future<void> profileUpdate({
     required String firstName,
     required String lastName,
     required String phone,
     required String voicePart,
     required String birthDate,
+    required String comments,
     required String address,
   }) async {
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
@@ -61,13 +63,35 @@ class UsersApi {
           "address": address,
           "presentation": "presentation data",
           "birth_at": birthDate,
-          "labels": ["1", "2"],
-          "tags": ["tag1", "tag2"],
+          "labels": [],
+          "tags": [],
         }
       ],
       "id": idIncrement,
     }).then((response) {
       return response;
+    });
+  }
+
+  Future<ProfileExtractModel> profile({required String uuid}) async {
+    int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
+
+    final uri = baseUrl.replace(
+      path: '${baseUrl.path}/login',
+    );
+
+    return await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
+      "jsonrpc": "2.0",
+      "method": "user.Profile",
+      "params": [
+        {
+          "uuid": uuid,
+        }
+      ],
+      "id": idIncrement,
+    }).then((response) {
+      return response.data["result"].map<ProfileExtractModel>(
+          (dynamic data) => ProfileExtractModel.fromJson(data as Json));
     });
   }
 }

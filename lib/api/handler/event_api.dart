@@ -1,4 +1,3 @@
-import 'dart:convert';
 
 import 'package:cantemus_mobile/api/api_client.dart';
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
@@ -26,8 +25,8 @@ class EventApi {
     required List<String> labels,
     required List<String> tags,
     required String date,
-    int qty = 3,
-    int color = 123,
+    required int qty,
+    required int color,
   }) async {
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
 
@@ -179,7 +178,7 @@ class EventApi {
               "image": image,
               "location": location,
               "qty": 3,
-              "beginAt": "2025-06-10 06:20:00",
+              "beginAt": date,
               "isActive": true,
               "isSendNotify": true,
               "keepAlive": true,
