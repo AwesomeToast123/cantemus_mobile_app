@@ -128,7 +128,12 @@ const eventCreatedNotification = "Event has been created";
 const eventUpdatedNotification = "Event has been updated";
 const confirmationUpdate = "Are you sure you want to update?";
 const confirmationDelete = "Are you sure you want to delete?";
+const confirmationLogout = "Are you sure you want to logout?";
 const updateEventText = "Update Event";
+const confirmationNoText = "No";
+const confirmationYesText = "Yes";
+const youAreAGuest = "You are a Guest";
+const signUpAsk = "Sign up to view your profile";
 
 //profile screen
 const double paddingProfileScreen = 45;
