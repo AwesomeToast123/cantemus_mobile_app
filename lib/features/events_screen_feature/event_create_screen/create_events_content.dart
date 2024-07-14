@@ -49,7 +49,6 @@ class _CreateEventContentState extends State<CreateEventContent> {
 
   @override
   Widget build(BuildContext context) {
-    DateTime now = DateTime.now();
     return Material(
       color: gold,
       child: SingleChildScrollView(
@@ -133,11 +132,11 @@ class _CreateEventContentState extends State<CreateEventContent> {
                       title: dialogCreateEventText,
                       eventTitle: _title.text,
                       label: [],
-                      date: now.toString(),
+                      date: _date.text,
                       comment: _comments.text,
                       location: _location.text,
-                      qty: 1,
-                      color: 1,
+                      qty: int.parse(_quantityOfBookletsToPrint.text),
+                      color: int.parse(_color.text),
                       tags: [],
                     ),
                   ),
