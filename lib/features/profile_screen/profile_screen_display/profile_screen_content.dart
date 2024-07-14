@@ -6,6 +6,7 @@ import 'package:cantemus_mobile/widgets/universal_widgets/image_picker_widget.da
 import 'package:cantemus_mobile/widgets/universal_widgets/tag_form_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/text_field_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/universal_button_widget.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ProfileScreenContent extends StatefulWidget {
   const ProfileScreenContent({super.key});
@@ -22,6 +23,7 @@ class _ProfileScreenContentState extends State<ProfileScreenContent> {
   final TextEditingController _voiceRange = TextEditingController();
   final TextEditingController _address = TextEditingController();
   final TextEditingController _comments = TextEditingController();
+  SharedPreferences? sharedPreferences;
 
   @override
   void dispose() {

@@ -10,7 +10,7 @@ class GetProfileAction extends LoadingAction {
   });
 
   final String uuid;
-
+  
   @override
   Future<AppState> reduce() async {
     final profile = await ApiService().usersApi.profile(uuid: uuid);
