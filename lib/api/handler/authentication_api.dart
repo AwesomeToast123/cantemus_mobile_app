@@ -75,6 +75,10 @@ class AuthenticationApi {
     if (body['error'] == null) {
       await sharedPreferences.setString('jwt', body['result']['jwt']);
       await sharedPreferences.setString('rft', body['result']['rft']);
+      await sharedPreferences.setString(
+          'email', body['result']['user']['email']);
+      await sharedPreferences.setString('uuid', body['result']['uuid']);
+      await sharedPreferences.setString('password', password);
       return true;
     } else {
       return false;
