@@ -1,5 +1,5 @@
 import 'package:cantemus_mobile/features/chat_room_screens/chat_room_list/chat_room_list.dart';
-import 'package:cantemus_mobile/features/profile_screen/profile_screen_display/profile_screen.dart';
+import 'package:cantemus_mobile/features/profile_screen/profile_screen_connector.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/log_out_dialog_confirmation.dart';
@@ -57,7 +57,8 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
           child: GestureDetector(
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const ProfileScreen()),
+              MaterialPageRoute(
+                  builder: (context) => const ProfileScreenConnector()),
             ),
             child: const CircleAvatar(backgroundColor: brown),
           ),
