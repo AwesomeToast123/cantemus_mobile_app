@@ -93,6 +93,18 @@ class _TextFieldProfileWidgetState extends State<TextFieldProfileWidget> {
 
   Future<void> _selectDate() async {
     DateTime? picked = await showDatePicker(
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: const ColorScheme.light(
+              primary: brown,
+              onPrimary: white,
+              onSurface: brown,
+            ),
+          ),
+          child: child ?? const SizedBox(),
+        );
+      },
       context: context,
       initialDate: DateTime.now(),
       firstDate: DateTime(firstDatePlaceHolder),
