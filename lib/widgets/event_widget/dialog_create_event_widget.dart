@@ -62,6 +62,10 @@ Future<void> dialogBuilderCreateEvent({
                     labels: [],
                     tags: [],
                   );
+
+                  ApiService().guestApi.addGuest(
+                        uuid: "16eec125-c3da-4e53-8b22-eefe8c9018e1",
+                      );
                 },
                 child: const Text(
                   sendText,
