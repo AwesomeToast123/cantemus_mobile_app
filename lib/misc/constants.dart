@@ -134,6 +134,7 @@ const confirmationNoText = "No";
 const confirmationYesText = "Yes";
 const youAreAGuest = "You are a Guest";
 const signUpAsk = "Sign up to view your profile";
+const continueAsGuest = "Continue as Guest";
 
 //profile screen
 const double paddingProfileScreen = 45;
