@@ -1,6 +1,6 @@
+import 'package:cantemus_mobile/features/profile_screen/profile_screen_display/profile_screen_update.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:cantemus_mobile/features/profile_screen/profile_screen_display/profile_screen_content.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 

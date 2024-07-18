@@ -61,6 +61,9 @@ const voiceRange = "Voice Range";
 const addressText = "Address";
 const cancelText = "Cancel";
 const commentText = "Comment";
+const presentationText = "Presentation";
+const birthdayText = "birthday";
+const createdAtText = "created at";
 const failedToPrintText = "Failed to print";
 const pressImageToChange = "Press the image to change";
 const addPeopleOrGroups = "Add People or Groups";
@@ -135,6 +138,7 @@ const confirmationYesText = "Yes";
 const youAreAGuest = "You are a Guest";
 const signUpAsk = "Sign up to view your profile";
 const continueAsGuest = "Continue as Guest";
+const updateProfile = "Update Profile";
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -546,3 +550,6 @@ const int itemCountSampleLandscape = 6;
 
 //event_detail_header
 const double iconSizeEventHeader = 30;
+
+//Universal Button
+const double fontSizeButton = 15;
