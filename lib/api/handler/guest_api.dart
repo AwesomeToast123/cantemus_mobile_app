@@ -14,7 +14,7 @@ class GuestApi {
   final Uri baseUrl;
   SharedPreferences? sharedPreferences;
 
-  Future<void> addGuest() async {
+  Future<void> addGuest({required String uuid}) async {
     final uri = baseUrl.replace(
       path: '${baseUrl.path}/rpc',
     );
@@ -23,7 +23,14 @@ class GuestApi {
       final response = await apiClient.dio.postUri(uri, data: {
         "jsonrpc": 2.0,
         "method": "event.AddGuests",
-        "params": [{}],
+        "params": [
+          {
+            "event": "event uuid",
+            "list": [
+              uuid,
+            ]
+          }
+        ],
       });
       print('${response.data}');
     } catch (e) {
