@@ -35,19 +35,10 @@ class ApiClient {
             return handler.next(options);
           },
           onError: (error, handler) async {
-            if (error.response?.statusCode == 401) {
-              sharedPreferences = await SharedPreferences.getInstance();
-              var jwtToken = sharedPreferences!.get('jwt');
-              var rtfToken = sharedPreferences!.get('rft');
-
-              var newToken = await refreshToken(
-                dataJwt: jwtToken.toString(),
-                dataRft: rtfToken.toString(),
-              );
-
-              error.requestOptions.headers['Authorization'] =
-                  newToken.toString();
-              return handler.resolve(await dio.fetch(error.requestOptions));
+            if (error.response?.statusCode == 401 ||
+                error.response?.statusCode == 403) {
+              await refreshToken();
+              return handler.resolve(await _retry(error.requestOptions));
             }
             return handler.next(error);
           },
@@ -56,8 +47,10 @@ class ApiClient {
   }
 
   Future<Response<dynamic>> _retry(RequestOptions requestOptions) async {
-    final options =
-        Options(method: requestOptions.method, headers: requestOptions.headers);
+    final options = Options(
+      method: requestOptions.method,
+      headers: requestOptions.headers,
+    );
 
     return dio.request<dynamic>(
       requestOptions.path,
@@ -67,17 +60,18 @@ class ApiClient {
     );
   }
 
-  Future<dynamic> refreshToken(
-      {required String dataJwt, required String dataRft}) async {
+  Future<void> refreshToken() async {
     final Uri refreshUri = Uri.parse('http://54.37.227.143:4000/login');
 
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
+    var jwtToken = sharedPreferences?.getString('jwt');
+    var rtfToken = sharedPreferences!.getString('rft');
 
     final response = await dio.postUri(refreshUri,
         options: Options(headers: {
           "Content-Type": "application/json",
-          "Authorization": dataJwt,
-          "X-Token": dataRft,
+          "Authorization": jwtToken,
+          "X-Token": rtfToken,
         }),
         data: {
           "jsonrpc": "2.0",
@@ -85,6 +79,6 @@ class ApiClient {
           "params": [{}],
           "id": idIncrement,
         });
-    return response.data["result"];
+    return response.data["result"]["jwt"];
   }
 }

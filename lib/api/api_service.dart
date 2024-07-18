@@ -27,7 +27,7 @@ class ApiService {
 
   EventApiInvite? _eventApiInvite;
 
-  GuestApi? get guestApi => _guestApi ??= GuestApi(
+  GuestApi get guestApi => _guestApi ??= GuestApi(
         apiClient: _apiClient,
         baseUrl: _baseUrl,
       );
