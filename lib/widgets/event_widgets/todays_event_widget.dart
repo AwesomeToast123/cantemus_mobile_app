@@ -1,4 +1,4 @@
-import 'package:cantemus_mobile/widgets/event_widget/todays_event_empty_widget.dart';
+import 'package:cantemus_mobile/widgets/event_widgets/todays_event_empty_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';

@@ -1,11 +1,11 @@
 import 'package:cantemus_mobile/api/api_service.dart';
 import 'package:cantemus_mobile/features/events_screen_feature/event_update_screen/update_event_body.dart';
+import 'package:cantemus_mobile/widgets/event_widgets/event_detail_widget/event_tag_chip.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/event_widget/event_detail_widget/event_tag_chip.dart';
 
 class EventDetailHeader extends StatelessWidget {
   const EventDetailHeader({
