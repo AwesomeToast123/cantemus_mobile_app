@@ -1,6 +1,9 @@
+import 'package:cantemus_mobile/api/api_service.dart';
 import 'package:cantemus_mobile/api/models/events/event_model.dart';
 import 'package:cantemus_mobile/features/authentication_feature/otp_screen.dart';
 import 'package:cantemus_mobile/misc/async.dart';
+import 'package:cantemus_mobile/widgets/forgot_password_widgets/forgot_password_failed.dart';
+import 'package:cantemus_mobile/widgets/forgot_password_widgets/forgot_password_notification_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -8,6 +11,7 @@ import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/auth_button.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/text_field_auth_widget.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({
@@ -22,6 +26,7 @@ class ForgotPasswordScreen extends StatefulWidget {
 }
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
+  SharedPreferences? sharedPreferences;
   final TextEditingController _forgotPassword = TextEditingController();
 
   @override
@@ -77,13 +82,21 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               const Gap(gapForgotPasswordFormAndButton),
               AuthenticationButton(
                 buttonText: nextText,
-                callBackFunction: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) =>
-                        OtpScreen(eventDetail: widget.eventDetail),
-                  ),
-                ),
+                callBackFunction: () async {
+                  sharedPreferences = await SharedPreferences.getInstance();
+                  var email = sharedPreferences?.getString('email');
+
+                  final bool isChanged =
+                      await ApiService().authenticationApi.changePassword(
+                            email: email.toString(),
+                            password: _forgotPassword.text,
+                          );
+                  if (isChanged == true) {
+                    dialogBuilderForgotPassword(context: context);
+                  } else {
+                    dialogBuilderForgotPasswordFailed(context: context);
+                  }
+                },
                 isColored: true,
                 isTextColored: false,
               ),
