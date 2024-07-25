@@ -1,5 +1,4 @@
 import 'package:cantemus_mobile/api/api_client.dart';
-import 'package:cantemus_mobile/api/models/authentication/change_password_model.dart';
 import 'package:cantemus_mobile/api/models/authentication/signup_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -85,7 +84,7 @@ class AuthenticationApi {
     }
   }
 
-  Future<ChangePasswordModel> changePassword({
+  Future<bool> changePassword({
     required String email,
     required String password,
   }) async {
@@ -105,7 +104,13 @@ class AuthenticationApi {
       ],
       "id": idIncrement
     }).then((response) {
-      return ChangePasswordModel.fromJson(response.data);
+      var body = response.data;
+
+      if (body['error'] == null) {
+        return true;
+      } else {
+        return false;
+      }
     });
   }
 }
