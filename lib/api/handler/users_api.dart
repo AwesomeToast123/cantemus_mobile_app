@@ -18,6 +18,9 @@ class UsersApi {
 
   Future<Response> logOut() async {
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
+    sharedPreferences = await SharedPreferences.getInstance();
+    var email = sharedPreferences?.getString('email');
+    var password = sharedPreferences!.get('password');
 
     final uri = baseUrl.replace(
       path: '${baseUrl.path}/rpc',
@@ -28,8 +31,8 @@ class UsersApi {
       "method": "auth.SignIn",
       "params": [
         {
-          "login": "nicoexpo@hotmail.com",
-          "pass": "Beeluga123ssss;",
+          "login": email.toString(),
+          "pass": password.toString(),
         }
       ],
       "id": idIncrement
@@ -44,6 +47,7 @@ class UsersApi {
     required String birthDate,
     required String comments,
     required String address,
+    required int id,
   }) async {
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
 
@@ -76,10 +80,6 @@ class UsersApi {
   Future<ProfileExtractModel> profile({required String uuid}) async {
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
 
-    final uri = baseUrl.replace(
-      path: '${baseUrl.path}/login',
-    );
-
     return await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
       "jsonrpc": "2.0",
       "method": "user.Profile",
@@ -90,8 +90,8 @@ class UsersApi {
       ],
       "id": idIncrement,
     }).then((response) {
-      return response.data["result"].map<ProfileExtractModel>(
-          (dynamic data) => ProfileExtractModel.fromJson(data as Json));
+      var result = response.data['result'];
+      return ProfileExtractModel.fromJson(result);
     });
   }
 }
