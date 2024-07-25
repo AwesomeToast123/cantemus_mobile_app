@@ -5,6 +5,7 @@ import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/log_out_dialog_confirmation.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   const AppBarWidget({
@@ -22,6 +23,8 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    SharedPreferences? sharedPreferences;
+
     return AppBar(
       iconTheme: const IconThemeData(color: boldGray),
       scrolledUnderElevation: elevationShadowButton,
@@ -48,7 +51,9 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
             ),
             onPressed: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const ChatRoomList()),
+              MaterialPageRoute(
+                builder: (context) => const ChatRoomList(),
+              ),
             ),
           ),
         ),
@@ -58,7 +63,8 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(
-                  builder: (context) => const ProfileScreenConnector()),
+                builder: (context) => const ProfileScreenConnector(),
+              ),
             ),
             child: const CircleAvatar(backgroundColor: brown),
           ),
@@ -71,12 +77,16 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
               color: brown,
               size: iconSizeAppBar,
             ),
-            onPressed: () => {
+            onPressed: () async {
+              sharedPreferences = await SharedPreferences.getInstance();
+              var email = sharedPreferences?.getString('email');
+              var password = sharedPreferences!.get('password');
+
               dialogBuilderLogOut(
                 context: context,
-                userName: "",
-                password: "",
-              ),
+                userName: email.toString(),
+                password: password.toString(),
+              );
             },
           ),
         ),
