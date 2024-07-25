@@ -139,6 +139,10 @@ const youAreAGuest = "You are a Guest";
 const signUpAsk = "Sign up to view your profile";
 const continueAsGuest = "Continue as Guest";
 const updateProfile = "Update Profile";
+const successPasswordChangeText = "Password has been changed";
+const failedPasswordChangeText = "Password change failed";
+const successText = "Success!";
+const errorText = "Error";
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -553,3 +557,6 @@ const double iconSizeEventHeader = 30;
 
 //Universal Button
 const double fontSizeButton = 15;
+
+//forgot_password dialog
+const double fontSizeDialogForgot = 15;
