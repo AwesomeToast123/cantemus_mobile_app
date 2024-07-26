@@ -156,6 +156,19 @@ class _SignInScreenState extends State<SignInScreen> {
                 ),
                 const Gap(gapBetweenButtons),
                 AuthenticationButton(
+                  buttonText: continueAsGuest,
+                  callBackFunction: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const ScreenBodyConnector(),
+                    ),
+                  ),
+                  isColored: false,
+                  isTextColored: true,
+                  fontSize: signUpTextFont,
+                ),
+                const Gap(gapBetweenButtons),
+                AuthenticationButton(
                   buttonText: signUpText,
                   callBackFunction: () => Navigator.push(
                     context,
