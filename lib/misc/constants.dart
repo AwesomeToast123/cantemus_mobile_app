@@ -560,3 +560,7 @@ const double fontSizeButton = 15;
 
 //forgot_password dialog
 const double fontSizeDialogForgot = 15;
+
+//events_list_screen
+const double rightPositionEventList = 10;
+const double topPositionEventList = 670;

@@ -1,4 +1,4 @@
-import 'package:cantemus_mobile/widgets/event_widget/dialog_create_event_widget.dart';
+import 'package:cantemus_mobile/widgets/event_widgets/dialog_create_event_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';

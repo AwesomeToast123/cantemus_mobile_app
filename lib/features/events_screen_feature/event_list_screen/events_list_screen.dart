@@ -1,15 +1,15 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:cantemus_mobile/features/events_screen_feature/event_create_screen/create_events_body.dart';
 import 'package:cantemus_mobile/misc/async.dart';
+import 'package:cantemus_mobile/widgets/event_widgets/event_history_widget.dart';
+import 'package:cantemus_mobile/widgets/event_widgets/todays_event_widget.dart';
+import 'package:cantemus_mobile/widgets/event_widgets/upcoming_events_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/floating_action_button.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/event_widget/event_history_widget.dart';
-import 'package:cantemus_mobile/widgets/event_widget/todays_event_widget.dart';
-import 'package:cantemus_mobile/widgets/event_widget/upcoming_events_widget.dart';
 
 class EventsScreen extends StatefulWidget {
   const EventsScreen({
@@ -30,7 +30,7 @@ class _EventsScreenState extends State<EventsScreen> {
       body: widget.eventResult?.when(
         (data) {
           return ListView.builder(
-            itemCount: 1,
+            itemCount: data.length,
             itemBuilder: (context, index) {
               return Stack(
                 children: [
@@ -58,8 +58,8 @@ class _EventsScreenState extends State<EventsScreen> {
                     ),
                   ),
                   const Positioned(
-                    right: 10,
-                    top: 670,
+                    right: rightPositionEventList,
+                    top: topPositionEventList,
                     child: FloatingActionButtonWidget(
                       icon: FontAwesomeIcons.squarePlus,
                       function: CreateEventsBody(),

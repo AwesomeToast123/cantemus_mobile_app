@@ -1,6 +1,6 @@
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/event_widget/dialog_updated_notification_widget.dart';
+import 'package:cantemus_mobile/widgets/event_widgets/dialog_updated_notification_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/image_picker_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/tag_form_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/text_field_widget.dart';

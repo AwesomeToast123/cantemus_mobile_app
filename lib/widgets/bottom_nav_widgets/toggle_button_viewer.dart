@@ -1,6 +1,6 @@
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/event_widget/event_detail_widget/event_comment_card.dart';
+import 'package:cantemus_mobile/widgets/event_widgets/event_detail_widget/event_comment_card.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
