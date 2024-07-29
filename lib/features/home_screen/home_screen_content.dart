@@ -1,12 +1,12 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/widgets/event_widgets/todays_event_widget.dart';
+import 'package:cantemus_mobile/widgets/event_widgets/upcoming_events_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/home_widgets/archived_items_widget.dart';
 import 'package:cantemus_mobile/widgets/home_widgets/my_items_widget.dart';
-import 'package:cantemus_mobile/widgets/event_widget/todays_event_widget.dart';
-import 'package:cantemus_mobile/widgets/event_widget/upcoming_events_widget.dart';
 
 class HomeScreenContent extends StatefulWidget {
   const HomeScreenContent({

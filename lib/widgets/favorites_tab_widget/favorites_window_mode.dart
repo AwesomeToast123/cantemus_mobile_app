@@ -27,6 +27,7 @@ class FavoritesWindowMode extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      color: white,
       child: Padding(
         padding: const EdgeInsets.all(paddingWindow),
         child: Column(
@@ -38,26 +39,26 @@ class FavoritesWindowMode extends StatelessWidget {
               onTap: () => Navigator.push(
                 context,
                 isFolder
-                    ? MaterialPageRoute(
-                        builder: (context) => FolderContentScreen(title: title),
-                      )
-                    : MaterialPageRoute(
-                        builder: (context) => const PdfViewerWidget(),
-                      ),
-              ),
+                        ? MaterialPageRoute(
+                      builder: (context) => FolderContentScreen(title: title),
+                    )
+                        : MaterialPageRoute(
+                      builder: (context) => const PdfViewerWidget(),
+                    ),
+                  ),
               child: Stack(
                 children: [
                   Center(
                     child: isFolder
                         ? const Icon(
-                            FontAwesomeIcons.solidFolder,
-                            size: iconSizeWindow,
-                            color: brown,
-                          )
+                      FontAwesomeIcons.solidFolder,
+                      size: iconSizeWindow,
+                      color: brown,
+                    )
                         : fileTypeIcon(
-                            mark: fileExtension,
-                            size: iconSizeWindow,
-                          ),
+                      mark: fileExtension,
+                      size: iconSizeWindow,
+                    ),
                   ),
                   Positioned(
                     left: leftPositionedFavoritesGroup,
@@ -67,9 +68,9 @@ class FavoritesWindowMode extends StatelessWidget {
                       height: heightFavoritesWindowIcons,
                       decoration: BoxDecoration(
                         color:
-                            Colors.black.withOpacity(opacityIconsWindowValue),
+                        Colors.black.withOpacity(opacityIconsWindowValue),
                         borderRadius:
-                            BorderRadius.circular(circularIconsWindowValue),
+                        BorderRadius.circular(circularIconsWindowValue),
                       ),
                       child: const Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
