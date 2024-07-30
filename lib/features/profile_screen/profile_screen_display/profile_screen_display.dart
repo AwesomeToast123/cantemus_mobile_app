@@ -85,14 +85,14 @@ class _ProfileScreenDisplayState extends State<ProfileScreenDisplay> {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (errorMessage) {
           WidgetsBinding.instance.addPostFrameCallback(
-              (_) => _showErrorMessageSnackbar(context, errorMessage));
-          return const Center(child: Text(""));
+              (_) => _showErrorMessageSnackBar(context, errorMessage));
+          return const Center(child: Text("Error"));
         },
       ),
     );
   }
 
-  void _showErrorMessageSnackbar(BuildContext context, String? errorMessage) {
+  void _showErrorMessageSnackBar(BuildContext context, String? errorMessage) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(errorMessage ?? "")),
     );
