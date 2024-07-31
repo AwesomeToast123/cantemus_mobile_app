@@ -26,7 +26,7 @@ class SearchEventsAction extends ReduxAction<AppState> {
   @override
   AppState reduce() {
     final filterEvents = state.extractEvents
-        .where((element) => element.eventTitle!.contains(query))
+        .where((element) => element.eventTitle.contains(query))
         .toList();
     return state.copyWith(extractEvents: filterEvents);
   }
