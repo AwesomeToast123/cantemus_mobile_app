@@ -143,6 +143,10 @@ const successPasswordChangeText = "Password has been changed";
 const failedPasswordChangeText = "Password change failed";
 const successText = "Success!";
 const errorText = "Error";
+const almostThereText = "Almost There!";
+const confirmProfileInstruction = "Please enter the code given in your email";
+const confirmationCodeText = "Confirmation code";
+const changePasswordText = "Change Password";
 
 //profile screen
 const double paddingProfileScreen = 45;

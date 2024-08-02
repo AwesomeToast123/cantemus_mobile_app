@@ -1,7 +1,7 @@
-import 'package:cantemus_mobile/api/api_service.dart';
 import 'package:cantemus_mobile/api/models/events/event_model.dart';
 import 'package:cantemus_mobile/features/authentication_feature/sign_in_feature/signin_screen.dart';
 import 'package:cantemus_mobile/misc/async.dart';
+import 'package:cantemus_mobile/widgets/authentication_widgets/confirm_profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -88,15 +88,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ),
                 const Gap(gapBetweenFormsAndButton),
                 AuthenticationButton(
-                    buttonText: signUpTextHeader,
-                    isColored: true,
-                    isTextColored: false,
-                    callBackFunction: () async {
-                      await ApiService().authenticationApi.signUp(
-                            email: _registerEmail.text,
-                            password: _registerPassword.text,
-                          );
-                    }),
+                  buttonText: signUpTextHeader,
+                  isColored: true,
+                  isTextColored: false,
+                  callBackFunction: () async => {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ConfirmProfileScreen(
+                          signUpEmail: _registerEmail.text,
+                        ),
+                      ),
+                    ),
+                  },
+                ),
                 const Gap(gapBetweenButtons),
                 AuthenticationButton(
                   buttonText: alreadyHaveAnAccount,

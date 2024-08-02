@@ -113,4 +113,47 @@ class AuthenticationApi {
       }
     });
   }
+
+  Future<void> confirmProfile({
+    required String confirmationCode,
+    required String email,
+  }) async {
+    final uri = baseUrl.replace(
+      path: '${baseUrl.path}/login',
+    );
+
+    int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
+
+    return await apiClient.dio.postUri(uri, data: {
+      "jsonrpc": "2.0",
+      "method": "auth.ConfirmProfile",
+      "params": [
+        {"email": email.toString(), "code": confirmationCode.toString()}
+      ],
+      "id": idIncrement,
+    }).then((response) {});
+  }
+
+  Future<void> confirmPassword({
+    required String confirmationCode,
+    required String email,
+  }) async {
+    int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
+
+    final uri = baseUrl.replace(
+      path: '${baseUrl.path}/login',
+    );
+
+    return await apiClient.dio.postUri(uri, data: {
+      "jsonrpc": "2.0",
+      "method": "auth.ConfirmChangePassword",
+      "params": [
+        {
+          "email": email.toString(),
+          "code": confirmationCode.toString(),
+        }
+      ],
+      "id": idIncrement,
+    }).then((response) {});
+  }
 }
