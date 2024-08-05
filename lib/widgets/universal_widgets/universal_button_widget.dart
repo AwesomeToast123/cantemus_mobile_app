@@ -30,7 +30,7 @@ class UniversalButton extends StatelessWidget {
             child: Text(
               text,
               style: const TextStyle(
-                fontSize: 15,
+                fontSize: fontSizeButton,
                 color: white,
                 fontWeight: FontWeight.bold,
               ),
