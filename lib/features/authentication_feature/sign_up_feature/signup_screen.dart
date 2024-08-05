@@ -97,6 +97,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       MaterialPageRoute(
                         builder: (context) => ConfirmProfileScreen(
                           signUpEmail: _registerEmail.text,
+                          signUpPassword: _registerPassword.text,
                         ),
                       ),
                     ),

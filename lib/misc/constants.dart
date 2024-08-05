@@ -147,6 +147,10 @@ const almostThereText = "Almost There!";
 const confirmProfileInstruction = "Please enter the code given in your email";
 const confirmationCodeText = "Confirmation code";
 const changePasswordText = "Change Password";
+const backToSignInText = "Back to Sign in";
+const backToConfirmationText = "Back to Confirmation";
+const messageEmptyConfirmProfileScreen =
+    "Error: Please enter the confirmation code";
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -306,6 +310,8 @@ const double gapSearchBarLandScapeIconSeparator = 120;
 const double gapLandScapeSeparator = 10;
 const double gapToggleButtonAndSortButtonSeparator = 10;
 const double gapEventDetailHeaderSeparator = 110;
+const double gapAuthSuccessHeader = 20;
+const double gapAuthSuccessButton = 200;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -568,3 +574,9 @@ const double fontSizeDialogForgot = 15;
 //events_list_screen
 const double rightPositionEventList = 10;
 const double topPositionEventList = 670;
+
+//authentication_success_screen
+const double authSuccessIconFontSize = 220.0;
+const double fontSizeAuthSuccess = 30;
+const double fontSizeAuthSuccessButton = 25;
+const double authSuccessButtonPadding = 20;
