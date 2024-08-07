@@ -11,7 +11,7 @@ class AuthenticationSuccessScreen extends StatefulWidget {
   const AuthenticationSuccessScreen({
     required this.email,
     required this.password,
-    this.isSuccess = false,
+    this.isSuccess = true,
     super.key,
   });
 
@@ -51,6 +51,16 @@ class _AuthenticationSuccessScreenState
               color: brown,
             ),
           ),
+          widget.isSuccess
+              ? Container()
+              : const Text(
+                  codeMismatchText,
+                  style: TextStyle(
+                    fontSize: fontSizeReasonFailure,
+                    fontWeight: FontWeight.w500,
+                    color: brown,
+                  ),
+                ),
           const Gap(gapAuthSuccessButton),
           Padding(
             padding: const EdgeInsets.all(authSuccessButtonPadding),

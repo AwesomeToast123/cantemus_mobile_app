@@ -149,8 +149,10 @@ const confirmationCodeText = "Confirmation code";
 const changePasswordText = "Change Password";
 const backToSignInText = "Back to Sign in";
 const backToConfirmationText = "Back to Confirmation";
-const messageEmptyConfirmProfileScreen =
-    "Error: Please enter the confirmation code";
+const messageEmptyConfirmProfileScreen = "Please enter the confirmation code";
+const pleaseEnterNewPasswordText = "Please enter your new password";
+const newPasswordText = "New Password";
+const codeMismatchText = "Given code mismatched";
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -251,6 +253,7 @@ const int flexRadioButton = 2;
 const int flexForgotPassword = 1;
 const double overlayOpacity = 0;
 const double itemCount = 1;
+const int zeroValue = 0;
 
 //Text Fonts
 const double titleFont = 70;
@@ -578,5 +581,6 @@ const double topPositionEventList = 670;
 //authentication_success_screen
 const double authSuccessIconFontSize = 220.0;
 const double fontSizeAuthSuccess = 30;
+const double fontSizeReasonFailure = 18;
 const double fontSizeAuthSuccessButton = 25;
 const double authSuccessButtonPadding = 20;
