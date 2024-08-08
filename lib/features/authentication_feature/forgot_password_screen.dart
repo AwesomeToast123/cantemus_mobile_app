@@ -1,16 +1,13 @@
-import 'package:cantemus_mobile/api/api_service.dart';
 import 'package:cantemus_mobile/api/models/events/event_model.dart';
-import 'package:cantemus_mobile/features/authentication_feature/otp_screen.dart';
 import 'package:cantemus_mobile/misc/async.dart';
-import 'package:cantemus_mobile/widgets/forgot_password_widgets/forgot_password_failed.dart';
-import 'package:cantemus_mobile/widgets/forgot_password_widgets/forgot_password_notification_dialog.dart';
+import 'package:cantemus_mobile/widgets/authentication_widgets/forgot_password_widgets/confirm_forgot_passsword_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/authentication_widgets/auth_button.dart';
-import 'package:cantemus_mobile/widgets/authentication_widgets/text_field_auth_widget.dart';
+import 'package:cantemus_mobile/widgets/authentication_widgets/sub_widget/auth_button.dart';
+import 'package:cantemus_mobile/widgets/authentication_widgets/sub_widget/text_field_auth_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
@@ -83,6 +80,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               AuthenticationButton(
                 buttonText: nextText,
                 callBackFunction: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const ConfirmForgotPasswordScreen(
+                        email: '',
+                      ),
+                    ),
+                  );
+                  /*
                   sharedPreferences = await SharedPreferences.getInstance();
                   var email = sharedPreferences?.getString('email');
 
@@ -96,6 +102,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   } else {
                     dialogBuilderForgotPasswordFailed(context: context);
                   }
+                   */
                 },
                 isColored: true,
                 isTextColored: false,

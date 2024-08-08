@@ -1,9 +1,9 @@
 import 'package:cantemus_mobile/api/api_service.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/authentication_widgets/auth_button.dart';
+import 'package:cantemus_mobile/widgets/authentication_widgets/sub_widget/auth_button.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/authentication_success_screen.dart';
-import 'package:cantemus_mobile/widgets/authentication_widgets/text_field_auth_widget.dart';
+import 'package:cantemus_mobile/widgets/authentication_widgets/sub_widget/text_field_auth_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';

@@ -1,14 +1,15 @@
+import 'package:cantemus_mobile/api/api_service.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/authentication_widgets/auth_button.dart';
-import 'package:cantemus_mobile/widgets/authentication_widgets/authentication_success_screen.dart';
-import 'package:cantemus_mobile/widgets/authentication_widgets/text_field_auth_widget.dart';
+import 'package:cantemus_mobile/widgets/authentication_widgets/sub_widget/auth_button.dart';
+import 'package:cantemus_mobile/widgets/authentication_widgets/forgot_password_widgets/new_password_form.dart';
+import 'package:cantemus_mobile/widgets/authentication_widgets/sub_widget/text_field_auth_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 
-class NewPasswordForm extends StatefulWidget {
-  const NewPasswordForm({
+class ConfirmForgotPasswordScreen extends StatefulWidget {
+  const ConfirmForgotPasswordScreen({
     required this.email,
     super.key,
   });
@@ -16,11 +17,13 @@ class NewPasswordForm extends StatefulWidget {
   final String email;
 
   @override
-  State<NewPasswordForm> createState() => _NewPasswordFormState();
+  State<ConfirmForgotPasswordScreen> createState() =>
+      _ConfirmForgotPasswordScreenState();
 }
 
-class _NewPasswordFormState extends State<NewPasswordForm> {
-  final TextEditingController _newPasswordInput = TextEditingController();
+class _ConfirmForgotPasswordScreenState
+    extends State<ConfirmForgotPasswordScreen> {
+  final TextEditingController _confirmForgotCode = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +37,7 @@ class _NewPasswordFormState extends State<NewPasswordForm> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const Gap(gapTopOfTitle),
               const Center(
                 child: Text(
                   titleText,
@@ -48,7 +52,7 @@ class _NewPasswordFormState extends State<NewPasswordForm> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    newPasswordText,
+                    almostThereText,
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
                       fontSize: signInTextFont,
@@ -56,7 +60,7 @@ class _NewPasswordFormState extends State<NewPasswordForm> {
                     ),
                   ),
                   Text(
-                    pleaseEnterNewPasswordText,
+                    confirmProfileInstruction,
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
                       fontSize: createAnAccountFont,
@@ -67,27 +71,42 @@ class _NewPasswordFormState extends State<NewPasswordForm> {
               ),
               const Gap(gapForgotPasswordHeader),
               AuthenticationTextFieldWidget(
-                hintText: passwordText,
-                controller: _newPasswordInput,
+                hintText: confirmationCodeText,
+                controller: _confirmForgotCode,
                 isPassword: false,
                 icons: FontAwesomeIcons.envelopesBulk,
               ),
               const Gap(gapForgotPasswordFormAndButton),
               AuthenticationButton(
                 buttonText: nextText,
-                callBackFunction: () async {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => AuthenticationSuccessScreen(
-                        email: widget.email,
-                        password: _newPasswordInput.text,
-                      ),
-                    ),
-                  );
-                },
                 isColored: true,
                 isTextColored: false,
+                callBackFunction: () async {
+                  if (_confirmForgotCode.text == blankText) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          messageEmptyConfirmProfileScreen,
+                          style: TextStyle(color: white),
+                        ),
+                        backgroundColor: brown,
+                      ),
+                    );
+                  } else {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => NewPasswordForm(
+                          email: widget.email,
+                        ),
+                      ),
+                    );
+                    await ApiService().authenticationApi.confirmPassword(
+                          confirmationCode: _confirmForgotCode.text,
+                          email: widget.email,
+                        );
+                  }
+                },
               ),
             ],
           ),
