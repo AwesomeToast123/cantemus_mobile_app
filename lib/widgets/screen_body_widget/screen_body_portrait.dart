@@ -14,6 +14,7 @@ import 'package:cantemus_mobile/misc/themes.dart';
 class ScreenBodyPortrait extends StatefulWidget {
   const ScreenBodyPortrait({
     required this.eventResult,
+    required this.isGuest,
     this.hasFloatingButton = false,
     this.callback,
     super.key,
@@ -22,6 +23,7 @@ class ScreenBodyPortrait extends StatefulWidget {
   final bool hasFloatingButton;
   final VoidCallback? callback;
   final Async<List<EventExtractModel>> eventResult;
+  final bool isGuest;
 
   @override
   State<ScreenBodyPortrait> createState() => _ScreenBodyPortraitState();
@@ -54,7 +56,10 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
           onItemTapped: _onItemTapped,
         ),
       ),
-      appBar: AppBarWidget(headerText: headerTexts[_selectedIndex]),
+      appBar: AppBarWidget(
+        headerText: headerTexts[_selectedIndex],
+        isGuest: widget.isGuest,
+      ),
       body: widget.eventResult.when(
         (data) {
           return ListView.builder(

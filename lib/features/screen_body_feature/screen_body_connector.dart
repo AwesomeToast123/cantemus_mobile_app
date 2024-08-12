@@ -6,7 +6,12 @@ import 'package:cantemus_mobile/widgets/screen_body_widget/screen_body_portrait.
 import 'package:flutter/cupertino.dart';
 
 class ScreenBodyConnector extends StatelessWidget {
-  const ScreenBodyConnector({Key? key}) : super(key: key);
+  const ScreenBodyConnector({
+    required this.isGuest,
+    Key? key,
+  }) : super(key: key);
+
+  final bool isGuest;
 
   @override
   Widget build(BuildContext context) {
@@ -16,6 +21,7 @@ class ScreenBodyConnector extends StatelessWidget {
       builder: (context, vm) => ScreenBodyPortrait(
         key: key,
         eventResult: vm.extractEvents,
+        isGuest: isGuest,
       ),
     );
   }
