@@ -96,9 +96,16 @@ class _ConfirmProfileScreenState extends State<ConfirmProfileScreen> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => AuthenticationSuccessScreen(
+                        builder: (context) => AuthenticationSuccessWidget(
+                          action: () async {
+                            ApiService().authenticationApi.signUp(
+                                  email: widget.signUpEmail,
+                                  password: widget.signUpPassword,
+                                );
+                          },
                           email: widget.signUpEmail,
                           password: widget.signUpPassword,
+                          isSuccess: true,
                         ),
                       ),
                     );

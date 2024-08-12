@@ -7,25 +7,27 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 
-class AuthenticationSuccessScreen extends StatefulWidget {
-  const AuthenticationSuccessScreen({
+class AuthenticationSuccessWidget extends StatefulWidget {
+  const AuthenticationSuccessWidget({
     required this.email,
     required this.password,
-    this.isSuccess = true,
+    required this.isSuccess,
+    this.action,
     super.key,
   });
 
   final String email;
   final String password;
   final bool isSuccess;
+  final VoidCallback? action;
 
   @override
-  State<AuthenticationSuccessScreen> createState() =>
-      _AuthenticationSuccessScreenState();
+  State<AuthenticationSuccessWidget> createState() =>
+      _AuthenticationSuccessWidgetState();
 }
 
-class _AuthenticationSuccessScreenState
-    extends State<AuthenticationSuccessScreen> {
+class _AuthenticationSuccessWidgetState
+    extends State<AuthenticationSuccessWidget> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -69,10 +71,7 @@ class _AuthenticationSuccessScreenState
                   widget.isSuccess ? backToSignInText : backToConfirmationText,
               callBackFunction: () async {
                 if (widget.isSuccess == true) {
-                  await ApiService().authenticationApi.signUp(
-                        email: widget.email,
-                        password: widget.password,
-                      );
+                  widget.action;
                   Navigator.push(
                     context,
                     MaterialPageRoute(

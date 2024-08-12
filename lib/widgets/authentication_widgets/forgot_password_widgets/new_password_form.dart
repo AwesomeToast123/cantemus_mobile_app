@@ -77,17 +77,13 @@ class _NewPasswordFormState extends State<NewPasswordForm> {
               AuthenticationButton(
                 buttonText: nextText,
                 callBackFunction: () async {
-                  final bool isPasswordChanged =
-                      await ApiService().authenticationApi.changePassword(
-                            email: widget.email,
-                            password: _newPasswordInput.text,
-                          );
+                  final bool isPasswordChanged = true;
 
                   if (isPasswordChanged == true) {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => AuthenticationSuccessScreen(
+                        builder: (context) => AuthenticationSuccessWidget(
                           email: widget.email,
                           password: _newPasswordInput.text,
                           isSuccess: true,
@@ -98,7 +94,7 @@ class _NewPasswordFormState extends State<NewPasswordForm> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => AuthenticationSuccessScreen(
+                        builder: (context) => AuthenticationSuccessWidget(
                           email: widget.email,
                           password: _newPasswordInput.text,
                           isSuccess: false,
