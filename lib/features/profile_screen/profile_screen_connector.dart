@@ -5,14 +5,19 @@ import 'package:cantemus_mobile/state/actions/profile_actions.dart';
 import 'package:flutter/material.dart';
 
 class ProfileScreenConnector extends StatelessWidget {
-  const ProfileScreenConnector({super.key});
+  const ProfileScreenConnector({
+    required this.isGuest,
+    super.key,
+  });
+
+  final bool isGuest;
 
   @override
   Widget build(BuildContext context) {
     return StoreConnector(
       onInit: (store) => store.dispatchAndWait(GetProfileAction(actionKey: '')),
       vm: () => ProfileScreenVmFactory(),
-      builder: (context, vm) => const ProfileScreen(),
+      builder: (context, vm) => ProfileScreen(isGuest: isGuest),
     );
   }
 }

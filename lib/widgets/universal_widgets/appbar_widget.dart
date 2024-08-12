@@ -12,6 +12,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     required this.headerText,
     this.isLeading = false,
     this.isPop = false,
+    this.isGuest = false,
     this.titleSpacingValue = titleSpacingDefaultValue,
     super.key,
   });
@@ -19,6 +20,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   final String headerText;
   final bool isPop;
   final bool isLeading;
+  final bool isGuest;
   final double titleSpacingValue;
 
   @override
@@ -60,12 +62,15 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
         Padding(
           padding: const EdgeInsets.only(right: paddingValueSeperate),
           child: GestureDetector(
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const ProfileScreenConnector(),
-              ),
-            ),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      ProfileScreenConnector(isGuest: isGuest),
+                ),
+              );
+            },
             child: const CircleAvatar(backgroundColor: brown),
           ),
         ),

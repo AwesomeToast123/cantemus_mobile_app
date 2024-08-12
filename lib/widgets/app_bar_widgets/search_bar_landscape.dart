@@ -1,5 +1,5 @@
 import 'package:cantemus_mobile/features/chat_room_screens/chat_room_list/chat_room_list.dart';
-import 'package:cantemus_mobile/features/profile_screen/profile_screen.dart';
+import 'package:cantemus_mobile/features/profile_screen/profile_screen_connector.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:flutter/material.dart';
@@ -8,8 +8,11 @@ import 'package:gap/gap.dart';
 
 class SearchBarLandscape extends StatefulWidget {
   const SearchBarLandscape({
+    required this.isGuest,
     super.key,
   });
+
+  final bool isGuest;
 
   @override
   State<SearchBarLandscape> createState() => _SearchBarLandscapeState();
@@ -91,7 +94,11 @@ class _SearchBarLandscapeState extends State<SearchBarLandscape> {
           child: GestureDetector(
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const ProfileScreen()),
+              MaterialPageRoute(
+                builder: (context) => const ProfileScreenConnector(
+                  isGuest: false,
+                ),
+              ),
             ),
             child: const CircleAvatar(backgroundColor: brown),
           ),

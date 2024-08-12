@@ -1,3 +1,4 @@
+import 'package:cantemus_mobile/features/profile_screen/profile_screen_display/profile_guest_screen.dart';
 import 'package:cantemus_mobile/features/profile_screen/profile_screen_display/profile_screen_update.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -5,7 +6,12 @@ import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 
 class ProfileScreenBody extends StatelessWidget {
-  const ProfileScreenBody({super.key});
+  const ProfileScreenBody({
+    required this.isGuest,
+    super.key,
+  });
+
+  final bool isGuest;
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +52,7 @@ class ProfileScreenBody extends StatelessWidget {
           ),
         ],
       ),
-      body: const ProfileScreenContent(),
+      body: isGuest ? const ProfileScreenContent() : const ProfileGuestScreen(),
     );
   }
 }

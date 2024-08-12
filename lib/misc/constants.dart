@@ -136,7 +136,7 @@ const updateEventText = "Update Event";
 const confirmationNoText = "No";
 const confirmationYesText = "Yes";
 const youAreAGuest = "You are a Guest";
-const signUpAsk = "Sign up to view your profile";
+const signUpAsk = "Sign up to access your profile";
 const continueAsGuest = "Continue as Guest";
 const updateProfile = "Update Profile";
 const successPasswordChangeText = "Password has been changed";
@@ -153,6 +153,7 @@ const messageEmptyConfirmProfileScreen = "Please enter the confirmation code";
 const pleaseEnterNewPasswordText = "Please enter your new password";
 const newPasswordText = "New Password";
 const codeMismatchText = "Given code mismatched";
+const signUpTextGuest = "Lets sign you Up";
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -315,6 +316,8 @@ const double gapToggleButtonAndSortButtonSeparator = 10;
 const double gapEventDetailHeaderSeparator = 110;
 const double gapAuthSuccessHeader = 20;
 const double gapAuthSuccessButton = 200;
+const double gapProfileGuestHeader = 20;
+const double gapProfileGuestButton = 200;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -432,7 +435,7 @@ const double topPaddingDialogForm = 10.0;
 const double rightPaddingDialogForm = 20.0;
 const double bottomPaddingDialogForm = 10.0;
 
-//SpeeDial Floating Action Button
+//SpeedDial Floating Action Button
 const double radiusFloatingButton = 10;
 
 //ToggleButtons
@@ -584,3 +587,8 @@ const double fontSizeAuthSuccess = 30;
 const double fontSizeReasonFailure = 18;
 const double fontSizeAuthSuccessButton = 25;
 const double authSuccessButtonPadding = 20;
+
+//profile_guest_screen
+const double profileGuestPaddingButton = 20;
+const double fontSizeGuestSection = 20;
+const double signUpButtonGuest = 25;
