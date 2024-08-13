@@ -71,7 +71,11 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
                 ),
               );
             },
-            child: const CircleAvatar(backgroundColor: brown),
+            child: const Icon(
+              FontAwesomeIcons.solidCircleUser,
+              color: brown,
+              size: profileIconAppBarSize,
+            ),
           ),
         ),
         Padding(

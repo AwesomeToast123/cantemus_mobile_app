@@ -507,6 +507,7 @@ const double sizeFromHeight = 50;
 const double titleSpacingDefaultValue = 25.0;
 const double titleSpacingPopValue = 5.0;
 const double elevationValue = 0.0;
+const double profileIconAppBarSize = 30;
 
 //folder_content_screen
 const double paddingFolderContent = 20;

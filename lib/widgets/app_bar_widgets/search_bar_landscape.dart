@@ -100,7 +100,11 @@ class _SearchBarLandscapeState extends State<SearchBarLandscape> {
                 ),
               ),
             ),
-            child: const CircleAvatar(backgroundColor: brown),
+            child: const Icon(
+              FontAwesomeIcons.solidCircleUser,
+              color: brown,
+              size: profileIconAppBarSize,
+            ),
           ),
         ),
       ],
