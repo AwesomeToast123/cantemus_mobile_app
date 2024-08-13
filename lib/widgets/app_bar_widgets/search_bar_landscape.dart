@@ -1,5 +1,5 @@
 import 'package:cantemus_mobile/features/chat_room_screens/chat_room_list/chat_room_list.dart';
-import 'package:cantemus_mobile/features/profile_screen/profile_screen_connector.dart';
+import 'package:cantemus_mobile/features/profile_feature/profile_screen_connector.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:flutter/material.dart';

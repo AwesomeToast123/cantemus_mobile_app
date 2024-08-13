@@ -1,6 +1,6 @@
 import 'package:async_redux/async_redux.dart';
 import 'package:cantemus_mobile/api/models/users/profile_extract_model.dart';
-import 'package:cantemus_mobile/features/profile_screen/profile_screen_connector.dart';
+import 'package:cantemus_mobile/features/profile_feature/profile_screen_connector.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/state/app_state.dart';
 
