@@ -28,10 +28,11 @@ class SharedWindowMode extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: isPortrait ? null : 250,
-      width: isPortrait ? null : 250,
+    return SizedBox(
+      height: sizedBoxWidthWindow,
+      width: sizedBoxHeightWindow,
       child: Card(
+        color: white,
         child: Padding(
           padding: const EdgeInsets.all(paddingWindow),
           child: Column(
@@ -43,26 +44,26 @@ class SharedWindowMode extends StatelessWidget {
                 onTap: () => Navigator.push(
                   context,
                   isFolder
-                      ? MaterialPageRoute(
-                          builder: (context) =>
-                              FolderContentScreen(title: title),
-                        )
-                      : MaterialPageRoute(
-                          builder: (context) => const PdfViewerWidget(),
-                        ),
-                ),
+                          ? MaterialPageRoute(
+                        builder: (context) =>
+                            FolderContentScreen(title: title),
+                      )
+                          : MaterialPageRoute(
+                        builder: (context) => const PdfViewerWidget(),
+                      ),
+                    ),
                 child: Stack(
                   children: [
                     Center(
                       child: isFolder
-                          ? Icon(
+                          ? const Icon(
                               FontAwesomeIcons.solidFolder,
-                              size: isPortrait ? iconSizeWindow : 150,
+                              size: iconSizeWindow,
                               color: brown,
                             )
                           : fileTypeIcon(
                               mark: fileExtension,
-                              size: isPortrait ? iconSizeWindow : 150,
+                              size: iconSizeWindow,
                             ),
                     ),
                     Positioned(
@@ -71,7 +72,7 @@ class SharedWindowMode extends StatelessWidget {
                       child: CircleAvatar(
                         radius: radiusCircleWindow,
                         backgroundColor:
-                            Colors.black.withOpacity(opacityIconsWindowValue),
+                        Colors.black.withOpacity(opacityIconsWindowValue),
                         child: const Icon(
                           FontAwesomeIcons.userGroup,
                           color: boldGray,
@@ -90,7 +91,7 @@ class SharedWindowMode extends StatelessWidget {
                   children: [
                     fileTypeIcon(
                       mark: fileExtension,
-                      size: isPortrait ? iconFileTypeWindowSize : 80,
+                      size: iconFileTypeWindowSize,
                     ),
                     const Gap(gapIconSetsWindowSeparator),
                     SizedBox(
@@ -98,8 +99,8 @@ class SharedWindowMode extends StatelessWidget {
                       child: Center(
                         child: Text(
                           title,
-                          style: TextStyle(
-                            fontSize: isPortrait ? fontSizeWindow : 30,
+                          style: const TextStyle(
+                            fontSize: fontSizeWindow,
                             color: brown,
                             fontWeight: FontWeight.w500,
                           ),
