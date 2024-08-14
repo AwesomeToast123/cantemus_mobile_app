@@ -18,8 +18,10 @@ dialogBuilderLogOut({
         content: Container(
           padding: const EdgeInsets.all(paddingCreateEvents),
           decoration: const BoxDecoration(
-              borderRadius: BorderRadius.all(
-                  Radius.circular(radiusCircularCreateEvents))),
+            borderRadius: BorderRadius.all(
+              Radius.circular(radiusCircularCreateEvents),
+            ),
+          ),
           height: heightDialogCreateEvents,
           child: const Text(
             confirmationLogout,
