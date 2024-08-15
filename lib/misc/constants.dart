@@ -5,6 +5,7 @@ const passwordText = "Password";
 const emailText = "Email";
 const signUpText = "Dont Have an Account? Sign Up";
 const createAnAccount = "Create an account";
+const loginAccount = "Login to your account";
 const forgotPasswordText = "forgot password?";
 const rememberMe = "Remember me";
 const forgotPasswordHeader = "Forgot Password?";
@@ -258,8 +259,8 @@ const int zeroValue = 0;
 
 //Text Fonts
 const double titleFont = 70;
-const double signInTextFont = 20;
-const double createAnAccountFont = 15;
+const double signInTextFont = 25;
+const double createAnAccountFont = 17;
 const double signUpTextFont = 17;
 const double forgotPasswordFont = 13;
 const double rememberMeFont = 13;

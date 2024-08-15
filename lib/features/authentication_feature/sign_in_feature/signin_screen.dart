@@ -73,7 +73,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       ),
                     ),
                     Text(
-                      createAnAccount,
+                      loginAccount,
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: createAnAccountFont,
@@ -160,14 +160,16 @@ class _SignInScreenState extends State<SignInScreen> {
                 const Gap(gapBetweenButtons),
                 AuthenticationButton(
                   buttonText: continueAsGuest,
-                  callBackFunction: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const ScreenBodyConnector(
-                        isGuest: false,
+                  callBackFunction: () async {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ScreenBodyConnector(
+                          isGuest: false,
+                        ),
                       ),
-                    ),
-                  ),
+                    );
+                  },
                   isColored: false,
                   isTextColored: true,
                   fontSize: signUpTextFont,
