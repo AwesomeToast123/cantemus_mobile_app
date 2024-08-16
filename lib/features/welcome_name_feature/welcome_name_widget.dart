@@ -25,10 +25,10 @@ class _WelcomeNameWidgetState extends State<WelcomeNameWidget> {
       alignment: Alignment.centerLeft,
       child: widget.profileResult.when(
         (data) {
-          return widget.isGuest == true
+          return widget.isGuest == false
               ? const Text(
                   welcomeGuestText,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: brown,
                     fontWeight: FontWeight.bold,
                     fontSize: fontSizeHeaderWelcome,
