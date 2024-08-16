@@ -1,5 +1,5 @@
 import 'package:async_redux/async_redux.dart';
-import 'package:cantemus_mobile/features/events_screen_feature/event_list_screen/events_list_screen.dart';
+import 'package:cantemus_mobile/features/events_screen_feature/event_list_screen/event_list.dart';
 import 'package:cantemus_mobile/features/events_screen_feature/events_screen_vm.dart';
 import 'package:cantemus_mobile/state/actions/event_actions.dart';
 import 'package:cantemus_mobile/state/app_state.dart';
@@ -13,7 +13,7 @@ class EventsScreenConnector extends StatelessWidget {
     return StoreConnector<AppState, EventsScreenVm>(
       onInit: (store) => store.dispatchAndWait(GetEventAction(actionKey: '')),
       vm: () => EventsScreenVmFactory(),
-      builder: (context, vm) => EventsScreen(
+      builder: (context, vm) => EventList(
         key: key,
         eventResult: vm.extractEvents,
       ),
