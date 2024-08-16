@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/features/welcome_name_feature/welcome_name_connector.dart';
 import 'package:cantemus_mobile/widgets/event_widgets/todays_event_widget.dart';
 import 'package:cantemus_mobile/widgets/event_widgets/upcoming_events_widget.dart';
 import 'package:flutter/material.dart';
@@ -10,11 +11,13 @@ import 'package:cantemus_mobile/widgets/home_widgets/my_items_widget.dart';
 
 class HomeScreenContent extends StatefulWidget {
   const HomeScreenContent({
+    this.isGuest,
     this.extractModel,
     super.key,
   });
 
   final EventExtractModel? extractModel;
+  final bool? isGuest;
 
   @override
   State<HomeScreenContent> createState() => _HomeScreenContentState();
@@ -31,16 +34,8 @@ class _HomeScreenContentState extends State<HomeScreenContent> {
           physics: const BouncingScrollPhysics(),
           child: Column(
             children: [
-              Container(
-                alignment: Alignment.centerLeft,
-                child: const Text(
-                  welcomePlaceholder,
-                  style: TextStyle(
-                    color: brown,
-                    fontWeight: FontWeight.bold,
-                    fontSize: fontSizeHeaderWelcome,
-                  ),
-                ),
+              WelcomeNameConnector(
+                isGuest: widget.isGuest,
               ),
               const Gap(gapBetweenHomeScreenWidget),
               TodaysEventWidget(

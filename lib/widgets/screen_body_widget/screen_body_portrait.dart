@@ -68,7 +68,10 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
               final eventDetail = data[index];
 
               final screens = [
-                HomeScreenContent(extractModel: eventDetail),
+                HomeScreenContent(
+                  extractModel: eventDetail,
+                  isGuest: widget.isGuest,
+                ),
                 const SharedScreenConnector(),
                 const FavoriteScreenConnector(),
                 const EventsScreenConnector(),

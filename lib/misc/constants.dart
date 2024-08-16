@@ -155,6 +155,9 @@ const pleaseEnterNewPasswordText = "Please enter your new password";
 const newPasswordText = "New Password";
 const codeMismatchText = "Given code mismatched";
 const signUpTextGuest = "Lets sign you Up";
+const errorNameEmptyText = "Error: Name is blank";
+const welcomeText = "Welcome";
+const welcomeGuestText = "Welcome Guest";
 
 //profile screen
 const double paddingProfileScreen = 45;
