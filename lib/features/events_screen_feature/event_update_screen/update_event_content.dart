@@ -29,10 +29,17 @@ class _UpdateEventContentState extends State<UpdateEventContent> {
   final TextEditingController _location = TextEditingController();
   final TextEditingController _date = TextEditingController();
   final TextEditingController _addGuest = TextEditingController();
+  final TextEditingController _qty = TextEditingController();
+  final TextEditingController _image = TextEditingController();
+
+  final List<String> _valuesLabel = [];
+  final List<String> _valuesTags = [];
 
   @override
   void dispose() {
     _title.dispose();
+    _image.dispose();
+    _qty.dispose();
     _location.dispose();
     _tags.dispose();
     _label.dispose();
@@ -67,6 +74,18 @@ class _UpdateEventContentState extends State<UpdateEventContent> {
               const Gap(gapTextFieldSeparator),
               TextFieldProfileWidget(
                 isAddable: true,
+                inputText: _qty,
+                headerText: commentText,
+              ),
+              const Gap(gapTextFieldSeparator),
+              TextFieldProfileWidget(
+                isAddable: true,
+                inputText: _image,
+                headerText: commentText,
+              ),
+              const Gap(gapTextFieldSeparator),
+              TextFieldProfileWidget(
+                isAddable: true,
                 inputText: _location,
                 headerText: locationHeaderText,
               ),
@@ -84,9 +103,17 @@ class _UpdateEventContentState extends State<UpdateEventContent> {
                 isDatePicker: true,
               ),
               const Gap(gapTextFieldSeparator),
-              TagFormWidget(textInput: _label, header: labelItemHeader),
+              TagFormWidget(
+                textInput: _label,
+                header: labelItemHeader,
+                inputValues: _valuesLabel,
+              ),
               const Gap(gapTextFieldSeparator),
-              TagFormWidget(textInput: _tags, header: tagsItemHeader),
+              TagFormWidget(
+                textInput: _tags,
+                header: tagsItemHeader,
+                inputValues: _valuesTags,
+              ),
               const Gap(gapTextFieldSeparator),
               const Gap(gapTextFieldSeparator),
               Row(
@@ -100,12 +127,12 @@ class _UpdateEventContentState extends State<UpdateEventContent> {
                       title: _title.text,
                       comment: _comments.text,
                       location: _location.text,
-                      qty: 2,
-                      color: 2,
-                      image: "",
+                      qty: int.parse(_qty.text),
+                      color: int.parse(_color.text),
+                      image: _image.text,
                       date: _date.text,
-                      labels: [],
-                      tags: [],
+                      labels: _valuesLabel,
+                      tags: _valuesTags,
                     ),
                   ),
                   const Gap(gapFooterProfile),

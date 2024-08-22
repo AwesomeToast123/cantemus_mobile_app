@@ -20,6 +20,9 @@ class _CreateFolderContentState extends State<CreateFolderContent> {
   final TextEditingController _color = TextEditingController();
   final TextEditingController _description = TextEditingController();
 
+  final List<String> _valuesTags = [];
+  final List<String> _valuesLabel = [];
+
   @override
   void dispose() {
     _name.dispose();
@@ -45,9 +48,17 @@ class _CreateFolderContentState extends State<CreateFolderContent> {
               headerText: nameItemHeader,
             ),
             const Gap(gapTextFieldSeparator),
-            TagFormWidget(textInput: _tags, header: tagsItemHeader),
+            TagFormWidget(
+              textInput: _tags,
+              header: tagsItemHeader,
+              inputValues: _valuesTags,
+            ),
             const Gap(gapTextFieldSeparator),
-            TagFormWidget(textInput: _label, header: labelItemHeader),
+            TagFormWidget(
+              textInput: _label,
+              header: labelItemHeader,
+              inputValues: _valuesLabel,
+            ),
             const Gap(gapTextFieldSeparator),
             TextFieldProfileWidget(
               isAddable: true,

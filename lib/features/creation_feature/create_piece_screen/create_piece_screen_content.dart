@@ -24,6 +24,11 @@ class _CreatePieceContentState extends State<CreatePieceContent> {
   final TextEditingController _color = TextEditingController();
   final TextEditingController _description = TextEditingController();
 
+  final List<String> _valuesLyricists = [];
+  final List<String> _valuesLabel = [];
+  final List<String> _valuesComposer = [];
+  final List<String> _valuesArranger = [];
+
   @override
   void dispose() {
     _color.dispose();
@@ -52,11 +57,23 @@ class _CreatePieceContentState extends State<CreatePieceContent> {
               headerText: titleHeader,
             ),
             const Gap(gapTextFieldSeparator),
-            TagFormWidget(textInput: _lyricists, header: lyricistsHeader),
+            TagFormWidget(
+              textInput: _lyricists,
+              header: lyricistsHeader,
+              inputValues: _valuesLyricists,
+            ),
             const Gap(gapTextFieldSeparator),
-            TagFormWidget(textInput: _composer, header: composerHeader),
+            TagFormWidget(
+              textInput: _composer,
+              inputValues: _valuesComposer,
+              header: composerHeader,
+            ),
             const Gap(gapTextFieldSeparator),
-            TagFormWidget(textInput: _arranger, header: arrangerHeader),
+            TagFormWidget(
+              textInput: _arranger,
+              header: arrangerHeader,
+              inputValues: _valuesArranger,
+            ),
             const Gap(gapTextFieldSeparator),
             TextFieldProfileWidget(
               isAddable: true,
@@ -64,7 +81,11 @@ class _CreatePieceContentState extends State<CreatePieceContent> {
               headerText: quantityOfBookletsToPrintHeader,
             ),
             const Gap(gapTextFieldSeparator),
-            TagFormWidget(textInput: _label, header: labelItemHeader),
+            TagFormWidget(
+              textInput: _label,
+              header: labelItemHeader,
+              inputValues: _valuesLabel,
+            ),
             const Gap(gapTextFieldSeparator),
             TextFieldProfileWidget(
               isAddable: true,

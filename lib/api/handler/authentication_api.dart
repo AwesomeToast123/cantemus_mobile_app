@@ -128,7 +128,10 @@ class AuthenticationApi {
       "jsonrpc": "2.0",
       "method": "auth.ConfirmProfile",
       "params": [
-        {"email": email.toString(), "code": confirmationCode.toString()}
+        {
+          "email": email.toString(),
+          "code": confirmationCode.toString(),
+        }
       ],
       "id": idIncrement,
     }).then((response) {});

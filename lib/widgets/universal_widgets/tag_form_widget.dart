@@ -9,6 +9,7 @@ class TagFormWidget extends StatefulWidget {
   const TagFormWidget({
     required this.textInput,
     required this.header,
+    required this.inputValues,
     this.isNumerical = false,
     super.key,
   });
@@ -16,26 +17,25 @@ class TagFormWidget extends StatefulWidget {
   final TextEditingController textInput;
   final String header;
   final bool isNumerical;
+  final List<String> inputValues;
 
   @override
   State<TagFormWidget> createState() => _TagFormWidgetState();
 }
 
 class _TagFormWidgetState extends State<TagFormWidget> {
-  final List<String> _values = [];
+  //final List<String> _values = [];
 
   _onDelete(index) {
     setState(() {
-      _values.removeAt(index);
+      widget.inputValues.removeAt(index);
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Theme(
-      data: Theme.of(context).copyWith(
-        canvasColor: white,
-      ),
+      data: Theme.of(context).copyWith(canvasColor: white),
       child: Center(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,13 +51,13 @@ class _TagFormWidgetState extends State<TagFormWidget> {
             const Gap(gapTagFormWidget),
             Container(
               decoration: BoxDecoration(
-                color: white, // Customize tag color
+                color: white,
                 borderRadius: BorderRadius.circular(formCircularBorder),
               ),
               child: TagEditor(
                 hasAddButton: true,
                 controller: widget.textInput,
-                length: _values.length,
+                length: widget.inputValues.length,
                 keyboardType: widget.isNumerical
                     ? TextInputType.number
                     : TextInputType.multiline,
@@ -72,10 +72,12 @@ class _TagFormWidgetState extends State<TagFormWidget> {
                 tagBuilder: (context, index) => ChipWidget(
                   index: index,
                   onDeleted: _onDelete,
-                  label: _values[index],
+                  label: widget.inputValues[index],
                 ),
                 onTagChanged: (String newValue) {
-                  setState(() => _values.add(newValue));
+                  setState(() {
+                    widget.inputValues.add(newValue);
+                  });
                 },
               ),
             ),

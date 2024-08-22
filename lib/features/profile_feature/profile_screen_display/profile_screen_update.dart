@@ -23,6 +23,10 @@ class _ProfileScreenContentState extends State<ProfileScreenContent> {
   final TextEditingController _voiceRange = TextEditingController();
   final TextEditingController _address = TextEditingController();
   final TextEditingController _comments = TextEditingController();
+  final TextEditingController _birthDate = TextEditingController();
+
+  final List<String> _valuesEmail = [];
+  final List<String> _valuesPhone = [];
   SharedPreferences? sharedPreferences;
 
   @override
@@ -59,18 +63,30 @@ class _ProfileScreenContentState extends State<ProfileScreenContent> {
               headerText: lastNameText,
             ),
             const Gap(gapTextFieldSeparator),
-            TagFormWidget(textInput: _email, header: emailText),
+            TagFormWidget(
+              textInput: _email,
+              header: emailText,
+              inputValues: _valuesEmail,
+            ),
             const Gap(gapTextFieldSeparator),
             TagFormWidget(
               textInput: _phoneNumber,
               header: phoneNumberText,
               isNumerical: true,
+              inputValues: _valuesPhone,
             ),
             const Gap(gapTextFieldSeparator),
             TextFieldProfileWidget(
               isAddable: true,
               inputText: _voiceRange,
               headerText: voiceRange,
+            ),
+            const Gap(gapTextFieldSeparator),
+            TextFieldProfileWidget(
+              isAddable: true,
+              inputText: _birthDate,
+              headerText: dateHeaderText,
+              isDatePicker: true,
             ),
             const Gap(gapTextFieldSeparator),
             TextFieldProfileWidget(
@@ -100,11 +116,11 @@ class _ProfileScreenContentState extends State<ProfileScreenContent> {
                   text: saveText,
                   function: () async {
                     await ApiService().usersApi.profileUpdate(
-                          firstName: _firstName.text,
+                      firstName: _firstName.text,
                           lastName: _lastName.text,
                           phone: _phoneNumber.text,
                           voicePart: _voiceRange.text,
-                          birthDate: 'Feb 19 2021',
+                          birthDate: _birthDate.text,
                           comments: _comments.text,
                           address: _address.text,
                         );

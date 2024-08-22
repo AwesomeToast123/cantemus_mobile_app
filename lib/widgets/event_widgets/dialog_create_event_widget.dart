@@ -52,17 +52,16 @@ Future<void> dialogBuilderCreateEvent({
               GestureDetector(
                 onTap: () {
                   ApiService().eventApi.createEvent(
-                    date: "Something",
-                    title: eventTitle,
-                    comment: comment,
-                    image: "Image Sample",
-                    location: location,
-                    qty: qty,
-                    color: color,
-                    labels: [],
-                    tags: [],
-                  );
-
+                        date: "Something",
+                        title: eventTitle,
+                        comment: comment,
+                        image: "Image Sample",
+                        location: location,
+                        qty: qty,
+                        color: color,
+                        labels: label,
+                        tags: tags,
+                      );
                   ApiService().guestApi.addGuest(
                         uuid: "16eec125-c3da-4e53-8b22-eefe8c9018e1",
                       );
