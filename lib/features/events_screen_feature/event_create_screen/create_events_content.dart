@@ -30,6 +30,10 @@ class _CreateEventContentState extends State<CreateEventContent> {
   final TextEditingController _date = TextEditingController();
   final TextEditingController _pieces = TextEditingController();
 
+  final List<String> _valuesGuest = [];
+  final List<String> _valuesLabel = [];
+  final List<String> _valuesTags = [];
+
   @override
   void dispose() {
     _title.dispose();
@@ -94,7 +98,11 @@ class _CreateEventContentState extends State<CreateEventContent> {
                 headerText: colorHeader,
               ),
               const Gap(gapTextFieldSeparator),
-              TagFormWidget(textInput: _addGuest, header: addGuestHeaderText),
+              TagFormWidget(
+                textInput: _addGuest,
+                header: addGuestHeaderText,
+                inputValues: _valuesGuest,
+              ),
               const Gap(gapTextFieldSeparator),
               TextFieldProfileWidget(
                 isAddable: true,
@@ -103,9 +111,17 @@ class _CreateEventContentState extends State<CreateEventContent> {
                 isDatePicker: true,
               ),
               const Gap(gapTextFieldSeparator),
-              TagFormWidget(textInput: _label, header: labelItemHeader),
+              TagFormWidget(
+                textInput: _label,
+                header: labelItemHeader,
+                inputValues: _valuesLabel,
+              ),
               const Gap(gapTextFieldSeparator),
-              TagFormWidget(textInput: _tags, header: tagsItemHeader),
+              TagFormWidget(
+                textInput: _tags,
+                header: tagsItemHeader,
+                inputValues: _valuesTags,
+              ),
               const Gap(gapTextFieldSeparator),
               TextFieldProfileWidget(
                 isAddable: true,
@@ -131,13 +147,13 @@ class _CreateEventContentState extends State<CreateEventContent> {
                       context: context,
                       title: dialogCreateEventText,
                       eventTitle: _title.text,
-                      label: [],
+                      label: _valuesLabel,
                       date: _date.text,
                       comment: _comments.text,
                       location: _location.text,
                       qty: int.parse(_quantityOfBookletsToPrint.text),
                       color: int.parse(_color.text),
-                      tags: [],
+                      tags: _valuesTags,
                     ),
                   ),
                   const Gap(gapFooterProfile),
@@ -147,13 +163,13 @@ class _CreateEventContentState extends State<CreateEventContent> {
                       context: context,
                       title: dialogCreateEventText,
                       eventTitle: _title.text,
-                      label: [],
+                      label: _valuesLabel,
                       date: _date.text,
                       comment: _comments.text,
                       location: _location.text,
                       qty: int.parse(_quantityOfBookletsToPrint.text),
                       color: int.parse(_color.text),
-                      tags: [],
+                      tags: _valuesTags,
                     ),
                   ),
                 ],
