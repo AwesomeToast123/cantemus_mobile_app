@@ -1,4 +1,3 @@
-
 import 'package:cantemus_mobile/api/api_client.dart';
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:dio/dio.dart';
@@ -30,10 +29,6 @@ class EventApi {
   }) async {
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
 
-    final uri = baseUrl.replace(
-      path: '${baseUrl.path}/rpc',
-    );
-
     return await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
       "jsonrpc": 2.0,
       "method": "event.Create",
@@ -46,8 +41,8 @@ class EventApi {
             "location": location.toString(),
             "qty": qty,
             "color": color,
-            "labels": [],
-            "tags": [],
+            "labels": labels,
+            "tags": tags,
             "isActive": true,
             "isSendNotify": true,
           }
@@ -66,10 +61,6 @@ class EventApi {
 
   Future<void> eventInviteEmail(
       {required String eventId, required String users}) async {
-    final uri = baseUrl.replace(
-      path: '${baseUrl.path}/rpc',
-    );
-
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
 
     return await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
@@ -95,7 +86,6 @@ class EventApi {
     });
   }
 
-  //Future<List<EventModel>>
   Future<List<EventExtractModel>> getEventPost(
       {required int offset, required int limit}) async {
     final queryParam = <String, dynamic>{};
@@ -177,7 +167,7 @@ class EventApi {
               "comment": comment,
               "image": image,
               "location": location,
-              "qty": 3,
+              "qty": qty,
               "beginAt": date,
               "isActive": true,
               "isSendNotify": true,
