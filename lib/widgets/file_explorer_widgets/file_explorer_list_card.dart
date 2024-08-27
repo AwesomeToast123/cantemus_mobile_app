@@ -16,7 +16,6 @@ class FileExplorerListCard extends StatelessWidget {
     this.owner = "Me",
     this.isFolder = false,
     this.fileExtension = ".pdf",
-    this.eventResult,
     this.eventTitle = "wae?",
     super.key,
   });
@@ -27,7 +26,6 @@ class FileExplorerListCard extends StatelessWidget {
   final String fileExtension;
   final bool isFolder;
   final String eventTitle;
-  final Async<List<EventExtractModel>>? eventResult;
 
   @override
   Widget build(BuildContext context) {
