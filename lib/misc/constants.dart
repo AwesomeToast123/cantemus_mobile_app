@@ -597,3 +597,7 @@ const double authSuccessButtonPadding = 20;
 const double profileGuestPaddingButton = 20;
 const double fontSizeGuestSection = 20;
 const double signUpButtonGuest = 25;
+
+//file_explorer_list
+const double sizedBoxListCardHeight = 75;
+const double sizedBoxListHeight = 1000;

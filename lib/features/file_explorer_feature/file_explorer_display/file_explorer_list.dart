@@ -1,8 +1,7 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
-import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/listview_cards_widgets/item_list_card.dart';
+import 'package:cantemus_mobile/widgets/file_explorer_widgets/file_explorer_list_card.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
@@ -21,40 +20,34 @@ class FileExplorerList extends StatefulWidget {
 class _FileExplorerListState extends State<FileExplorerList> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: gold,
-      body: widget.eventResult?.when(
-        (data) {
-          return ListView.builder(
-            itemCount: 3,
-            itemBuilder: (context, index) {
-              return Column(
-                children: [
-                  const Gap(gapFavoriteCardSeparator),
-                  SizedBox(
-                    height: sizedBoxHeightToggle,
-                    width: sizedBoxWidthToggle,
-                    child: SizedBox(
-                      height: 500,
-                      child: ListItemCard(
-                        eventTitle: data[index].eventTitle,
-                        dateModified: data[index].updatedAt,
-                      ),
+    return SingleChildScrollView(
+      child: SizedBox(
+        height: sizedBoxListHeight,
+        child: widget.eventResult?.when(
+          (data) => Column(
+            children: [
+              ListView.builder(
+                shrinkWrap: true,
+                itemCount: data.length,
+                itemBuilder: (context, index) {
+                  return SizedBox(
+                    height: sizedBoxListCardHeight,
+                    child: FileExplorerListCard(
+                      eventTitle: data[index].eventTitle,
+                      dateModified: data[index].updatedAt,
                     ),
-                  ),
-                ],
-              );
-            },
-          );
-        },
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (errorMessage) {
-          WidgetsBinding.instance.addPostFrameCallback(
-              (_) => _showErrorMessageSnackbar(context, errorMessage));
-          return const Center(
-            child: Text(appIsOfflineText),
-          );
-        },
+                  );
+                },
+              ),
+            ],
+          ),
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (errorMessage) {
+            WidgetsBinding.instance.addPostFrameCallback(
+                (_) => _showErrorMessageSnackbar(context, errorMessage));
+            return const Center(child: Text(blankText));
+          },
+        ),
       ),
     );
   }

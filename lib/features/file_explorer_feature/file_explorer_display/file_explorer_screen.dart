@@ -1,12 +1,12 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
-import 'package:cantemus_mobile/features/creation_screens/create_folder_screen/create_folder_screen.dart';
+import 'package:cantemus_mobile/features/creation_feature/create_folder_screen/create_folder_screen.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_empty.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_explorer_list.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_explorer_window.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
+import 'package:cantemus_mobile/widgets/app_bar_widgets/search_bar_widget.dart';
 import 'package:cantemus_mobile/widgets/button_sort_widget/button_sort.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/floating_action_button.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +29,6 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
   TextEditingController sharedSearch = TextEditingController();
 
   List<bool> isSelect = [true, false];
-
   bool isEmpty = false;
 
   @override
@@ -62,7 +61,7 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
                   ),
                   ToggleButtons(
                     isSelected: isSelect,
-                    selectedColor: Colors.white,
+                    selectedColor: white,
                     color: brown,
                     fillColor: brown,
                     textStyle: const TextStyle(fontWeight: FontWeight.bold),
@@ -76,7 +75,7 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
                     onPressed: (int newIndex) {
                       setState(
                         () {
-                          for (int index = 0;
+                          for (int index = zeroValue;
                               index < isSelect.length;
                               index++) {
                             if (index == newIndex) {
@@ -102,11 +101,6 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
             ],
           ),
         ),
-      ),
-      floatingActionButton: const FloatingActionButtonWidget(
-        icon: FontAwesomeIcons.squarePlus,
-        function: CreateFolderScreen(),
-        innerColor: gold,
       ),
     );
   }
