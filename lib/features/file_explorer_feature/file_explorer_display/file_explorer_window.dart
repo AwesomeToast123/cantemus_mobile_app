@@ -23,27 +23,43 @@ class _FileExplorerScreenWindowState extends State<FileExplorerScreenWindow> {
 
   @override
   Widget build(BuildContext context) {
-    return GridView.builder(
-      shrinkWrap: true,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisSpacing: windowCrossAxisSpacing,
-        mainAxisSpacing: windowMainAxisSpacing,
-        crossAxisCount: windowCrossAxisCount,
-      ),
-      itemCount: 1,
-      itemBuilder: (context, index) {
-        return SizedBox(
-          height: sizedBoxWidthWindow,
-          width: sizedBoxHeightWindow,
-          child: ItemScreenWindow(
-            isFolder: data.data[index].isFolder,
-            title: data.data[index].title,
-            fileExtension: data.data[index].fileExtension,
-            modified: data.data[index].dateModified,
-            owner: data.data[index].owner,
+    return SingleChildScrollView(
+      child: widget.eventResult?.when(
+        (data) => GridView.builder(
+          itemCount: data.length,
+          shrinkWrap: true,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisSpacing: windowCrossAxisSpacing,
+            mainAxisSpacing: windowMainAxisSpacing,
+            crossAxisCount: windowCrossAxisCount,
           ),
-        );
-      },
+          itemBuilder: (context, index) {
+            return SizedBox(
+              height: sizedBoxWidthWindow,
+              width: sizedBoxHeightWindow,
+              child: ItemScreenWindow(
+                isFolder: true,
+                title: data[index].eventTitle,
+                fileExtension: "pdf",
+                modified: data[index].updatedAt,
+                owner: data[index].uuid,
+              ),
+            );
+          },
+        ),
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (errorMessage) {
+          WidgetsBinding.instance.addPostFrameCallback(
+              (_) => _showErrorMessageSnackBar(context, errorMessage));
+          return const Center(child: Text(blankText));
+        },
+      ),
+    );
+  }
+
+  void _showErrorMessageSnackBar(BuildContext context, String? errorMessage) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(errorMessage ?? blankText)),
     );
   }
 }
