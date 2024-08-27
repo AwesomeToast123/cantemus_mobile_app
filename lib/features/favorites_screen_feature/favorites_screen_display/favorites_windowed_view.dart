@@ -1,46 +1,63 @@
+import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:cantemus_mobile/data/item_card_data.dart';
+import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/widgets/favorites_tab_widget/favorites_window_mode.dart';
 import 'package:flutter/material.dart';
 
 class FavoritesScreenWindow extends StatefulWidget {
-  const FavoritesScreenWindow({super.key});
+  const FavoritesScreenWindow({
+    this.eventResult,
+    super.key,
+  });
+
+  final Async<List<EventExtractModel>>? eventResult;
 
   @override
   State<FavoritesScreenWindow> createState() => _FavoritesScreenWindowState();
 }
 
 class _FavoritesScreenWindowState extends State<FavoritesScreenWindow> {
-  final data = ItemCardData();
+  final dataSample = ItemCardData();
 
   @override
   Widget build(BuildContext context) {
-    var isPortrait = MediaQuery.of(context).orientation == Orientation.portrait;
-
-    return GridView.builder(
-      shrinkWrap: true,
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        mainAxisSpacing:
-            isPortrait ? windowMainAxisSpacing : windowMainAxisSpacingLandscape,
-        crossAxisCount:
-            isPortrait ? windowCrossAxisCount : windowCrossAxisCountLandscape,
-      ),
-      itemCount: data.data.length,
-      itemBuilder: (context, index) {
-        return SizedBox(
-          height:
-              isPortrait ? sizedBoxWidthWindow : sizedBoxContainerWidthPortrait,
-          width:
-              isPortrait ? sizedBoxHeightWindow : sizedBoxStackHeightLandscape,
-          child: FavoritesWindowMode(
-            isFolder: data.data[index].isFolder,
-            title: data.data[index].title,
-            fileExtension: data.data[index].fileExtension,
-            modified: data.data[index].dateModified,
-            owner: data.data[index].owner,
+    return SingleChildScrollView(
+      child: widget.eventResult?.when(
+        (data) => GridView.builder(
+          shrinkWrap: true,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            mainAxisSpacing: windowMainAxisSpacing,
+            crossAxisCount: windowCrossAxisCount,
           ),
-        );
-      },
+          itemCount: data.length,
+          itemBuilder: (context, index) {
+            return SizedBox(
+              height: sizedBoxContainerWidthPortrait,
+              width: sizedBoxHeightWindow,
+              child: FavoritesWindowMode(
+                isFolder: dataSample.data[index].isFolder,
+                title: data[index].eventTitle,
+                fileExtension: dataSample.data[index].fileExtension,
+                modified: data[index].createAt,
+                owner: data[index].uuid,
+              ),
+            );
+          },
+        ),
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (errorMessage) {
+          WidgetsBinding.instance.addPostFrameCallback(
+              (_) => _showErrorMessageSnackBar(context, errorMessage));
+          return const Center(child: Text(blankText));
+        },
+      ),
+    );
+  }
+
+  void _showErrorMessageSnackBar(BuildContext context, String? errorMessage) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(errorMessage ?? blankText)),
     );
   }
 }

@@ -1,13 +1,16 @@
+import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
-import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/favorites_tab_widget/favorites_item_card.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 
 class FavoritesViewList extends StatefulWidget {
   const FavoritesViewList({
+    this.eventResult,
     super.key,
   });
+
+  final Async<List<EventExtractModel>>? eventResult;
 
   @override
   State<FavoritesViewList> createState() => _FavoritesViewListState();
@@ -18,26 +21,42 @@ class _FavoritesViewListState extends State<FavoritesViewList> {
 
   @override
   Widget build(BuildContext context) {
-    var isPortrait = MediaQuery.of(context).orientation == Orientation.portrait;
-
-    return Scaffold(
-      backgroundColor: gold,
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            const Gap(gapFavoriteCardSeparator),
-            SizedBox(
-              height: isPortrait
-                  ? sizedBoxHeightToggle
-                  : sizedBoxHeightLandscapeToggle,
-              width: isPortrait
-                  ? sizedBoxWidthToggle
-                  : sizedBoxWidthLandscapeToggle,
-              child: const FavoritesItemCard(),
-            ),
-          ],
+    return SingleChildScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      child: SizedBox(
+        height: sizedBoxListHeight,
+        child: widget.eventResult?.when(
+          (data) => Column(
+            children: [
+              ListView.builder(
+                shrinkWrap: true,
+                itemCount: data.length,
+                itemBuilder: (context, index) {
+                  return SizedBox(
+                    height: sizedBoxListCardHeight,
+                    child: FavoritesItemCard(
+                      title: data[index].eventTitle,
+                      dateModified: data[index].createAt,
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (errorMessage) {
+            WidgetsBinding.instance.addPostFrameCallback(
+                (_) => _showErrorMessageSnackBar(context, errorMessage));
+            return const Center(child: Text(blankText));
+          },
         ),
       ),
+    );
+  }
+
+  void _showErrorMessageSnackBar(BuildContext context, String? errorMessage) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(errorMessage ?? blankText)),
     );
   }
 }

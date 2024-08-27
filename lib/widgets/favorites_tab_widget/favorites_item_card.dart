@@ -1,4 +1,3 @@
-import 'package:cantemus_mobile/data/item_card_data.dart';
 import 'package:cantemus_mobile/features/folder_content_screen/folder_content_display/folder_content_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
@@ -29,132 +28,115 @@ class FavoritesItemCard extends StatefulWidget {
 }
 
 class _FavoritesItemCardState extends State<FavoritesItemCard> {
-  final data = ItemCardData();
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: gold,
       body: Column(
         children: [
-          Expanded(
-            child: ListView.builder(
-              shrinkWrap: true,
-              itemCount: data.data.length,
-              itemBuilder: (BuildContext context, int index) {
-                return Column(
-                  children: [
-                    const Gap(gapFavoriteCardSeparator),
-                    GestureDetector(
-                      onTap: () => Navigator.push(
-                        context,
-                        data.data[index].isFolder
-                            ? MaterialPageRoute(
-                                builder: (context) => FolderContentScreen(
-                                  title: data.data[index].title,
-                                ),
-                              )
-                            : MaterialPageRoute(
-                                builder: (context) => Container(),
-                              ),
+          const Gap(gapFavoriteCardSeparator),
+          GestureDetector(
+            onTap: () => Navigator.push(
+              context,
+              widget.isFolder
+                  ? MaterialPageRoute(
+                      builder: (context) => FolderContentScreen(
+                        title: widget.title,
                       ),
-                      child: Container(
-                        height: containerHeight,
-                        decoration: const BoxDecoration(
-                          color: white,
-                          borderRadius: BorderRadius.all(
-                            Radius.circular(radiusOfCard),
+                    )
+                  : MaterialPageRoute(builder: (context) => Container()),
+            ),
+            child: Container(
+              height: containerHeight,
+              decoration: const BoxDecoration(
+                color: white,
+                borderRadius: BorderRadius.all(
+                  Radius.circular(radiusOfCard),
+                ),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      const Gap(gapFavoriteCardSeparator),
+                      widget.isFolder
+                          ? const Icon(
+                              FontAwesomeIcons.solidFolder,
+                              size: iconSizeItemCard,
+                              color: brown,
+                            )
+                          : fileTypeIcon(
+                              mark: widget.fileExtension,
+                              size: iconSizeItemCard),
+                      const Gap(gapFavoriteCardSeparator),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            width: sizedBoxWidth,
+                            child: Text(
+                              widget.title,
+                              style: const TextStyle(
+                                fontSize: eventNameFont,
+                                color: brown,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           ),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                const Gap(gapFavoriteCardSeparator),
-                                data.data[index].isFolder
-                                    ? const Icon(
-                                        FontAwesomeIcons.solidFolder,
-                                        size: iconSizeItemCard,
-                                        color: brown,
-                                      )
-                                    : fileTypeIcon(
-                                        mark: data.data[index].fileExtension,
-                                        size: iconSizeItemCard),
-                                const Gap(gapFavoriteCardSeparator),
-                                Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                          Row(
+                            children: [
+                              const Icon(
+                                FontAwesomeIcons.solidStar,
+                                color: brown,
+                                size: iconSizeModified,
+                              ),
+                              const Icon(
+                                FontAwesomeIcons.solidUser,
+                                color: brown,
+                                size: iconSizeModified,
+                              ),
+                              const Gap(gapModifiedSeparatorIcon),
+                              RichText(
+                                text: TextSpan(
+                                  style: const TextStyle(
+                                    fontSize: eventNameFont,
+                                    color: brown,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                  text: modifiedText,
                                   children: [
-                                    SizedBox(
-                                      width: sizedBoxWidth,
-                                      child: Text(
-                                        data.data[index].title,
-                                        style: const TextStyle(
-                                          fontSize: eventNameFont,
-                                          color: brown,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ),
-                                    Row(
-                                      children: [
-                                        const Icon(
-                                          FontAwesomeIcons.solidStar,
-                                          color: brown,
-                                          size: iconSizeModified,
-                                        ),
-                                        const Icon(
-                                          FontAwesomeIcons.solidUser,
-                                          color: brown,
-                                          size: iconSizeModified,
-                                        ),
-                                        const Gap(gapModifiedSeparatorIcon),
-                                        RichText(
-                                          text: TextSpan(
-                                            style: const TextStyle(
-                                              fontSize: eventNameFont,
-                                              color: brown,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                            text: modifiedText,
-                                            children: [
-                                              TextSpan(
-                                                text: data
-                                                    .data[index].dateModified,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
+                                    TextSpan(
+                                      text: widget.dateModified,
                                     ),
                                   ],
                                 ),
-                              ],
-                            ),
-                            const Gap(gapItemListCardSeparator),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              children: [
-                                IconButton(
-                                  onPressed: () => dialogBuilder(
-                                      context, upcomingEventNamePlaceHolder),
-                                  icon: const Icon(
-                                    FontAwesomeIcons.ellipsisVertical,
-                                    color: brown,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const Gap(gapItemListCardSeparator),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      IconButton(
+                        onPressed: () => dialogBuilder(
+                            context, upcomingEventNamePlaceHolder),
+                        icon: const Icon(
+                          FontAwesomeIcons.ellipsisVertical,
+                          color: brown,
                         ),
                       ),
-                    ),
-                  ],
-                );
-              },
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ],
