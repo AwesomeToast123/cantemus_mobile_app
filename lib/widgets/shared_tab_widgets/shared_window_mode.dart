@@ -15,7 +15,7 @@ class SharedWindowMode extends StatelessWidget {
     this.modified = placeHolderDate,
     this.isFolder = true,
     this.fileExtension = ".pdf",
-    required this.isPortrait,
+    this.isPortrait = true,
     super.key,
   });
 

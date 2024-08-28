@@ -1,24 +1,31 @@
-import 'package:cantemus_mobile/features/creation_screens/create_folder_screen/create_folder_screen.dart';
+import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/features/creation_feature/create_folder_screen/create_folder_screen.dart';
 import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_display/shared_empty.dart';
 import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_display/shared_screen_list_view.dart';
 import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_display/shared_screen_windowed_view.dart';
+import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
+import 'package:cantemus_mobile/widgets/app_bar_widgets/search_bar_widget.dart';
 import 'package:cantemus_mobile/widgets/button_sort_widget/button_sort.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/floating_action_button.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 
-class SharedScreenPortrait extends StatefulWidget {
-  const SharedScreenPortrait({super.key});
+class SharedScreen extends StatefulWidget {
+  const SharedScreen({
+    this.eventResult,
+    super.key,
+  });
+
+  final Async<List<EventExtractModel>>? eventResult;
 
   @override
-  State<SharedScreenPortrait> createState() => _SharedScreenPortraitState();
+  State<SharedScreen> createState() => _SharedScreenState();
 }
 
-class _SharedScreenPortraitState extends State<SharedScreenPortrait> {
+class _SharedScreenState extends State<SharedScreen> {
   TextEditingController sharedSearch = TextEditingController();
 
   @override
@@ -30,13 +37,13 @@ class _SharedScreenPortraitState extends State<SharedScreenPortrait> {
   List<bool> isSelected = [true, false];
   bool isEmpty = false;
 
-  final screens = [
-    const SharedScreenList(),
-    const SharedScreenWindowed(),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final screens = [
+      SharedScreenList(eventResult: widget.eventResult),
+      SharedScreenWindowed(eventResult: widget.eventResult),
+    ];
+
     return Scaffold(
       backgroundColor: gold,
       body: SingleChildScrollView(
@@ -73,8 +80,8 @@ class _SharedScreenPortraitState extends State<SharedScreenPortrait> {
                     ],
                     onPressed: (int newIndex) {
                       setState(
-                            () {
-                          for (int index = 0;
+                        () {
+                          for (int index = zeroValue;
                               index < isSelected.length;
                               index++) {
                             if (index == newIndex) {

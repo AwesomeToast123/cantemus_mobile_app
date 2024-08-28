@@ -1,49 +1,59 @@
-import 'package:cantemus_mobile/data/item_card_data.dart';
+import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/widgets/shared_tab_widgets/shared_window_mode.dart';
 import 'package:flutter/material.dart';
 
 class SharedScreenWindowed extends StatefulWidget {
-  const SharedScreenWindowed({super.key});
+  const SharedScreenWindowed({
+    this.eventResult,
+    super.key,
+  });
+
+  final Async<List<EventExtractModel>>? eventResult;
 
   @override
   State<SharedScreenWindowed> createState() => _SharedScreenWindowedState();
 }
 
 class _SharedScreenWindowedState extends State<SharedScreenWindowed> {
-  final data = ItemCardData();
 
   @override
   Widget build(BuildContext context) {
-    var isPortrait = MediaQuery.of(context).orientation == Orientation.portrait;
-
-    return GridView.builder(
-      shrinkWrap: true,
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisSpacing: windowCrossAxisSpacing,
-        //childAspectRatio: (childAspectRatioWidth / childAspectRatioHeight),
-        mainAxisSpacing:
-            isPortrait ? windowMainAxisSpacing : windowMainAxisSpacingLandscape,
-        crossAxisCount:
-            isPortrait ? windowCrossAxisCount : windowCrossAxisCountLandscape,
-      ),
-      itemCount: data.data.length,
-      itemBuilder: (context, index) {
-        return SizedBox(
-          height:
-              isPortrait ? sizedBoxWidthWindow : sizedBoxContainerWidthPortrait,
-          width:
-              isPortrait ? sizedBoxHeightWindow : sizedBoxStackHeightLandscape,
-          child: SharedWindowMode(
-            isFolder: data.data[index].isFolder,
-            title: data.data[index].title,
-            fileExtension: data.data[index].fileExtension,
-            modified: data.data[index].dateModified,
-            owner: data.data[index].owner,
-            isPortrait: isPortrait,
+    return SingleChildScrollView(
+      child: widget.eventResult?.when(
+        (data) => GridView.builder(
+          shrinkWrap: true,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisSpacing: windowCrossAxisSpacing,
+            mainAxisSpacing: windowMainAxisSpacing,
+            crossAxisCount: windowCrossAxisCount,
           ),
-        );
-      },
+          itemCount: data.length,
+          itemBuilder: (context, index) {
+            return SizedBox(
+              height: sizedBoxWidthWindow,
+              width: sizedBoxHeightWindow,
+              child: SharedWindowMode(
+                title: data[index].eventTitle,
+                modified: data[index].createAt,
+              ),
+            );
+          },
+        ),
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (errorMessage) {
+          WidgetsBinding.instance.addPostFrameCallback(
+              (_) => _showErrorMessageSnackBar(context, errorMessage));
+          return const Center(child: Text(blankText));
+        },
+      ),
+    );
+  }
+
+  void _showErrorMessageSnackBar(BuildContext context, String? errorMessage) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(errorMessage ?? blankText)),
     );
   }
 }
