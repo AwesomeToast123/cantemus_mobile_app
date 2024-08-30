@@ -28,7 +28,6 @@ class SharedItemCard extends StatefulWidget {
 }
 
 class _SharedItemCardState extends State<SharedItemCard> {
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,13 +40,10 @@ class _SharedItemCardState extends State<SharedItemCard> {
               context,
               widget.isFolder
                   ? MaterialPageRoute(
-                      builder: (context) => FolderContentScreen(
-                        title: widget.title,
-                      ),
+                      builder: (context) =>
+                          FolderContentScreen(title: widget.title),
                     )
-                  : MaterialPageRoute(
-                      builder: (context) => Container(),
-                    ),
+                  : MaterialPageRoute(builder: (context) => Container()),
             ),
             child: Container(
               height: containerHeight,
@@ -143,8 +139,13 @@ class _SharedItemCardState extends State<SharedItemCard> {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       IconButton(
-                        onPressed: () => dialogBuilder(
-                            context, upcomingEventNamePlaceHolder),
+                        onPressed: () {
+                          showDialog(
+                            context: context,
+                            builder: (context) => const DialogShareWidget(
+                                title: upcomingEventNamePlaceHolder),
+                          );
+                        },
                         icon: const Icon(
                           FontAwesomeIcons.ellipsisVertical,
                           color: brown,

@@ -356,6 +356,7 @@ const double dropDownIconSize = 14;
 const int dropDownElevation = 1;
 const double fontSizeDropDown = 15;
 const double borderSideWidth = 1;
+const double textHeightDialog = 2;
 
 //Image Picker
 const double radiusSize = 100;

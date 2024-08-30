@@ -101,10 +101,13 @@ class ItemScreenWindowFolder extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    onPressed: () => dialogBuilder(
-                      context,
-                      upcomingEventNamePlaceHolder,
-                    ),
+                    onPressed: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) => const DialogShareWidget(
+                            title: upcomingEventNamePlaceHolder),
+                      );
+                    },
                     icon: const Icon(
                       FontAwesomeIcons.ellipsisVertical,
                       color: brown,

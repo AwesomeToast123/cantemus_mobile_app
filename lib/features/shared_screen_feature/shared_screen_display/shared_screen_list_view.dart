@@ -27,18 +27,19 @@ class _SharedScreenListState extends State<SharedScreenList> {
           (data) => Column(
             children: [
               ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: data.length,
-                  itemBuilder: (context, index) {
-                    return SizedBox(
-                      height: sizedBoxListCardHeight,
-                      child: SharedItemCard(
-                        title: data[index].eventTitle,
-                        dateModified: data[index].createAt,
-                        owner: data[index].uuid,
-                      ),
-                    );
-                  }),
+                shrinkWrap: true,
+                itemCount: data.length,
+                itemBuilder: (context, index) {
+                  return SizedBox(
+                    height: sizedBoxListCardHeight,
+                    child: SharedItemCard(
+                      title: data[index].eventTitle,
+                      dateModified: data[index].createAt,
+                      owner: data[index].uuid,
+                    ),
+                  );
+                },
+              ),
             ],
           ),
           loading: () => const Center(child: CircularProgressIndicator()),

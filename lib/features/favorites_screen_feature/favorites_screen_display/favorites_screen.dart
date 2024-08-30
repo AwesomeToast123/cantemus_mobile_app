@@ -27,7 +27,6 @@ class FavoritesScreen extends StatefulWidget {
 
 class _FavoritesScreenState extends State<FavoritesScreen> {
   TextEditingController sharedSearch = TextEditingController();
-
   @override
   void dispose() {
     sharedSearch.dispose();

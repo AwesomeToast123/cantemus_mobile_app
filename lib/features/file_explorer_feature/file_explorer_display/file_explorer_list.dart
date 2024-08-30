@@ -32,15 +32,15 @@ class _FileExplorerListState extends State<FileExplorerList> {
                 itemBuilder: (context, index) {
                   return SizedBox(
                     height: sizedBoxListCardHeight,
-                        child: FileExplorerListCard(
-                          eventTitle: data[index].eventTitle,
-                          dateModified: data[index].updatedAt,
-                        ),
-                      );
-                    },
-                  ),
-                ],
+                    child: FileExplorerListCard(
+                      eventTitle: data[index].eventTitle,
+                      dateModified: data[index].createAt,
+                    ),
+                  );
+                },
               ),
+            ],
+          ),
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (errorMessage) {
             WidgetsBinding.instance.addPostFrameCallback(

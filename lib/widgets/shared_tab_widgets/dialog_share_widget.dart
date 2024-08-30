@@ -4,26 +4,34 @@ import 'package:cantemus_mobile/widgets/share_dialog_widget/share_dialog_widget.
 import 'package:cantemus_mobile/widgets/share_dialog_widget/sub_widgets/dialog_footer.dart';
 import 'package:flutter/material.dart';
 
-Future<void> dialogBuilder(BuildContext context, String title) {
-  return showDialog<void>(
-    context: context,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        backgroundColor: white,
-        surfaceTintColor: Colors.transparent,
-        title: Text(
-          '$shareDialogString' '$title',
-          style: const TextStyle(
-            color: brown,
-            fontWeight: FontWeight.w500,
-            height: 2,
-          ),
+class DialogShareWidget extends StatelessWidget {
+  const DialogShareWidget({
+    required this.title,
+    super.key,
+  });
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: white,
+      surfaceTintColor: Colors.transparent,
+      title: Text(
+        '$shareDialogString' '$title',
+        style: const TextStyle(
+          color: brown,
+          fontWeight: FontWeight.w500,
+          height: textHeightDialog,
         ),
-        content: const ScreenBodyDialogWidget(),
-        actions: const <Widget>[
-          DialogFooter(),
-        ],
-      );
-    },
-  );
+      ),
+      content: const ScreenBodyDialogWidget(),
+      actions: const <Widget>[
+        DialogFooter(
+          eventId: "",
+          users: "",
+        ),
+      ],
+    );
+  }
 }
