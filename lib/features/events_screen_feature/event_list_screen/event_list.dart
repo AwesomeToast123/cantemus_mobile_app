@@ -18,12 +18,12 @@ class EventList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: EventsScreen(eventResult: eventResult),
       floatingActionButton: const FloatingActionButtonWidget(
         icon: FontAwesomeIcons.squarePlus,
         function: CreateEventsBody(),
         innerColor: gold,
       ),
+      body: EventsScreen(eventResult: eventResult),
     );
   }
 }

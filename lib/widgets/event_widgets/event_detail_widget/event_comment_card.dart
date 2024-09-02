@@ -19,7 +19,7 @@ class EventCommentCard extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        EventHeaderCard(title: comment),
+        const EventHeaderCard(title: commentText),
         Container(
           padding: const EdgeInsets.all(paddingCommentCard),
           height: commentHeight,

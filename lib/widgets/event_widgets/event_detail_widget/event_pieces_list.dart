@@ -69,8 +69,8 @@ class EventPieces extends StatelessWidget {
                       ],
                     ),
                     IconButton(
-                      onPressed: () =>
-                          dialogBuilder(context, upcomingEventNamePlaceHolder),
+                      onPressed: () => const DialogShareWidget(
+                          title: upcomingEventNamePlaceHolder),
                       icon: const Icon(
                         FontAwesomeIcons.ellipsisVertical,
                         color: brown,
