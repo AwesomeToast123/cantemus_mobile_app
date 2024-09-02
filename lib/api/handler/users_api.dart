@@ -47,7 +47,6 @@ class UsersApi {
     required String birthDate,
     required String comments,
     required String address,
-    required int id,
   }) async {
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
 

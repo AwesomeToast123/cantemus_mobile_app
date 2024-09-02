@@ -1,4 +1,4 @@
-import 'package:cantemus_mobile/features/creation_screens/create_folder_screen/create_folder_screen.dart';
+import 'package:cantemus_mobile/features/creation_feature/create_folder_screen/create_folder_screen.dart';
 import 'package:cantemus_mobile/features/events_screen_feature/event_list_screen/events_list_screen.dart';
 import 'package:cantemus_mobile/features/favorites_screen_feature/favorite_screen_connector.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_explorer_screen.dart';
@@ -6,10 +6,10 @@ import 'package:cantemus_mobile/features/folder_content_screen/folder_content_di
 import 'package:cantemus_mobile/features/folder_content_screen/folder_content_display/folder_list_view.dart';
 import 'package:cantemus_mobile/features/folder_content_screen/folder_content_display/folder_window_view.dart';
 import 'package:cantemus_mobile/features/home_screen/home_screen_content.dart';
-import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_display/shared_screen_portrait.dart';
+import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_display/shared_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/bottom_nav_widgets/search_bar_widget.dart';
+import 'package:cantemus_mobile/widgets/app_bar_widgets/search_bar_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/appbar_widget.dart';
 import 'package:cantemus_mobile/widgets/button_sort_widget/button_sort.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/floating_action_button.dart';
@@ -36,7 +36,7 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
 
   final screens = [
     const HomeScreenContent(),
-    const SharedScreenPortrait(),
+    const SharedScreen(),
     const FavoriteScreenConnector(),
     const EventsScreen(),
     const FileExplorerScreen(),
@@ -106,7 +106,9 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
                   onPressed: (int newIndex) {
                     setState(
                       () {
-                        for (int index = 0; index < isSelect.length; index++) {
+                        for (int index = selectIndexValue;
+                            index < isSelect.length;
+                            index++) {
                           if (index == newIndex) {
                             isSelect[index] = true;
                           } else {

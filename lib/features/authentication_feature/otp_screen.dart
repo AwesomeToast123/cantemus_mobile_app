@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/authentication_widgets/auth_button.dart';
+import 'package:cantemus_mobile/widgets/authentication_widgets/sub_widget/auth_button.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/otp_form_widget.dart';
 
 class OtpScreen extends StatefulWidget {

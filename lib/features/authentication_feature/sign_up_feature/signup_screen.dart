@@ -1,14 +1,14 @@
 import 'package:cantemus_mobile/api/models/events/event_model.dart';
 import 'package:cantemus_mobile/features/authentication_feature/sign_in_feature/signin_screen.dart';
 import 'package:cantemus_mobile/misc/async.dart';
-import 'package:cantemus_mobile/widgets/authentication_widgets/confirm_profile_screen.dart';
+import 'package:cantemus_mobile/widgets/authentication_widgets/confirm_profile_widgets/confirm_authentication_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/authentication_widgets/auth_button.dart';
-import 'package:cantemus_mobile/widgets/authentication_widgets/text_field_auth_widget.dart';
+import 'package:cantemus_mobile/widgets/authentication_widgets/sub_widget/auth_button.dart';
+import 'package:cantemus_mobile/widgets/authentication_widgets/sub_widget/text_field_auth_widget.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({

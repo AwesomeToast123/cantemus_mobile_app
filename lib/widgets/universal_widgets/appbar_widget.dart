@@ -2,7 +2,7 @@ import 'package:cantemus_mobile/features/chat_room_screens/chat_room_list/chat_r
 import 'package:cantemus_mobile/features/profile_feature/profile_screen_connector.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/authentication_widgets/log_out_dialog_confirmation.dart';
+import 'package:cantemus_mobile/widgets/app_bar_widgets/log_out_dialog_confirmation.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
