@@ -121,6 +121,8 @@ const favoritesEmptyText = "Favorites tab is empty";
 const favoritesEmptyTextSuggestion = "Add a star to a file to populate the tab";
 const incorrectEmailAndPassword = "Incorrect email or password";
 const appIsOfflineText = "App is offline";
+const unableToConnectToTheInternetText =  "Unable to connect to the internet";
+const appIsOfflineRecommendations = "Please connect to the internet to view its content";
 const blankText = "";
 const placeHolderLorem =
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras et enim pellentesque mauris blandit mattis. Nulla a enim et nisl tincidunt aliquet eu sit amet libero. Proin id bibendum risus. Pellentesque euismod odio nec efficitur fringilla. Vivamus mollis ante nibh, ac auctor mauris";
@@ -322,6 +324,10 @@ const double gapAuthSuccessHeader = 20;
 const double gapAuthSuccessButton = 200;
 const double gapProfileGuestHeader = 20;
 const double gapProfileGuestButton = 200;
+const double gapOfflineAuthentication = 200;
+const double gapOfflineHeader = 10;
+
+
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -602,3 +608,12 @@ const double signUpButtonGuest = 25;
 //file_explorer_list
 const double sizedBoxListCardHeight = 75;
 const double sizedBoxListHeight = 1000;
+
+//offline_notification_widget
+const double offlineIconSize = 110;
+
+//screen_body_portrait
+const int itemCountScreenBody = 1;
+const double paddingOfflineScreen = 20;
+const double paddingOfflineSecondText = 10;
+const double paddingOfflineFirstText = 25;

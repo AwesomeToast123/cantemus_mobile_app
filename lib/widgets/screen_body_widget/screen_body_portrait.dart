@@ -63,10 +63,9 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
       body: widget.eventResult.when(
         (data) {
           return ListView.builder(
-            itemCount: data.length,
+            itemCount: itemCountScreenBody,
             itemBuilder: (context, index) {
               final eventDetail = data[index];
-
               final screens = [
                 HomeScreenContent(
                   extractModel: eventDetail,
