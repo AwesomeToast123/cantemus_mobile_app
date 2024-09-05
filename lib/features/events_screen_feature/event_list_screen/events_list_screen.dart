@@ -30,7 +30,7 @@ class _EventsScreenState extends State<EventsScreen> {
       body: widget.eventResult?.when(
         (data) {
           return ListView.builder(
-            itemCount: data.length,
+            itemCount: itemCountPlaceHolderValue,
             itemBuilder: (context, index) {
               return Stack(
                 children: [
@@ -57,15 +57,6 @@ class _EventsScreenState extends State<EventsScreen> {
                       ),
                     ),
                   ),
-                  const Positioned(
-                    right: rightPositionEventList,
-                    top: topPositionEventList,
-                    child: FloatingActionButtonWidget(
-                      icon: FontAwesomeIcons.squarePlus,
-                      function: CreateEventsBody(),
-                      innerColor: gold,
-                    ),
-                  ),
                 ],
               );
             },
@@ -74,16 +65,16 @@ class _EventsScreenState extends State<EventsScreen> {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (errorMessage) {
           WidgetsBinding.instance.addPostFrameCallback(
-              (_) => _showErrorMessageSnackbar(context, errorMessage));
-          return const Center(child: Text(""));
+                  (_) => _showErrorMessageSnackBar(context, errorMessage));
+          return const Center(child: Text(blankText));
         },
       ),
     );
   }
 
-  void _showErrorMessageSnackbar(BuildContext context, String? errorMessage) {
+  void _showErrorMessageSnackBar(BuildContext context, String? errorMessage) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(errorMessage ?? "")),
+      SnackBar(content: Text(errorMessage ?? blankText)),
     );
   }
 }
