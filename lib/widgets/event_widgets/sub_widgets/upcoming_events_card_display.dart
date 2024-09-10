@@ -52,7 +52,7 @@ class _UpcomingEventsCardDisplayState extends State<UpcomingEventsCardDisplay> {
                   guest: widget.eventGuest ?? placeHolderGuest,
                   pieces: widget.eventPieces ?? placeHolderPieces,
                   image: widget.eventImage ?? imagePlaceHolder,
-                  eventId: widget.eventId ?? "",
+                  eventId: widget.eventId ?? blankText,
                   id: "1",
                 ),
               ),

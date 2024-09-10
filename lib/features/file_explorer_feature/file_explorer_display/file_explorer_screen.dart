@@ -102,6 +102,11 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
           ),
         ),
       ),
+      floatingActionButton: const FloatingActionButtonWidget(
+        icon: FontAwesomeIcons.squarePlus,
+        function: CreateFolderScreen(),
+        innerColor: gold,
+      ),
     );
   }
 }
