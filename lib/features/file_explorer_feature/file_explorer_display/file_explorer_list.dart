@@ -24,22 +24,18 @@ class _FileExplorerListState extends State<FileExplorerList> {
       child: SizedBox(
         height: sizedBoxListHeight,
         child: widget.eventResult?.when(
-          (data) => Column(
-            children: [
-              ListView.builder(
-                shrinkWrap: true,
-                itemCount: data.length,
-                itemBuilder: (context, index) {
-                  return SizedBox(
-                    height: sizedBoxListCardHeight,
-                    child: FileExplorerListCard(
-                      eventTitle: data[index].eventTitle,
-                      dateModified: data[index].createAt,
-                    ),
-                  );
-                },
-              ),
-            ],
+          (data) => ListView.builder(
+            shrinkWrap: true,
+            itemCount: data.length,
+            itemBuilder: (context, index) {
+              return SizedBox(
+                height: sizedBoxListCardHeight,
+                child: FileExplorerListCard(
+                  eventTitle: data[index].eventTitle,
+                  dateModified: data[index].createAt,
+                ),
+              );
+            },
           ),
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (errorMessage) {

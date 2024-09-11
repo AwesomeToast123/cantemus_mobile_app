@@ -46,10 +46,6 @@ class ProfileScreenBody extends StatelessWidget {
               size: iconSizeAppBar,
             ),
           ),
-          Padding(
-            padding: EdgeInsets.only(right: paddingValueSeperate),
-            child: CircleAvatar(backgroundColor: brown),
-          ),
         ],
       ),
       body: isGuest ? const ProfileScreenContent() : const ProfileGuestScreen(),

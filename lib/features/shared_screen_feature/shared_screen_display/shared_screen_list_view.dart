@@ -24,23 +24,19 @@ class _SharedScreenListState extends State<SharedScreenList> {
       child: SizedBox(
         height: sizedBoxListHeight,
         child: widget.eventResult?.when(
-          (data) => Column(
-            children: [
-              ListView.builder(
-                shrinkWrap: true,
-                itemCount: data.length,
-                itemBuilder: (context, index) {
-                  return SizedBox(
-                    height: sizedBoxListCardHeight,
-                    child: SharedItemCard(
-                      title: data[index].eventTitle,
-                      dateModified: data[index].createAt,
-                      owner: data[index].uuid,
-                    ),
-                  );
-                },
-              ),
-            ],
+          (data) => ListView.builder(
+            shrinkWrap: true,
+            itemCount: data.length,
+            itemBuilder: (context, index) {
+              return SizedBox(
+                height: sizedBoxListCardHeight,
+                child: SharedItemCard(
+                  title: data[index].eventTitle,
+                  dateModified: data[index].createAt,
+                  owner: data[index].uuid,
+                ),
+              );
+            },
           ),
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (errorMessage) {
@@ -52,7 +48,6 @@ class _SharedScreenListState extends State<SharedScreenList> {
       ),
     );
   }
-
   void _showErrorMessageSnackBar(BuildContext context, String? errorMessage) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(errorMessage ?? blankText)),
