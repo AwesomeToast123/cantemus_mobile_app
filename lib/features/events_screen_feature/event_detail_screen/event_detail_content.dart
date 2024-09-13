@@ -33,44 +33,46 @@ class EventDetailContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(color: gold),
-      padding: const EdgeInsets.all(paddingHomeScreen),
-      child: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        child: Column(
-          children: [
-            EventDetailHeader(
-              description: description,
-              image: image,
-              title: title,
-              id: id,
-              eventId: eventId,
-            ),
-            const Gap(gapBetweenHomeScreenWidget),
-            SizedBox(
-              height: eventPieceHeightSizedBox,
-              width: eventGuestWidthSizedBox,
-              child: EventPieces(
-                title: title,
+    return Material(
+      child: Container(
+        decoration: const BoxDecoration(color: gold),
+        padding: const EdgeInsets.all(paddingHomeScreen),
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: Column(
+            children: [
+              EventDetailHeader(
                 description: description,
                 image: image,
-              ),
-            ),
-            const Gap(gapBetweenHomeScreenWidget),
-            EventCommentCard(comment: comment, headerTitle: commentText),
-            const Gap(gapBetweenHomeScreenWidget),
-            SizedBox(
-              height: eventGuestHeightSizedBox,
-              width: eventGuestWidthSizedBox,
-              child: EventGuestList(
                 title: title,
-                headerTitle: guestListText,
-                description: description,
-                image: image,
+                id: id,
+                eventId: eventId,
               ),
-            ),
-          ],
+              const Gap(gapBetweenHomeScreenWidget),
+              SizedBox(
+                height: eventPieceHeightSizedBox,
+                width: eventGuestWidthSizedBox,
+                child: EventPieces(
+                  title: title,
+                  description: description,
+                  image: image,
+                ),
+              ),
+              const Gap(gapBetweenHomeScreenWidget),
+              EventCommentCard(comment: comment, headerTitle: commentText),
+              const Gap(gapBetweenHomeScreenWidget),
+              SizedBox(
+                height: eventGuestHeightSizedBox,
+                width: eventGuestWidthSizedBox,
+                child: EventGuestList(
+                  title: title,
+                  headerTitle: guestListText,
+                  description: description,
+                  image: image,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
