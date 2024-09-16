@@ -26,7 +26,7 @@ class ApiClient {
         InterceptorsWrapper(
           onRequest: (options, handler) async {
             sharedPreferences = await SharedPreferences.getInstance();
-            var jwtToken = sharedPreferences?.getString('jwt');
+            var jwtToken = sharedPreferences!.getString('jwt');
             var rtfToken = sharedPreferences!.get('rft');
 
             options.headers["content-type"] = "application/json; charset=utf-8";
@@ -66,6 +66,7 @@ class ApiClient {
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
     var jwtToken = sharedPreferences?.getString('jwt');
     var rtfToken = sharedPreferences!.getString('rft');
+    var uuid = sharedPreferences!.getString('uuid');
 
     final response = await dio.postUri(refreshUri,
         options: Options(headers: {
@@ -76,7 +77,9 @@ class ApiClient {
         data: {
           "jsonrpc": "2.0",
           "method": "auth.Refresh",
-          "params": [{}],
+          "params": [
+            {"uuid": uuid.toString()}
+          ],
           "id": idIncrement,
         });
     return response.data["result"]["jwt"];
