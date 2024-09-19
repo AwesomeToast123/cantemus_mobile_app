@@ -5,13 +5,20 @@ import 'package:cantemus_mobile/state/app_state.dart';
 import 'package:flutter/cupertino.dart';
 
 class SignInConnector extends StatelessWidget {
-  const SignInConnector({super.key});
+  const SignInConnector({
+    this.isConnected,
+    super.key,
+  });
+
+  final bool? isConnected;
 
   @override
   Widget build(BuildContext context) {
     return StoreConnector<AppState, SignInBodyVm>(
       vm: () => SignInVmFactory(),
-      builder: (context, vm) => SignInScreen(),
+      builder: (context, vm) => SignInScreen(
+        isConnected: isConnected,
+      ),
     );
   }
 }

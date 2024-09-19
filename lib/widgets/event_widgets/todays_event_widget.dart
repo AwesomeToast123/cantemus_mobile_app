@@ -126,8 +126,8 @@ class TodaysEventWidget extends StatelessWidget {
                   ),
                 ),
               ],
-      ),
-    )
+            ),
+          )
         : const TodaysEventEmptyWidget();
   }
 }

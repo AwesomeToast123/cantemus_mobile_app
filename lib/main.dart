@@ -17,6 +17,7 @@ void main() {
     initialState: AppState(),
     actionObservers: kReleaseMode ? null : [ConsoleActionObserver<AppState>()],
   );
+
   runApp(
     StoreProvider(
       store: store,
@@ -35,8 +36,10 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   List<ConnectivityResult> _connectionStatus = [
     ConnectivityResult.none,
-    ConnectivityResult.wifi
+    ConnectivityResult.wifi,
+    ConnectivityResult.mobile
   ];
+
   final Connectivity _connectivity = Connectivity();
   late StreamSubscription<List<ConnectivityResult>> _connectivitySubscription;
   late bool isConnected;
@@ -80,7 +83,9 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    if (ConnectivityResult.wifi == true) {
+    if (ConnectivityResult.mobile != false ||
+        ConnectivityResult.wifi != false ||
+        ConnectivityResult.none != false) {
       isConnected = true;
     } else {
       isConnected = false;
@@ -96,7 +101,9 @@ class _MyAppState extends State<MyApp> {
         ),
       ),
       debugShowCheckedModeBanner: false,
-      home: const SignInConnector(),
+      home: SignInConnector(
+        isConnected: isConnected,
+      ),
     );
   }
 }

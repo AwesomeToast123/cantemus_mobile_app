@@ -17,12 +17,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 class SignInScreen extends StatefulWidget {
   SignInScreen({
     this.eventDetail,
-    this.isConnected = false,
+    this.isConnected,
     super.key,
   });
 
   Async<List<EventModel>>? eventDetail;
-  final bool isConnected;
+  final bool? isConnected;
 
   @override
   State<SignInScreen> createState() => _SignInScreenState();
