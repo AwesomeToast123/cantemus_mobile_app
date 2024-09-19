@@ -9,6 +9,7 @@ import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/app_bar_widgets/search_bar_widget.dart';
 import 'package:cantemus_mobile/widgets/button_sort_widget/button_sort.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/floating_action_button.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/offline_notification_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -16,10 +17,12 @@ import 'package:gap/gap.dart';
 class FavoritesScreen extends StatefulWidget {
   const FavoritesScreen({
     this.eventResult,
+    this.isConnected,
     super.key,
   });
 
   final Async<List<EventExtractModel>>? eventResult;
+  final bool? isConnected;
 
   @override
   State<FavoritesScreen> createState() => _FavoritesScreenState();
@@ -45,68 +48,72 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
 
     return Scaffold(
       backgroundColor: gold,
-      body: SingleChildScrollView(
-        child: Container(
-          height: MediaQuery.of(context).size.height,
-          decoration: const BoxDecoration(color: gold),
-          padding: const EdgeInsets.all(paddingHomeScreen),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SearchBarWidget(searchText: sharedSearch),
-              const Gap(gapSharedScreenTop),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const SizedBox(
-                    width: sizeBoxFilterSortWidth,
-                    height: sizeBoxFilterSortHeight,
-                    child: ButtonSortWidget(),
-                  ),
-                  ToggleButtons(
-                    isSelected: isSelected,
-                    selectedColor: Colors.white,
-                    color: brown,
-                    fillColor: brown,
-                    textStyle: const TextStyle(fontWeight: FontWeight.bold),
-                    renderBorder: true,
-                    borderColor: brown,
-                    borderRadius: BorderRadius.circular(radiusToggleButton),
-                    children: const [
-                      Icon(FontAwesomeIcons.alignJustify),
-                      Icon(FontAwesomeIcons.tableCells),
-                    ],
-                    onPressed: (int newIndex) {
-                      setState(
-                        () {
-                          for (int index = zeroValue;
-                              index < isSelected.length;
-                              index++) {
-                            if (index == newIndex) {
-                              isSelected[index] = true;
-                            } else {
-                              isSelected[index] = false;
-                            }
-                          }
-                        },
-                      );
-                    },
-                  ),
-                ],
-              ),
-              const Gap(gapToggleButtonsAndHeader),
-              Expanded(
-                child: Center(
-                  child: isEmpty == true
-                      ? const FavoritesEmptyScreen()
-                      : screens[isSelected.indexOf(true)],
+      body: widget.isConnected == false
+          ? const OfflineNotificationWidget()
+          : SingleChildScrollView(
+              child: Container(
+                height: MediaQuery.of(context).size.height,
+                decoration: const BoxDecoration(color: gold),
+                padding: const EdgeInsets.all(paddingHomeScreen),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SearchBarWidget(searchText: sharedSearch),
+                    const Gap(gapSharedScreenTop),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const SizedBox(
+                          width: sizeBoxFilterSortWidth,
+                          height: sizeBoxFilterSortHeight,
+                          child: ButtonSortWidget(),
+                        ),
+                        ToggleButtons(
+                          isSelected: isSelected,
+                          selectedColor: Colors.white,
+                          color: brown,
+                          fillColor: brown,
+                          textStyle:
+                              const TextStyle(fontWeight: FontWeight.bold),
+                          renderBorder: true,
+                          borderColor: brown,
+                          borderRadius:
+                              BorderRadius.circular(radiusToggleButton),
+                          children: const [
+                            Icon(FontAwesomeIcons.alignJustify),
+                            Icon(FontAwesomeIcons.tableCells),
+                          ],
+                          onPressed: (int newIndex) {
+                            setState(
+                              () {
+                                for (int index = zeroValue;
+                                    index < isSelected.length;
+                                    index++) {
+                                  if (index == newIndex) {
+                                    isSelected[index] = true;
+                                  } else {
+                                    isSelected[index] = false;
+                                  }
+                                }
+                              },
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                    const Gap(gapToggleButtonsAndHeader),
+                    Expanded(
+                      child: Center(
+                        child: isEmpty == true
+                            ? const FavoritesEmptyScreen()
+                            : screens[isSelected.indexOf(true)],
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
-        ),
-      ),
+            ),
       floatingActionButton: const FloatingActionButtonWidget(
         icon: FontAwesomeIcons.squarePlus,
         function: CreateFolderScreen(),
