@@ -38,7 +38,7 @@ class OfflineNotificationWidget extends StatelessWidget {
               ),
               Padding(
                 padding: EdgeInsets.all(paddingOfflineSecondText),
-                child:  Text(
+                child: Text(
                   textAlign: TextAlign.center,
                   appIsOfflineRecommendations,
                   style: TextStyle(

@@ -29,43 +29,39 @@ class _EventsScreenState extends State<EventsScreen> {
     return Scaffold(
       body: widget.eventResult?.when(
         (data) {
-          return ListView.builder(
-            itemCount: itemCountPlaceHolderValue,
-            itemBuilder: (context, index) {
-              return Stack(
-                children: [
-                  Positioned(
-                    child: Container(
-                      height: eventListHeight,
-                      decoration: const BoxDecoration(color: gold),
-                      padding: const EdgeInsets.all(paddingHomeScreen),
-                      child: SingleChildScrollView(
-                        physics: const BouncingScrollPhysics(),
-                        child: Column(
-                          children: [
-                            const Gap(gapBetweenHomeScreenWidget),
-                            TodaysEventWidget(
-                              eventTitle: data[index].eventTitle,
-                              eventLocation: data[index].eventLocation,
-                            ),
-                            const Gap(gapBetweenHomeScreenWidget),
-                            UpcomingEventsWidget(eventDetails: data[index]),
-                            const Gap(gapBetweenHomeScreenWidget),
-                            const EventHistoryWidgets(),
-                          ],
+          return SizedBox(
+            height: eventListHeight,
+            child: ListView.builder(
+              itemCount: itemCountPlaceHolderValue,
+              itemBuilder: (context, index) {
+                return SingleChildScrollView(
+                  child: Container(
+                    height: eventListHeight,
+                    decoration: const BoxDecoration(color: gold),
+                    padding: const EdgeInsets.all(paddingHomeScreen),
+                    child: Column(
+                      children: [
+                        const Gap(gapBetweenHomeScreenWidget),
+                        TodaysEventWidget(
+                          eventTitle: data[index].eventTitle,
+                          eventLocation: data[index].eventLocation,
                         ),
-                      ),
+                        const Gap(gapBetweenHomeScreenWidget),
+                        UpcomingEventsWidget(eventDetails: data[index]),
+                        const Gap(gapBetweenHomeScreenWidget),
+                        const EventHistoryWidgets(),
+                      ],
                     ),
                   ),
-                ],
-              );
-            },
+                );
+              },
+            ),
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (errorMessage) {
           WidgetsBinding.instance.addPostFrameCallback(
-                  (_) => _showErrorMessageSnackBar(context, errorMessage));
+              (_) => _showErrorMessageSnackBar(context, errorMessage));
           return const Center(child: Text(blankText));
         },
       ),
