@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:cantemus_mobile/features/creation_feature/create_folder_screen/create_folder_screen.dart';
 import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_display/shared_empty.dart';
@@ -18,18 +20,30 @@ class SharedScreen extends StatefulWidget {
   const SharedScreen({
     this.eventResult,
     this.isConnected,
+    this.onSearchPokemon,
+    this.onDeleteInput,
     super.key,
   });
 
   final Async<List<EventExtractModel>>? eventResult;
   final bool? isConnected;
+  final Function(String)? onSearchPokemon;
+  final VoidCallback? onDeleteInput;
 
   @override
   State<SharedScreen> createState() => _SharedScreenState();
 }
 
 class _SharedScreenState extends State<SharedScreen> {
-  TextEditingController sharedSearch = TextEditingController();
+  late TextEditingController sharedSearch = TextEditingController();
+  late bool isSearching;
+  late Timer _debounce;
+
+  @override
+  void initState() {
+    sharedSearch = TextEditingController();
+    super.dispose();
+  }
 
   @override
   void dispose() {
@@ -43,7 +57,10 @@ class _SharedScreenState extends State<SharedScreen> {
   @override
   Widget build(BuildContext context) {
     final screens = [
-      SharedScreenList(eventResult: widget.eventResult),
+      SharedScreenList(
+        eventResult: widget.eventResult,
+        isSearching: isSearching,
+      ),
       SharedScreenWindowed(eventResult: widget.eventResult),
     ];
 
@@ -52,66 +69,66 @@ class _SharedScreenState extends State<SharedScreen> {
       body: widget.isConnected == false
           ? const OfflineNotificationWidget()
           : SingleChildScrollView(
-              child: Container(
-                height: MediaQuery.of(context).size.height,
-                decoration: const BoxDecoration(color: gold),
-                padding: const EdgeInsets.all(paddingHomeScreen),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    SearchBarWidget(searchText: sharedSearch),
-                    const Gap(gapSharedScreenTop),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const SizedBox(
-                          width: sizeBoxFilterSortWidth,
-                          height: sizeBoxFilterSortHeight,
-                          child: ButtonSortWidget(),
-                        ),
-                        ToggleButtons(
-                          isSelected: isSelected,
-                          selectedColor: Colors.white,
-                          color: brown,
-                          fillColor: brown,
-                          textStyle:
-                              const TextStyle(fontWeight: FontWeight.bold),
-                          renderBorder: true,
-                          borderColor: brown,
-                          borderRadius:
-                              BorderRadius.circular(radiusToggleButton),
-                          children: const [
-                            Icon(FontAwesomeIcons.alignJustify),
-                            Icon(FontAwesomeIcons.tableCells),
-                          ],
-                          onPressed: (int newIndex) {
-                            setState(
-                              () {
-                                for (int index = zeroValue;
-                                    index < isSelected.length;
-                                    index++) {
-                                  if (index == newIndex) {
-                                    isSelected[index] = true;
-                                  } else {
-                                    isSelected[index] = false;
-                                  }
-                                }
-                              },
-                            );
-                          },
-                        ),
-                      ],
-                    ),
-                    const Gap(gapToggleButtonsAndHeader),
-                    Expanded(
-                      child: Center(
-                        child: isEmpty == true
-                            ? const SharedEmptyScreen()
-                            : screens[isSelected.indexOf(true)],
-                      ),
-                    ),
-                  ],
+        child: Container(
+          height: MediaQuery.of(context).size.height,
+          decoration: const BoxDecoration(color: gold),
+          padding: const EdgeInsets.all(paddingHomeScreen),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SearchBarWidget(searchText: sharedSearch),
+              const Gap(gapSharedScreenTop),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const SizedBox(
+                    width: sizeBoxFilterSortWidth,
+                    height: sizeBoxFilterSortHeight,
+                    child: ButtonSortWidget(),
+                  ),
+                  ToggleButtons(
+                    isSelected: isSelected,
+                    selectedColor: Colors.white,
+                    color: brown,
+                    fillColor: brown,
+                    textStyle:
+                    const TextStyle(fontWeight: FontWeight.bold),
+                    renderBorder: true,
+                    borderColor: brown,
+                    borderRadius:
+                    BorderRadius.circular(radiusToggleButton),
+                    children: const [
+                      Icon(FontAwesomeIcons.alignJustify),
+                      Icon(FontAwesomeIcons.tableCells),
+                    ],
+                    onPressed: (int newIndex) {
+                      setState(
+                            () {
+                          for (int index = zeroValue;
+                          index < isSelected.length;
+                          index++) {
+                            if (index == newIndex) {
+                              isSelected[index] = true;
+                            } else {
+                              isSelected[index] = false;
+                            }
+                          }
+                        },
+                      );
+                    },
+                  ),
+                ],
+              ),
+              const Gap(gapToggleButtonsAndHeader),
+              Expanded(
+                child: Center(
+                  child: isEmpty == true
+                      ? const SharedEmptyScreen()
+                      : screens[isSelected.indexOf(true)],
+                ),
+              ),
+            ],
                 ),
               ),
             ),
@@ -121,5 +138,18 @@ class _SharedScreenState extends State<SharedScreen> {
         innerColor: gold,
       ),
     );
+  }
+
+  void _searchEvent(String text) {
+    _debounce = Timer(const Duration(milliseconds: 1000), () {
+      widget.onSearchPokemon!(text);
+      setState(() => isSearching = true);
+    });
+  }
+
+  void _deleteSearchInput() {
+    widget.onDeleteInput;
+    sharedSearch.clear();
+    setState(() => isSearching = false);
   }
 }
