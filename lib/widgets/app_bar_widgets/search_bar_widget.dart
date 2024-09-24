@@ -7,6 +7,7 @@ import 'package:cantemus_mobile/misc/themes.dart';
 class SearchBarWidget extends StatefulWidget {
   const SearchBarWidget({
     required this.searchText,
+    this.onDeleteInput,
     super.key,
   });
 
@@ -14,6 +15,7 @@ class SearchBarWidget extends StatefulWidget {
   State<SearchBarWidget> createState() => _SearchBarWidgetState();
 
   final TextEditingController searchText;
+  final VoidCallback? onDeleteInput;
 }
 
 class _SearchBarWidgetState extends State<SearchBarWidget> {
@@ -47,10 +49,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
               suffixIcon: empty
                   ? null
                   : IconButton(
-                      onPressed: () => setState(() {
-                        widget.searchText.clear();
-                        empty = true;
-                      }),
+                      onPressed: () => widget.onDeleteInput,
                       icon: const Icon(
                         FontAwesomeIcons.solidCircleXmark,
                         color: brown,

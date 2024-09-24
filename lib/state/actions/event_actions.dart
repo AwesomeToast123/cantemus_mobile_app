@@ -32,7 +32,12 @@ class SearchEventsAction extends ReduxAction<AppState> {
   }
 }
 
+class ClearSearchedEventAction extends ReduxAction<AppState> {
+  @override
+  AppState reduce() => state.copyWith(eventSearch: List.empty());
+}
+
 class DisposeEventDetailAction extends ReduxAction<AppState> {
   @override
-  AppState reduce() => state.copyWith(eventSearch: null);
+  AppState reduce() => state.copyWith(eventDetail: null);
 }

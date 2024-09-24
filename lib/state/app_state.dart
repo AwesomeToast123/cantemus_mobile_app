@@ -18,10 +18,11 @@ class AppState with _$AppState {
     @Default(<EventExtractModel>[]) List<EventExtractModel> extractEvents,
     @Default(<EventModel>[]) List<EventModel> filterEvents,
     @Default(<GuestListModel>[]) List<GuestListModel> guestList,
+    @Default(<EventExtractModel>[]) List<EventExtractModel> eventSearch,
+    @Default(null) EventExtractModel? eventDetail,
     @Default(null) ProfileExtractModel? profile,
     @Default(null) SignInModel? signIn,
     @Default(null) SignUpModel? signUp,
-    @Default(null) EventModel? eventSearch,
     @Default(Wait.empty) @JsonKey(ignore: true) Wait wait,
   }) = _AppState;
 
