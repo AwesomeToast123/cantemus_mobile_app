@@ -14,7 +14,7 @@ class SharedScreenVmFactory
         extractEvents: _eventResult(),
         onDelete: () => dispatchSync(ClearSearchedEventAction()),
         onSearch: (query) => dispatchSync(SearchEventsAction(query: query)),
-        pokemonSearch: state.eventSearch,
+        eventSearch: state.eventSearch,
       );
 
   Async<List<EventExtractModel>> _eventResult() {
@@ -27,11 +27,11 @@ class SharedBodyVm extends Vm {
     required this.onSearch,
     required this.extractEvents,
     required this.onDelete,
-    required this.pokemonSearch,
+    required this.eventSearch,
   }) : super(equals: [extractEvents]);
 
   final Async<List<EventExtractModel>> extractEvents;
   final VoidCallback onDelete;
-  final List<EventExtractModel> pokemonSearch;
+  final List<EventExtractModel> eventSearch;
   final Function(String) onSearch;
 }
