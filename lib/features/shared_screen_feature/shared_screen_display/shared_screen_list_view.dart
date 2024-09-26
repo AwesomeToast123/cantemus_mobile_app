@@ -7,10 +7,14 @@ import 'package:flutter/material.dart';
 class SharedScreenList extends StatefulWidget {
   const SharedScreenList({
     this.eventResult,
+    this.events,
+    required this.isSearching,
     super.key,
   });
 
   final Async<List<EventExtractModel>>? eventResult;
+  final List<EventExtractModel>? events;
+  final bool isSearching;
 
   @override
   State<SharedScreenList> createState() => _SharedScreenListState();
@@ -24,20 +28,36 @@ class _SharedScreenListState extends State<SharedScreenList> {
       child: SizedBox(
         height: sizedBoxListHeight,
         child: widget.eventResult?.when(
-          (data) => ListView.builder(
-            shrinkWrap: true,
-            itemCount: data.length,
-            itemBuilder: (context, index) {
-              return SizedBox(
-                height: sizedBoxListCardHeight,
-                child: SharedItemCard(
-                  title: data[index].eventTitle,
-                  dateModified: data[index].createAt,
-                  owner: data[index].uuid,
-                ),
+          (data) {
+            if (data.isEmpty) {
+              return const Column(
+                children: [
+                  Center(
+                    child: Text(
+                      "No results found",
+                      style: TextStyle(fontSize: 24),
+                    ),
+                  ),
+                ],
               );
-            },
-          ),
+            }
+            return ListView.builder(
+              shrinkWrap: true,
+              itemCount: data.length,
+              itemBuilder: (context, index) {
+                final event = data[index];
+                return SizedBox(
+                  height: sizedBoxListCardHeight,
+                  child: SharedItemCard(
+                    title: data[index].eventTitle,
+                    dateModified: data[index].createAt,
+                    owner: data[index].uuid,
+                    event: event,
+                  ),
+                );
+              },
+            );
+          },
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (errorMessage) {
             WidgetsBinding.instance.addPostFrameCallback(

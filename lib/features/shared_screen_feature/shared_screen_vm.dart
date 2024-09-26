@@ -28,7 +28,7 @@ class SharedBodyVm extends Vm {
     required this.extractEvents,
     required this.onDelete,
     required this.eventSearch,
-  }) : super(equals: [extractEvents]);
+  }) : super(equals: [extractEvents, eventSearch]);
 
   final Async<List<EventExtractModel>> extractEvents;
   final VoidCallback onDelete;

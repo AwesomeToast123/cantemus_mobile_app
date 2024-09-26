@@ -7,6 +7,7 @@ import 'package:cantemus_mobile/misc/themes.dart';
 class SearchBarWidget extends StatefulWidget {
   const SearchBarWidget({
     required this.searchText,
+    this.onSearchEvents,
     this.onDeleteInput,
     super.key,
   });
@@ -16,6 +17,7 @@ class SearchBarWidget extends StatefulWidget {
 
   final TextEditingController searchText;
   final VoidCallback? onDeleteInput;
+  final Function(String)? onSearchEvents;
 }
 
 class _SearchBarWidgetState extends State<SearchBarWidget> {

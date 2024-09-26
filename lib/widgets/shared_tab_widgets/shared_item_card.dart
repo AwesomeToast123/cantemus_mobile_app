@@ -1,3 +1,4 @@
+import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:cantemus_mobile/features/folder_content_screen/folder_content_display/folder_content_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
@@ -14,6 +15,7 @@ class SharedItemCard extends StatefulWidget {
     this.owner = "Me",
     this.isFolder = false,
     this.fileExtension = ".pdf",
+    this.event,
     super.key,
   });
 
@@ -22,6 +24,7 @@ class SharedItemCard extends StatefulWidget {
   final String owner;
   final String fileExtension;
   final bool isFolder;
+  final EventExtractModel? event;
 
   @override
   State<SharedItemCard> createState() => _SharedItemCardState();
@@ -40,9 +43,9 @@ class _SharedItemCardState extends State<SharedItemCard> {
               context,
               widget.isFolder
                   ? MaterialPageRoute(
-                      builder: (context) =>
-                          FolderContentScreen(title: widget.title),
-                    )
+                builder: (context) =>
+                    FolderContentScreen(title: widget.title),
+              )
                   : MaterialPageRoute(builder: (context) => Container()),
             ),
             child: Container(
@@ -78,13 +81,13 @@ class _SharedItemCardState extends State<SharedItemCard> {
                                 child: CircleAvatar(
                                   child: widget.isFolder
                                       ? const Icon(
-                                          FontAwesomeIcons.solidFolder,
-                                        )
+                                    FontAwesomeIcons.solidFolder,
+                                  )
                                       : fileTypeIcon(
-                                          mark: widget.fileExtension,
-                                          size: iconDefaultSize,
-                                          color: white,
-                                        ),
+                                    mark: widget.fileExtension,
+                                    size: iconDefaultSize,
+                                    color: white,
+                                  ),
                                 ),
                               ),
                             ),
