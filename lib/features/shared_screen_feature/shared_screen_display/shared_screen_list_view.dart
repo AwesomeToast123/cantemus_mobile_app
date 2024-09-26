@@ -34,8 +34,8 @@ class _SharedScreenListState extends State<SharedScreenList> {
                 children: [
                   Center(
                     child: Text(
-                      "No results found",
-                      style: TextStyle(fontSize: 24),
+                      noResultsFoundText,
+                      style: TextStyle(fontSize: fontSizeNoResultsFound),
                     ),
                   ),
                 ],
