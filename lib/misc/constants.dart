@@ -160,6 +160,7 @@ const signUpTextGuest = "Lets sign you Up";
 const errorNameEmptyText = "Error: Name is blank";
 const welcomeText = "Welcome";
 const welcomeGuestText = "Welcome Guest";
+const noResultsFoundText = "No Results Found";
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -617,3 +618,6 @@ const int itemCountScreenBody = 1;
 const double paddingOfflineScreen = 20;
 const double paddingOfflineSecondText = 10;
 const double paddingOfflineFirstText = 25;
+
+//no results
+const double fontSizeNoResultsFound = 24;
