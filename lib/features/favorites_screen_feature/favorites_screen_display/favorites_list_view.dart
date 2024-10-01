@@ -1,8 +1,10 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/features/favorites_screen_feature/favorites_screen_display/favorites_empty.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/widgets/favorites_tab_widget/favorites_item_card.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 
 class FavoritesViewList extends StatefulWidget {
   const FavoritesViewList({
@@ -26,19 +28,31 @@ class _FavoritesViewListState extends State<FavoritesViewList> {
       child: SizedBox(
         height: sizedBoxListHeight,
         child: widget.eventResult?.when(
-          (data) => ListView.builder(
-            shrinkWrap: true,
-            itemCount: data.length,
-            itemBuilder: (context, index) {
-              return SizedBox(
-                height: sizedBoxListCardHeight,
-                child: FavoritesItemCard(
-                  title: data[index].eventTitle,
-                  dateModified: data[index].createAt,
-                ),
+          (data) {
+            if(data.isEmpty){
+              return const Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  FavoritesEmptyScreen(),
+                  Gap(gapEmptyScreenAbove),
+                ],
               );
-            },
-          ),
+            }
+            return ListView.builder(
+              shrinkWrap: true,
+              itemCount: data.length,
+              itemBuilder: (context, index) {
+                return SizedBox(
+                  height: sizedBoxListCardHeight,
+                  child: FavoritesItemCard(
+                    title: data[index].eventTitle,
+                    dateModified: data[index].createAt,
+                  ),
+                );
+              },
+            );
+          },
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (errorMessage) {
             WidgetsBinding.instance.addPostFrameCallback(

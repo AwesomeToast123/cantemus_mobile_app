@@ -62,6 +62,29 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
       ),
       body: widget.eventResult.when(
         (data) {
+          if (data.isEmpty) {
+            return  ListView.builder(
+              itemCount: itemCountScreenBody,
+              itemBuilder: (context, index) {
+                //final eventDetail = data[index];
+                final screens = [
+                  HomeScreenContent(
+                    isGuest: widget.isGuest,
+                  ),
+                  const SharedScreenConnector(),
+                  const FavoriteScreenConnector(),
+                  const EventsScreenConnector(),
+                  const FileExplorerConnector(),
+                ];
+                return SizedBox(
+                  height: MediaQuery.of(context).size.height,
+                  child: GestureDetector(
+                    child: screens[_selectedIndex],
+                  ),
+                );
+              },
+            );
+          }
           return ListView.builder(
             itemCount: itemCountScreenBody,
             itemBuilder: (context, index) {
@@ -76,7 +99,6 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
                 const EventsScreenConnector(),
                 const FileExplorerConnector(),
               ];
-
               return SizedBox(
                 height: MediaQuery.of(context).size.height,
                 child: GestureDetector(

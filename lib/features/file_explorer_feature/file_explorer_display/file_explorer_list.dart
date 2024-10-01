@@ -1,8 +1,10 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_empty.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/widgets/file_explorer_widgets/file_explorer_list_card.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 
 class FileExplorerList extends StatefulWidget {
   const FileExplorerList({
@@ -11,7 +13,7 @@ class FileExplorerList extends StatefulWidget {
   });
 
   final Async<List<EventExtractModel>>? eventResult;
-
+  
   @override
   State<FileExplorerList> createState() => _FileExplorerListState();
 }
@@ -24,19 +26,31 @@ class _FileExplorerListState extends State<FileExplorerList> {
       child: SizedBox(
         height: sizedBoxListHeight,
         child: widget.eventResult?.when(
-          (data) => ListView.builder(
-            shrinkWrap: true,
-            itemCount: data.length,
-            itemBuilder: (context, index) {
-              return SizedBox(
-                height: sizedBoxListCardHeight,
-                child: FileExplorerListCard(
-                  eventTitle: data[index].eventTitle,
-                  dateModified: data[index].createAt,
-                ),
+          (data) {
+            if(data.isEmpty){
+              return const Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  FileEmptyScreen(),
+                  Gap(gapEmptyScreenAbove),
+                ],
               );
-            },
-          ),
+            }
+            return ListView.builder(
+              shrinkWrap: true,
+              itemCount: data.length,
+              itemBuilder: (context, index) {
+                return SizedBox(
+                  height: sizedBoxListCardHeight,
+                  child: FileExplorerListCard(
+                    eventTitle: data[index].eventTitle,
+                    dateModified: data[index].createAt,
+                  ),
+                );
+              },
+            );
+          },
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (errorMessage) {
             WidgetsBinding.instance.addPostFrameCallback(

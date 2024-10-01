@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_display/shared_empty.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/widgets/shared_tab_widgets/shared_window_mode.dart';
@@ -17,30 +18,42 @@ class SharedScreenWindowed extends StatefulWidget {
 }
 
 class _SharedScreenWindowedState extends State<SharedScreenWindowed> {
-
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: widget.eventResult?.when(
-        (data) => GridView.builder(
-          shrinkWrap: true,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisSpacing: windowCrossAxisSpacing,
-            mainAxisSpacing: windowMainAxisSpacing,
-            crossAxisCount: windowCrossAxisCount,
-          ),
-          itemCount: data.length,
-          itemBuilder: (context, index) {
-            return SizedBox(
-              height: sizedBoxWidthWindow,
-              width: sizedBoxHeightWindow,
-              child: SharedWindowMode(
-                title: data[index].eventTitle,
-                modified: data[index].createAt,
-              ),
+        (data) {
+          if (data.isEmpty) {
+            return const Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Center(
+                  child: SharedEmptyScreen(),
+                ),
+              ],
             );
-          },
-        ),
+          }
+          return GridView.builder(
+            shrinkWrap: true,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisSpacing: windowCrossAxisSpacing,
+              mainAxisSpacing: windowMainAxisSpacing,
+              crossAxisCount: windowCrossAxisCount,
+            ),
+            itemCount: data.length,
+            itemBuilder: (context, index) {
+              return SizedBox(
+                height: sizedBoxWidthWindow,
+                width: sizedBoxHeightWindow,
+                child: SharedWindowMode(
+                  title: data[index].eventTitle,
+                  modified: data[index].createAt,
+                ),
+              );
+            },
+          );
+        },
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (errorMessage) {
           WidgetsBinding.instance.addPostFrameCallback(

@@ -327,6 +327,8 @@ const double gapProfileGuestHeader = 20;
 const double gapProfileGuestButton = 200;
 const double gapOfflineAuthentication = 200;
 const double gapOfflineHeader = 10;
+const double gapEmptyScreenAbove = 300;
+const double gapEmptyScreenWindows = 300;
 
 
 

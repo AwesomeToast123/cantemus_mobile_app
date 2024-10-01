@@ -1,8 +1,10 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_display/shared_empty.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/widgets/shared_tab_widgets/shared_item_card.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 
 class SharedScreenList extends StatefulWidget {
   const SharedScreenList({
@@ -31,13 +33,11 @@ class _SharedScreenListState extends State<SharedScreenList> {
           (data) {
             if (data.isEmpty) {
               return const Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Center(
-                    child: Text(
-                      noResultsFoundText,
-                      style: TextStyle(fontSize: fontSizeNoResultsFound),
-                    ),
-                  ),
+                  SharedEmptyScreen(),
+                  Gap(gapEmptyScreenAbove)
                 ],
               );
             }
@@ -68,6 +68,7 @@ class _SharedScreenListState extends State<SharedScreenList> {
       ),
     );
   }
+
   void _showErrorMessageSnackBar(BuildContext context, String? errorMessage) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(errorMessage ?? blankText)),
