@@ -1,12 +1,9 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
-import 'package:cantemus_mobile/features/events_screen_feature/event_create_screen/create_events_body.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/widgets/event_widgets/event_history_widget.dart';
 import 'package:cantemus_mobile/widgets/event_widgets/todays_event_widget.dart';
 import 'package:cantemus_mobile/widgets/event_widgets/upcoming_events_widget.dart';
-import 'package:cantemus_mobile/widgets/universal_widgets/floating_action_button.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
@@ -29,6 +26,29 @@ class _EventsScreenState extends State<EventsScreen> {
     return Scaffold(
       body: widget.eventResult?.when(
         (data) {
+          if (data.isEmpty) {
+            return SingleChildScrollView(
+              child: Container(
+                height: eventListHeight,
+                decoration: const BoxDecoration(color: gold),
+                padding: const EdgeInsets.all(paddingHomeScreen),
+                child: const Column(
+                  children: [
+                    Gap(gapBetweenHomeScreenWidget),
+                    TodaysEventWidget(
+                      eventTitle: "What",
+                      eventLocation: "Hello",
+                      isEmpty: true,
+                    ),
+                    Gap(gapBetweenHomeScreenWidget),
+                    UpcomingEventsWidget(isEmpty: true),
+                    Gap(gapBetweenHomeScreenWidget),
+                    EventHistoryWidgets(),
+                  ],
+                ),
+              ),
+            );
+          }
           return SizedBox(
             height: eventListHeight,
             child: ListView.builder(
@@ -45,9 +65,13 @@ class _EventsScreenState extends State<EventsScreen> {
                         TodaysEventWidget(
                           eventTitle: data[index].eventTitle,
                           eventLocation: data[index].eventLocation,
+                          isEmpty: false,
                         ),
                         const Gap(gapBetweenHomeScreenWidget),
-                        UpcomingEventsWidget(eventDetails: data[index]),
+                        UpcomingEventsWidget(
+                          eventDetails: data[index],
+                          isEmpty: false,
+                        ),
                         const Gap(gapBetweenHomeScreenWidget),
                         const EventHistoryWidgets(),
                       ],

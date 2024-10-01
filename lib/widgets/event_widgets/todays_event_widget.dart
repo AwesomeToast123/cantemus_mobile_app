@@ -7,6 +7,7 @@ import 'package:cantemus_mobile/misc/themes.dart';
 
 class TodaysEventWidget extends StatelessWidget {
   const TodaysEventWidget({
+    required this.isEmpty,
     this.eventTitle,
     this.eventLocation,
     this.eventId,
@@ -19,8 +20,7 @@ class TodaysEventWidget extends StatelessWidget {
     super.key,
   });
 
-  final bool isEmpty = false;
-
+  final bool isEmpty;
   final String? eventTitle;
   final String? eventLocation;
   final String? eventId;

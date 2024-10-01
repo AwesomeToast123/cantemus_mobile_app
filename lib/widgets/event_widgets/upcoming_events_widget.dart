@@ -9,6 +9,7 @@ import 'package:cantemus_mobile/widgets/home_widgets/sub_widgets/header_card.dar
 class UpcomingEventsWidget extends StatefulWidget {
   const UpcomingEventsWidget({
     this.eventDetails,
+    required this.isEmpty,
     super.key,
   });
 
@@ -16,10 +17,10 @@ class UpcomingEventsWidget extends StatefulWidget {
   State<UpcomingEventsWidget> createState() => _UpcomingEventsWidgetState();
 
   final EventExtractModel? eventDetails;
+  final bool isEmpty;
 }
 
 class _UpcomingEventsWidgetState extends State<UpcomingEventsWidget> {
-  final bool isEmpty = false;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +36,7 @@ class _UpcomingEventsWidgetState extends State<UpcomingEventsWidget> {
               ),
             ),
           ),
-          isEmpty
+          widget.isEmpty
               ? const EmptyWidget()
               : UpcomingEventsCardDisplay(
                   eventTitle: widget.eventDetails!.eventTitle,
@@ -45,7 +46,7 @@ class _UpcomingEventsWidgetState extends State<UpcomingEventsWidget> {
                   eventBegins: widget.eventDetails!.beginAtEvent,
                   eventId: widget.eventDetails!.uuid,
                 ),
-        ],
+          ],
       ),
     );
   }
