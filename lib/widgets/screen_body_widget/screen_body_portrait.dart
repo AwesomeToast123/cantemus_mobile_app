@@ -63,7 +63,7 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
       body: widget.eventResult.when(
         (data) {
           if (data.isEmpty) {
-            return  ListView.builder(
+            return ListView.builder(
               itemCount: itemCountScreenBody,
               itemBuilder: (context, index) {
                 //final eventDetail = data[index];

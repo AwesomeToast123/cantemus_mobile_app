@@ -161,6 +161,8 @@ const errorNameEmptyText = "Error: Name is blank";
 const welcomeText = "Welcome";
 const welcomeGuestText = "Welcome Guest";
 const noResultsFoundText = "No Results Found";
+const entireEventEmptyText = "Entire event tabs are empty";
+const entireEventEmptySuggestion = "one of the tabs must be populated";
 
 //profile screen
 const double paddingProfileScreen = 45;

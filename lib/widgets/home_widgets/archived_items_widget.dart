@@ -7,10 +7,12 @@ import 'package:cantemus_mobile/widgets/home_widgets/sub_widgets/header_card.dar
 class ArchivedItemsWidget extends StatefulWidget {
   const ArchivedItemsWidget({
     this.eventDetails,
+    required this.isEmpty,
     super.key,
   });
 
   final EventExtractModel? eventDetails;
+  final bool isEmpty;
 
   @override
   State<ArchivedItemsWidget> createState() => _ArchivedItemsWidgetState();

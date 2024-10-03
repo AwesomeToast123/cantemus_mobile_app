@@ -36,12 +36,12 @@ class _EventsScreenState extends State<EventsScreen> {
                   children: [
                     Gap(gapBetweenHomeScreenWidget),
                     TodaysEventWidget(
-                      eventTitle: "What",
-                      eventLocation: "Hello",
+                      eventTitle: titleText,
+                      eventLocation: todaysEventText,
                       isEmpty: true,
                     ),
                     Gap(gapBetweenHomeScreenWidget),
-                    UpcomingEventsWidget(isEmpty: true),
+                    UpcomingEventsWidget(),
                     Gap(gapBetweenHomeScreenWidget),
                     EventHistoryWidgets(),
                   ],
@@ -70,7 +70,6 @@ class _EventsScreenState extends State<EventsScreen> {
                         const Gap(gapBetweenHomeScreenWidget),
                         UpcomingEventsWidget(
                           eventDetails: data[index],
-                          isEmpty: false,
                         ),
                         const Gap(gapBetweenHomeScreenWidget),
                         const EventHistoryWidgets(),

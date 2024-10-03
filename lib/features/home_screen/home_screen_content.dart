@@ -2,6 +2,7 @@ import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:cantemus_mobile/features/welcome_name_feature/welcome_name_connector.dart';
 import 'package:cantemus_mobile/widgets/event_widgets/todays_event_widget.dart';
 import 'package:cantemus_mobile/widgets/event_widgets/upcoming_events_widget.dart';
+import 'package:cantemus_mobile/widgets/home_widgets/event_empty.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -24,10 +25,12 @@ class HomeScreenContent extends StatefulWidget {
 }
 
 class _HomeScreenContentState extends State<HomeScreenContent> {
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
+      backgroundColor: gold,
+      body: widget.extractModel == true ? Container(
         decoration: const BoxDecoration(color: gold),
         padding: const EdgeInsets.all(paddingHomeScreen),
         child: SingleChildScrollView(
@@ -39,18 +42,29 @@ class _HomeScreenContentState extends State<HomeScreenContent> {
               ),
               const Gap(gapBetweenHomeScreenWidget),
               TodaysEventWidget(
-                eventLocation: widget.extractModel!.eventLocation,
-                eventTitle: widget.extractModel!.eventTitle,
+                eventLocation: widget.extractModel?.eventLocation,
+                eventTitle: widget.extractModel?.eventTitle,
+                isEmpty: false,
               ),
               const Gap(gapBetweenHomeScreenWidget),
-              UpcomingEventsWidget(eventDetails: widget.extractModel),
+              UpcomingEventsWidget(
+                eventDetails: widget.extractModel,
+              ),
               const Gap(gapBetweenHomeScreenWidget),
-              MyItemsWidget(eventDetails: widget.extractModel),
+              MyItemsWidget(
+                eventDetails: widget.extractModel,
+                isEmpty: false,
+              ),
               const Gap(gapBetweenHomeScreenWidget),
-              ArchivedItemsWidget(eventDetails: widget.extractModel),
+              ArchivedItemsWidget(
+                eventDetails: widget.extractModel,
+                isEmpty: true,
+              ),
             ],
           ),
         ),
+      ) : const Center(
+        child: EventEmptyScreen(),
       ),
     );
   }
