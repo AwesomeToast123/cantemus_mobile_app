@@ -9,17 +9,18 @@ import 'package:cantemus_mobile/widgets/home_widgets/sub_widgets/my_item_card_di
 class MyItemsWidget extends StatefulWidget {
   const MyItemsWidget({
     this.eventDetails,
+    required this.isEmpty,
     super.key,
   });
 
   final EventExtractModel? eventDetails;
+  final bool isEmpty;
 
   @override
   State<MyItemsWidget> createState() => _MyItemsWidgetState();
 }
 
 class _MyItemsWidgetState extends State<MyItemsWidget> {
-  final bool isEmpty = false;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +33,7 @@ class _MyItemsWidgetState extends State<MyItemsWidget> {
             MaterialPageRoute(builder: (context) => const MyItemsScreen()),
           ),
         ),
-        isEmpty
+        widget.isEmpty
             ? const EmptyWidget()
             : MyItemsCardDisplay(
                 eventTitle: widget.eventDetails!.eventTitle,

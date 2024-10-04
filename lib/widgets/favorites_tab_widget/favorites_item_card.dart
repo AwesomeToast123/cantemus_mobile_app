@@ -70,7 +70,8 @@ class _FavoritesItemCardState extends State<FavoritesItemCard> {
                             )
                           : fileTypeIcon(
                               mark: widget.fileExtension,
-                              size: iconSizeItemCard),
+                              size: iconSizeItemCard,
+                            ),
                       const Gap(gapFavoriteCardSeparator),
                       Column(
                         mainAxisAlignment: MainAxisAlignment.center,
