@@ -66,7 +66,10 @@ class _SharedScreenState extends State<SharedScreen> {
         eventResult: widget.eventResult,
         isSearching: isSearching,
       ),
-      SharedScreenWindowed(eventResult: widget.eventResult),
+      SharedScreenWindowed(
+        eventResult: widget.eventResult,
+        isSearching: isSearching,
+      ),
     ];
 
     return Scaffold(

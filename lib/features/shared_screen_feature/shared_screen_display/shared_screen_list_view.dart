@@ -37,7 +37,7 @@ class _SharedScreenListState extends State<SharedScreenList> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   SharedEmptyScreen(),
-                  Gap(gapEmptyScreenAbove)
+                  Gap(gapEmptyScreenAbove),
                 ],
               );
             }

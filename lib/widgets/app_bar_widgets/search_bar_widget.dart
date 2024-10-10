@@ -33,9 +33,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
           height: searchBarHeight,
           child: TextField(
             controller: widget.searchText,
-            onChanged: (text) {
-              setState(() => text.isEmpty ? empty = true : empty = false);
-            },
+            onChanged:  widget.onSearchEvents,
             decoration: InputDecoration(
               filled: true,
               fillColor: white,
@@ -48,9 +46,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                 FontAwesomeIcons.magnifyingGlass,
                 color: brown,
               ),
-              suffixIcon: empty
-                  ? null
-                  : IconButton(
+              suffixIcon: IconButton(
                       onPressed: () => widget.onDeleteInput,
                       icon: const Icon(
                         FontAwesomeIcons.solidCircleXmark,

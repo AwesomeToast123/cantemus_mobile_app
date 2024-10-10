@@ -7,11 +7,13 @@ import 'package:flutter/material.dart';
 
 class SharedScreenWindowed extends StatefulWidget {
   const SharedScreenWindowed({
+    required this.isSearching,
     this.eventResult,
     super.key,
   });
 
   final Async<List<EventExtractModel>>? eventResult;
+  final bool isSearching;
 
   @override
   State<SharedScreenWindowed> createState() => _SharedScreenWindowedState();

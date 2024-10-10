@@ -7,19 +7,19 @@ import 'package:flutter/material.dart';
 
 class SharedScreenConnector extends StatelessWidget {
   const SharedScreenConnector({super.key});
-
+  
   @override
   Widget build(BuildContext context) {
     return StoreConnector<AppState, SharedBodyVm>(
       vm: () => SharedScreenVmFactory(),
       onInit: (store) => store.dispatchAndWait(GetEventAction(actionKey: '')),
       builder: (context, vm) => SharedScreen(
-        key: key,
         eventResult: vm.extractEvents,
         onDeleteInput: vm.onDelete,
         onSearchPokemon: vm.onSearch,
         searchedEvent: vm.eventSearch,
         isConnected: true,
+        key: key,
       ),
     );
   }
