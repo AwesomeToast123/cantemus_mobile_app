@@ -18,10 +18,16 @@ class FileExplorerScreen extends StatefulWidget {
   const FileExplorerScreen({
     this.eventResult,
     this.isConnected,
+    this.searchedEvent,
+    this.onSearchPokemon,
+    this.onDeleteInput,
     super.key,
   });
 
   final Async<List<EventExtractModel>>? eventResult;
+  final List<EventExtractModel>? searchedEvent;
+  final Function(String)? onSearchPokemon;
+  final VoidCallback? onDeleteInput;
   final bool? isConnected;
 
   @override
@@ -33,12 +39,20 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
 
   List<bool> isSelect = [true, false];
   bool isEmpty = false;
+  late bool isSearching = false;
+
 
   @override
   Widget build(BuildContext context) {
     final screens = [
-      FileExplorerList(eventResult: widget.eventResult),
-      FileExplorerScreenWindow(eventResult: widget.eventResult),
+      FileExplorerList(
+        eventResult: widget.eventResult,
+        isSearching: isSearching,
+      ),
+      FileExplorerScreenWindow(
+        eventResult: widget.eventResult,
+        isSearching: isSearching,
+      ),
     ];
 
     return Scaffold(

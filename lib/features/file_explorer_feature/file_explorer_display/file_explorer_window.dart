@@ -8,11 +8,13 @@ import 'package:flutter/material.dart';
 
 class FileExplorerScreenWindow extends StatefulWidget {
   const FileExplorerScreenWindow({
+    required this.isSearching,
     this.eventResult,
     super.key,
   });
 
   final Async<List<EventExtractModel>>? eventResult;
+  final bool isSearching;
 
   @override
   State<FileExplorerScreenWindow> createState() =>

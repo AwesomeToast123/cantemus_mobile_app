@@ -8,12 +8,15 @@ import 'package:gap/gap.dart';
 
 class FileExplorerList extends StatefulWidget {
   const FileExplorerList({
+    required this.isSearching,
     this.eventResult,
     super.key,
   });
 
   final Async<List<EventExtractModel>>? eventResult;
-  
+  final bool isSearching;
+
+
   @override
   State<FileExplorerList> createState() => _FileExplorerListState();
 }
