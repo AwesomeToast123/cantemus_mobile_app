@@ -8,11 +8,13 @@ import 'package:gap/gap.dart';
 
 class FavoritesViewList extends StatefulWidget {
   const FavoritesViewList({
+    required this.isSearching,
     this.eventResult,
     super.key,
   });
 
   final Async<List<EventExtractModel>>? eventResult;
+  final bool isSearching;
 
   @override
   State<FavoritesViewList> createState() => _FavoritesViewListState();

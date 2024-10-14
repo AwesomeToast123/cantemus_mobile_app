@@ -15,6 +15,11 @@ class FavoriteScreenConnector extends StatelessWidget {
       onInit: (store) => store.dispatchAndWait(GetEventAction(actionKey: '')),
       builder: (context, vm) => FavoritesScreen(
         eventResult: vm.extractEvents,
+        onDeleteInput: vm.onDelete,
+        onSearchPokemon: vm.onSearch,
+        searchedEvent: vm.eventSearch,
+        isConnected: true,
+        key: key,
       ),
     );
   }

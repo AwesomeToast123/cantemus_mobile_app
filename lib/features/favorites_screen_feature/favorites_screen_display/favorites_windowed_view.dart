@@ -9,10 +9,12 @@ import 'package:flutter/material.dart';
 class FavoritesScreenWindow extends StatefulWidget {
   const FavoritesScreenWindow({
     this.eventResult,
+    required this.isSearching,
     super.key,
   });
 
   final Async<List<EventExtractModel>>? eventResult;
+  final bool isSearching;
 
   @override
   State<FavoritesScreenWindow> createState() => _FavoritesScreenWindowState();

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:cantemus_mobile/features/creation_feature/create_folder_screen/create_folder_screen.dart';
 import 'package:cantemus_mobile/features/favorites_screen_feature/favorites_screen_display/favorites_empty.dart';
@@ -18,18 +20,29 @@ class FavoritesScreen extends StatefulWidget {
   const FavoritesScreen({
     this.eventResult,
     this.isConnected,
+    this.searchedEvent,
+    this.onSearchPokemon,
+    this.onDeleteInput,
     super.key,
   });
 
   final Async<List<EventExtractModel>>? eventResult;
+  final List<EventExtractModel>? searchedEvent;
   final bool? isConnected;
+  final Function(String)? onSearchPokemon;
+  final VoidCallback? onDeleteInput;
 
   @override
   State<FavoritesScreen> createState() => _FavoritesScreenState();
 }
 
-class _FavoritesScreenState extends State<FavoritesScreen> {
+class _FavoritesScreenState extends State<FavoritesScreen>
+{
+
   TextEditingController sharedSearch = TextEditingController();
+  late bool isSearching = false;
+  late Timer _debounce;
+
   @override
   void dispose() {
     sharedSearch.dispose();
@@ -42,8 +55,15 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   @override
   Widget build(BuildContext context) {
     final screens = [
-      FavoritesViewList(eventResult: widget.eventResult),
-      FavoritesScreenWindow(eventResult: widget.eventResult),
+      FavoritesViewList(
+        eventResult: widget.eventResult,
+        isSearching: isSearching,
+      ),
+      FavoritesScreenWindow(
+        eventResult: widget.eventResult,
+        isSearching: isSearching,
+      ),
+      
     ];
 
     return Scaffold(
