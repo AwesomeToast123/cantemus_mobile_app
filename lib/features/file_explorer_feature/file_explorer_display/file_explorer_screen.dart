@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:cantemus_mobile/features/creation_feature/create_folder_screen/create_folder_screen.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_empty.dart';
@@ -40,7 +42,21 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
   List<bool> isSelect = [true, false];
   bool isEmpty = false;
   late bool isSearching = false;
+  late Timer _debounce;
 
+  @override
+  void initState() {
+    sharedSearch = TextEditingController();
+    isSearching = false;
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _deleteSearchInput();
+    _debounce.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +84,11 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
                   mainAxisAlignment: MainAxisAlignment.end,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    SearchBarWidget(searchText: sharedSearch),
+                    SearchBarWidget(
+                      searchText: sharedSearch,
+                      onDeleteInput: _deleteSearchInput,
+                      onSearchEvents: _searchEvent,
+                    ),
                     const Gap(gapFileExplorerScreenTop),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -129,5 +149,18 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
         innerColor: gold,
       ),
     );
+  }
+
+  void _searchEvent(String text) {
+    _debounce = Timer(const Duration(milliseconds: 1000), () {
+      widget.onSearchPokemon!(text);
+      setState(() => isSearching = true);
+    });
+  }
+
+  void _deleteSearchInput() {
+    widget.onDeleteInput;
+    sharedSearch.clear();
+    setState(() => isSearching = false);
   }
 }

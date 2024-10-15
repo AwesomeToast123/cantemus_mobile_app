@@ -47,7 +47,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                 color: brown,
               ),
               suffixIcon: IconButton(
-                      onPressed: () => widget.onDeleteInput,
+                      onPressed: widget.onDeleteInput,
                       icon: const Icon(
                         FontAwesomeIcons.solidCircleXmark,
                         color: brown,

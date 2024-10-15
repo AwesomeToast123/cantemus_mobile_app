@@ -36,16 +36,22 @@ class FavoritesScreen extends StatefulWidget {
   State<FavoritesScreen> createState() => _FavoritesScreenState();
 }
 
-class _FavoritesScreenState extends State<FavoritesScreen>
-{
-
+class _FavoritesScreenState extends State<FavoritesScreen> {
   TextEditingController sharedSearch = TextEditingController();
   late bool isSearching = false;
   late Timer _debounce;
 
   @override
+  void initState() {
+    sharedSearch = TextEditingController();
+    isSearching = false;
+    super.initState();
+  }
+
+  @override
   void dispose() {
-    sharedSearch.dispose();
+    _deleteSearchInput();
+    _debounce.cancel();
     super.dispose();
   }
 
@@ -63,7 +69,6 @@ class _FavoritesScreenState extends State<FavoritesScreen>
         eventResult: widget.eventResult,
         isSearching: isSearching,
       ),
-      
     ];
 
     return Scaffold(
@@ -79,7 +84,11 @@ class _FavoritesScreenState extends State<FavoritesScreen>
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SearchBarWidget(searchText: sharedSearch),
+                    SearchBarWidget(
+                      searchText: sharedSearch,
+                      onDeleteInput: _deleteSearchInput,
+                      onSearchEvents: _searchEvent,
+                    ),
                     const Gap(gapSharedScreenTop),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -140,5 +149,18 @@ class _FavoritesScreenState extends State<FavoritesScreen>
         innerColor: gold,
       ),
     );
+  }
+
+  void _searchEvent(String text) {
+    _debounce = Timer(const Duration(milliseconds: 1000), () {
+      widget.onSearchPokemon!(text);
+      setState(() => isSearching = true);
+    });
+  }
+
+  void _deleteSearchInput() {
+    widget.onDeleteInput;
+    sharedSearch.clear();
+    setState(() => isSearching = false);
   }
 }
