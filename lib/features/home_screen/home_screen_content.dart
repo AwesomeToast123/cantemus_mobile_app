@@ -33,14 +33,14 @@ class _HomeScreenContentState extends State<HomeScreenContent> {
         (data) {
           if (data.isEmpty) {
             return SingleChildScrollView(
-              child: ListView.builder(
-                itemCount: itemCountPlaceHolderValue,
-                itemBuilder: (context, index) {
-                  return Container(
-                    height: eventListHeight,
-                    decoration: const BoxDecoration(color: gold),
-                    padding: const EdgeInsets.all(paddingHomeScreen),
-                    child: Column(
+              child: Container(
+                height: eventListHeight,
+                decoration: const BoxDecoration(color: gold),
+                padding: const EdgeInsets.all(paddingHomeScreen),
+                child: ListView.builder(
+                  itemCount: itemCountPlaceHolderValue,
+                  itemBuilder: (context, index) {
+                    return Column(
                       children: [
                         WelcomeNameConnector(
                           isGuest: widget.isGuest,
@@ -54,9 +54,9 @@ class _HomeScreenContentState extends State<HomeScreenContent> {
                         const Gap(gapBetweenHomeScreenWidget),
                         const ArchivedItemsWidget(isEmpty: true),
                       ],
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
             );
           }
