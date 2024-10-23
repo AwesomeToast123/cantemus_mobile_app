@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/features/events_screen_feature/events_screen_connector.dart';
 import 'package:flutter/material.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/widgets/home_widgets/empty_widget.dart';
@@ -23,7 +24,7 @@ class _ArchivedItemsWidgetState extends State<ArchivedItemsWidget> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        HeaderCardWidget(title: archivedItemsText, navigateScreen: () {}),
+        HeaderCardWidget(title: archivedItemsText, navigateScreen: () => const EventsScreenConnector()),
         const EmptyWidget(),
       ],
     );

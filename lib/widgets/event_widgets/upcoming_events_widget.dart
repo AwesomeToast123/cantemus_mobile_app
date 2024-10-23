@@ -1,5 +1,5 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
-import 'package:cantemus_mobile/features/events_screen_feature/event_list_screen/events_list_screen.dart';
+import 'package:cantemus_mobile/features/events_screen_feature/events_screen_connector.dart';
 import 'package:cantemus_mobile/widgets/event_widgets/sub_widgets/upcoming_events_card_display.dart';
 import 'package:cantemus_mobile/widgets/home_widgets/empty_widget.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +8,7 @@ import 'package:cantemus_mobile/widgets/home_widgets/sub_widgets/header_card.dar
 
 class UpcomingEventsWidget extends StatefulWidget {
   const UpcomingEventsWidget({
+    required this.isHome,
     this.eventDetails,
     super.key,
   });
@@ -16,6 +17,8 @@ class UpcomingEventsWidget extends StatefulWidget {
   State<UpcomingEventsWidget> createState() => _UpcomingEventsWidgetState();
 
   final EventExtractModel? eventDetails;
+  final bool isHome;
+
 }
 
 class _UpcomingEventsWidgetState extends State<UpcomingEventsWidget> {
@@ -39,7 +42,7 @@ class _UpcomingEventsWidgetState extends State<UpcomingEventsWidget> {
             navigateScreen: () => Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => const EventsScreen(),
+                builder: (context) => const EventsScreenConnector(),
               ),
             ),
           ),

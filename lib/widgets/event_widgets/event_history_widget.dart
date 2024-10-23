@@ -1,4 +1,4 @@
-import 'package:cantemus_mobile/features/events_screen_feature/event_list_screen/events_list_screen.dart';
+import 'package:cantemus_mobile/features/events_screen_feature/events_screen_connector.dart';
 import 'package:cantemus_mobile/widgets/event_widgets/sub_widgets/upcoming_events_card_display.dart';
 import 'package:cantemus_mobile/widgets/home_widgets/empty_widget.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +24,9 @@ class _EventHistoryWidgetsState extends State<EventHistoryWidgets> {
             title: eventsHistoryText,
             navigateScreen: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const EventsScreen()),
+              MaterialPageRoute(
+                builder: (context) => const EventsScreenConnector(),
+              ),
             ),
           ),
           isEmpty ? const EmptyWidget() : const UpcomingEventsCardDisplay(),

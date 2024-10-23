@@ -12,8 +12,7 @@ class GetEventAction extends LoadingAction {
 
   @override
   Future<AppState> reduce() async {
-    final events =
-        await ApiService().eventApi.getEventPost(offset: 5, limit: 15);
+    final events = await ApiService().eventApi.getEventPost(offset: 0, limit: 25);
     return state.copyWith(extractEvents: events);
   }
 }

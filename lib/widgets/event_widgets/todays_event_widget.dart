@@ -1,3 +1,4 @@
+
 import 'package:cantemus_mobile/features/events_screen_feature/event_detail_screen/event_detail_content.dart';
 import 'package:cantemus_mobile/widgets/event_widgets/todays_event_empty_widget.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,7 @@ import 'package:cantemus_mobile/misc/themes.dart';
 class TodaysEventWidget extends StatelessWidget {
   const TodaysEventWidget({
     required this.isEmpty,
+    required this.isHome,
     this.eventTitle,
     this.eventLocation,
     this.eventId,
@@ -21,6 +23,7 @@ class TodaysEventWidget extends StatelessWidget {
   });
 
   final bool isEmpty;
+  final bool isHome;
   final String? eventTitle;
   final String? eventLocation;
   final String? eventId;
@@ -89,7 +92,7 @@ class TodaysEventWidget extends StatelessWidget {
                   ),
                 ),
                 const Gap(gapBetweenViewMoreAndPlace),
-                InkWell(
+                isHome == true ? InkWell(
                   onTap: () {
                     Navigator.push(
                       context,
@@ -124,7 +127,7 @@ class TodaysEventWidget extends StatelessWidget {
                       ],
                     ),
                   ),
-                ),
+                ) : Container(),
               ],
             ),
           )
