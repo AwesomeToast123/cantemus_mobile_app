@@ -5,6 +5,8 @@ import 'package:cantemus_mobile/api/handler/event_api_invite.dart';
 import 'package:cantemus_mobile/api/handler/guest_api.dart';
 import 'package:cantemus_mobile/api/handler/users_api.dart';
 
+import 'handler/favorite_api.dart';
+
 class ApiService {
   static final ApiService _apiService = ApiService._internal();
 
@@ -25,7 +27,14 @@ class ApiService {
 
   GuestApi? _guestApi;
 
+  FavoriteApi? _favoriteApi;
+
   EventApiInvite? _eventApiInvite;
+
+  FavoriteApi get favoriteApi => _favoriteApi ??= FavoriteApi(
+        apiClient: _apiClient,
+        baseUrl: _baseUrl,
+      );
 
   GuestApi get guestApi => _guestApi ??= GuestApi(
         apiClient: _apiClient,

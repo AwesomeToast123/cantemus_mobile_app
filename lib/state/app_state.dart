@@ -19,6 +19,7 @@ class AppState with _$AppState {
     @Default(<EventModel>[]) List<EventModel> filterEvents,
     @Default(<GuestListModel>[]) List<GuestListModel> guestList,
     @Default(<EventExtractModel>[]) List<EventExtractModel> eventSearch,
+    @Default(<EventExtractModel>[]) List<EventExtractModel> favoriteList,
     @Default(null) EventExtractModel? eventDetail,
     @Default(null) ProfileExtractModel? profile,
     @Default(null) SignInModel? signIn,
