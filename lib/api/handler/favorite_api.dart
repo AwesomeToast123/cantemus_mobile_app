@@ -44,7 +44,7 @@ class FavoriteApi {
     try {
       final Response response = await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
         "jsonrpc": "2.0",
-        "method": "files.FavoriteList",
+        "method": "files.FavoriteRemove",
         "params": [
           {
             "items": [],
