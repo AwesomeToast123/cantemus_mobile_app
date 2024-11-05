@@ -163,6 +163,7 @@ const welcomeGuestText = "Welcome Guest";
 const noResultsFoundText = "No Results Found";
 const entireEventEmptyText = "Entire event tabs are empty";
 const entireEventEmptySuggestion = "one of the tabs must be populated";
+const eventAddedToFavoriteText = "Event added to favorites";
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -409,7 +410,7 @@ const double titleHeaderEventDetail = 32;
 const double tagChipWidth = 80;
 const double tagChipHeight = 30;
 const double circularRadiusTagChip = 5;
-const double paddingTitleRight = 10;
+const double paddingTitleRight = 1;
 const double imageHeight = 180;
 const double radiusCircularImageDetail = 10;
 const double eventPieceHeightSizedBox = 150;

@@ -1,5 +1,6 @@
 import 'package:cantemus_mobile/api/api_service.dart';
 import 'package:cantemus_mobile/features/events_screen_feature/event_update_screen/update_event_body.dart';
+import 'package:cantemus_mobile/features/favorites_screen_feature/favorite_screen_connector.dart';
 import 'package:cantemus_mobile/widgets/event_widgets/event_detail_widget/event_tag_chip.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -7,7 +8,7 @@ import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 
-class EventDetailHeader extends StatelessWidget {
+class EventDetailHeader extends StatefulWidget {
   const EventDetailHeader({
     required this.description,
     required this.image,
@@ -22,6 +23,13 @@ class EventDetailHeader extends StatelessWidget {
   final String description;
   final String id;
   final String eventId;
+
+  @override
+  State<EventDetailHeader> createState() => _EventDetailHeaderState();
+}
+
+class _EventDetailHeaderState extends State<EventDetailHeader> {
+  bool isClicked = true;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +52,9 @@ class EventDetailHeader extends StatelessWidget {
           child: null,
         ),
         Padding(
-          padding: const EdgeInsets.only(right: paddingTitleRight),
+          padding: const EdgeInsets.only(
+            left: paddingTitleRight,
+          ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -53,7 +63,7 @@ class EventDetailHeader extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Text(
-                    title,
+                    widget.title,
                     style: const TextStyle(
                       color: brown,
                       fontWeight: FontWeight.bold,
@@ -66,23 +76,56 @@ class EventDetailHeader extends StatelessWidget {
               const Gap(gapEventDetailHeaderSeparator),
               IconButton(
                 onPressed: () async {
-                  await ApiService().eventApi.deleteEvent(eventId: eventId);
+                  await ApiService()
+                      .eventApi
+                      .deleteEvent(eventId: widget.eventId);
                   Navigator.pop(context);
                 },
-                icon: const FaIcon(FontAwesomeIcons.trash,
-                    size: iconSizeEventHeader),
+                icon: const FaIcon(
+                  FontAwesomeIcons.trash,
+                  size: iconSizeEventHeader,
+                ),
               ),
               IconButton(
                 onPressed: () async {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => UpdateEventBody(eventId: eventId),
+                      builder: (context) =>
+                          UpdateEventBody(eventId: widget.eventId),
                     ),
                   );
                 },
-                icon: const FaIcon(FontAwesomeIcons.arrowsRotate,
-                    size: iconSizeEventHeader),
+                icon: const FaIcon(
+                  FontAwesomeIcons.arrowsRotate,
+                  size: iconSizeEventHeader,
+                ),
+              ),
+              IconButton(
+                onPressed: () async {
+                  setState(() {
+                    isClicked = !isClicked;
+                  });
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        incorrectEmailAndPassword,
+                        style: TextStyle(color: white),
+                      ),
+                      backgroundColor: brown,
+                    ),
+                  );
+                },
+                icon: isClicked == true
+                    ? const FaIcon(
+                        FontAwesomeIcons.star,
+                        size: iconSizeEventHeader,
+                      )
+                    : const FaIcon(
+                        FontAwesomeIcons.solidStar,
+                        size: iconSizeEventHeader,
+                      ),
               ),
             ],
           ),
@@ -105,7 +148,7 @@ class EventDetailHeader extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(left: paddingBiographyLeft),
                 child: Text(
-                  description,
+                  widget.description,
                   style: const TextStyle(
                     color: charcoal,
                     fontWeight: FontWeight.w600,
