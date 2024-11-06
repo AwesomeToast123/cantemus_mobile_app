@@ -1,5 +1,5 @@
-import 'package:cantemus_mobile/widgets/event_widgets/event_detail_widget/event_tag_chip.dart';
 import 'package:cantemus_mobile/widgets/event_widgets/event_header_buttons.dart';
+import 'package:cantemus_mobile/widgets/event_widgets/event_header_tags.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -69,7 +69,7 @@ class _EventDetailHeaderState extends State<EventDetailHeader> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                EventTagChip(tagName: tagTextPlaceHolder),
+                EventHeaderTags(tagName: tagTextPlaceHolder)
               ],
             ),
           ],
