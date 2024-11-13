@@ -1,3 +1,4 @@
+import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 
@@ -19,22 +20,22 @@ class _ChatRoomListContentState extends State<ChatRoomListContent> {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(height: 100),
+          const SizedBox(height: chatRoomList),
           const Text(
-            "Chat Groups",
+            chatGroupsText,
             style: TextStyle(
               color: white,
-              fontSize: 40,
+              fontSize: fontSizeChat,
               fontWeight: FontWeight.w700,
             ),
           ),
           Container(
-            padding: const EdgeInsets.only(top: 710),
+            padding: const EdgeInsets.only(top: containerPaddingChat),
             decoration: const BoxDecoration(
               color: white,
               borderRadius: BorderRadiusDirectional.only(
-                topEnd: Radius.circular(15),
-                topStart: Radius.circular(15),
+                topEnd: Radius.circular(radiusCircularChat),
+                topStart: Radius.circular(radiusCircularChat),
               ),
             ),
           ),

@@ -164,6 +164,7 @@ const noResultsFoundText = "No Results Found";
 const entireEventEmptyText = "Entire event tabs are empty";
 const entireEventEmptySuggestion = "one of the tabs must be populated";
 const eventAddedToFavoriteText = "Event added to favorites";
+const chatGroupsText = "Chat Groups";
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -323,7 +324,7 @@ const double gapButtonSortItemSeparator = 20;
 const double gapSearchBarLandScapeIconSeparator = 120;
 const double gapLandScapeSeparator = 10;
 const double gapToggleButtonAndSortButtonSeparator = 10;
-const double gapEventDetailHeaderSeparator = 90;
+const double gapEventDetailHeaderSeparator = 35;
 const double gapAuthSuccessHeader = 20;
 const double gapAuthSuccessButton = 200;
 const double gapProfileGuestHeader = 20;
@@ -626,3 +627,9 @@ const double paddingOfflineFirstText = 25;
 
 //no results
 const double fontSizeNoResultsFound = 24;
+
+//chat_room_list_content
+const double chatRoomList = 100;
+const double fontSizeChat = 40;
+const double containerPaddingChat = 710;
+const double radiusCircularChat = 15;

@@ -5,7 +5,8 @@ class ChatRoomList extends StatelessWidget {
   const ChatRoomList({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context)
+  {
     return const Scaffold(
       body: ChatRoomListContent(),
     );

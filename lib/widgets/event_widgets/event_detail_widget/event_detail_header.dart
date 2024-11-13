@@ -69,7 +69,7 @@ class _EventDetailHeaderState extends State<EventDetailHeader> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                EventHeaderTags(tagName: tagTextPlaceHolder)
+                EventHeaderTags(tagName: tagTextPlaceHolder),
               ],
             ),
           ],
