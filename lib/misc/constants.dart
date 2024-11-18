@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 const titleText = "Cantemus";
 const signInText = "Sign In";
 const signUpTextHeader = "Sign Up";
@@ -165,6 +167,7 @@ const entireEventEmptyText = "Entire event tabs are empty";
 const entireEventEmptySuggestion = "one of the tabs must be populated";
 const eventAddedToFavoriteText = "Event added to favorites";
 const chatGroupsText = "Chat Groups";
+const addedToFavoritesText = "Added to favorites";
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -205,7 +208,9 @@ const double sizedBoxWidth = 180;
 const double containerHeight = 65;
 const double eventNameFont = 15;
 const double eventDescriptionFont = 13;
+const double mediaQueryMultiplierWidth = 0.4;
 const double eventDescriptionFontWindow = 15;
+const double paddingUpcomingEvents = 10;
 
 //Events List screen
 const double eventListHeight = 1000;
@@ -324,7 +329,7 @@ const double gapButtonSortItemSeparator = 20;
 const double gapSearchBarLandScapeIconSeparator = 120;
 const double gapLandScapeSeparator = 10;
 const double gapToggleButtonAndSortButtonSeparator = 10;
-const double gapEventDetailHeaderSeparator = 35;
+const double gapEventDetailHeaderSeparator = 85;
 const double gapAuthSuccessHeader = 20;
 const double gapAuthSuccessButton = 200;
 const double gapProfileGuestHeader = 20;

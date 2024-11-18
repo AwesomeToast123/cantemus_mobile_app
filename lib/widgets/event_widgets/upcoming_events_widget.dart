@@ -18,7 +18,6 @@ class UpcomingEventsWidget extends StatefulWidget {
 
   final EventExtractModel? eventDetails;
   final bool isHome;
-
 }
 
 class _UpcomingEventsWidgetState extends State<UpcomingEventsWidget> {
@@ -27,12 +26,13 @@ class _UpcomingEventsWidgetState extends State<UpcomingEventsWidget> {
   @override
   Widget build(BuildContext context) {
     setState(() {
-      if (widget.eventDetails == null) {
-        isEmpty = true;
-      } else {
-        isEmpty = false;
-      }
-    });
+        if (widget.eventDetails == null) {
+          isEmpty = true;
+        } else {
+          isEmpty = false;
+        }
+      },
+    );
 
     return Material(
       child: Column(
@@ -56,8 +56,8 @@ class _UpcomingEventsWidgetState extends State<UpcomingEventsWidget> {
                   eventBegins: widget.eventDetails!.beginAtEvent,
                   eventId: widget.eventDetails!.uuid,
                 ),
-        ],
-      ),
+           ],
+       ),
     );
   }
 }

@@ -48,32 +48,22 @@ class _EventDetailHeaderState extends State<EventDetailHeader> {
           ),
           child: null,
         ),
-        Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            Row(
-              children: [
-                Text(
-                  widget.title,
-                  style: const TextStyle(
-                    color: brown,
-                    fontWeight: FontWeight.bold,
-                    fontSize: titleHeaderEventDetail,
-                  ),
-                ),
-                const Gap(gapEventDetailHeaderSeparator),
-                EventHeaderButtons(eventId: widget.eventId),
-              ],
+            Text(
+              widget.title,
+              style: const TextStyle(
+                color: brown,
+                fontWeight: FontWeight.bold,
+                fontSize: titleHeaderEventDetail,
+              ),
             ),
-            const Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                EventHeaderTags(tagName: tagTextPlaceHolder),
-              ],
-            ),
+            const Gap(gapEventDetailHeaderSeparator),
+            EventHeaderButtons(eventId: widget.eventId),
           ],
         ),
+        const EventHeaderTags(tagName: tagTextPlaceHolder),
         Container(
           padding: const EdgeInsets.all(paddingBiography),
           child: Column(

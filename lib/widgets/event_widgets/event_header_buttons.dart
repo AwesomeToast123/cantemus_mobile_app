@@ -23,6 +23,7 @@ class _EventHeaderButtonsState extends State<EventHeaderButtons> {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         IconButton(
           onPressed: () async {
@@ -53,11 +54,10 @@ class _EventHeaderButtonsState extends State<EventHeaderButtons> {
             setState(() {
               isClicked = !isClicked;
             });
-
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text(
-                  incorrectEmailAndPassword,
+                  addedToFavoritesText,
                   style: TextStyle(color: white),
                 ),
                 backgroundColor: brown,

@@ -1,3 +1,4 @@
+import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/events_screen_feature/event_detail_screen/event_detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -33,7 +34,6 @@ class UpcomingEventsCardDisplay extends StatefulWidget {
 }
 
 class _UpcomingEventsCardDisplayState extends State<UpcomingEventsCardDisplay> {
-  @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: ListView.builder(
@@ -60,51 +60,56 @@ class _UpcomingEventsCardDisplayState extends State<UpcomingEventsCardDisplay> {
             child: Container(
               height: containerHeight,
               decoration: const BoxDecoration(color: white),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  FittedBox(
-                    alignment: Alignment.centerRight,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          width: sizedBoxWidth,
-                          child: Text(
-                            widget.eventTitle ?? upcomingEventNamePlaceHolder,
-                            style: const TextStyle(
-                              fontSize: eventNameFont,
-                              color: brown,
-                              fontWeight: FontWeight.bold,
+              child: Padding(
+                padding: const EdgeInsets.all(paddingUpcomingEvents),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    FittedBox(
+                      alignment: Alignment.centerRight,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            width: sizedBoxWidth,
+                            child: Text(
+                              widget.eventTitle ?? upcomingEventNamePlaceHolder,
+                              style: const TextStyle(
+                                fontSize: eventNameFont,
+                                color: brown,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
-                        ),
-                        Text(widget.eventBegins ?? placeHolderDate),
-                      ],
+                          Text(widget.eventBegins ?? placeHolderDate),
+                        ],
+                      ),
                     ),
-                  ),
-                  const FittedBox(
-                    alignment: Alignment.centerRight,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        SizedBox(
-                          width: sizedBoxWidth,
-                          child: Text(
-                            placeHolderDescription,
-                            style: TextStyle(
-                              color: boldGray,
-                              fontSize: eventDescriptionFont,
-                              fontWeight: FontWeight.w400,
+                    FittedBox(
+                      alignment: Alignment.center,
+                      fit: BoxFit.fitWidth,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          SizedBox(
+                            width:
+                                context.screenWidth * mediaQueryMultiplierWidth,
+                            child: const Text(
+                              placeHolderDescription,
+                              style: TextStyle(
+                                color: boldGray,
+                                fontSize: eventDescriptionFont,
+                                fontWeight: FontWeight.w400,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           );
