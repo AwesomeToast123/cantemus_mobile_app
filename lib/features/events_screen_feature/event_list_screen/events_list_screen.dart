@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/widgets/event_widgets/event_history_widget.dart';
 import 'package:cantemus_mobile/widgets/event_widgets/todays_event_widget.dart';
@@ -29,7 +30,7 @@ class _EventsScreenState extends State<EventsScreen> {
           if (data.isEmpty) {
             return SingleChildScrollView(
               child: Container(
-                height: eventListHeight,
+                height: context.screenHeight,
                 decoration: const BoxDecoration(color: gold),
                 padding: const EdgeInsets.all(paddingHomeScreen),
                 child: const Column(
@@ -50,8 +51,9 @@ class _EventsScreenState extends State<EventsScreen> {
               ),
             );
           }
+
           return SizedBox(
-            height: eventListHeight,
+            height: context.screenHeight,
             child: ListView.builder(
               itemCount: itemCountPlaceHolderValue,
               itemBuilder: (context, index) {

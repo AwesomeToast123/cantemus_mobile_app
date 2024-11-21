@@ -629,6 +629,7 @@ const int itemCountScreenBody = 1;
 const double paddingOfflineScreen = 20;
 const double paddingOfflineSecondText = 10;
 const double paddingOfflineFirstText = 25;
+const double screenHeightValue = 1.2;
 
 //no results
 const double fontSizeNoResultsFound = 24;

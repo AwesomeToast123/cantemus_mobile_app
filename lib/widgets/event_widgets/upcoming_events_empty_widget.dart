@@ -16,7 +16,11 @@ class UpcomingEventsEmptyWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(FontAwesomeIcons.boxOpen, size: iconSizeCard, color: brown),
+          Icon(
+            FontAwesomeIcons.boxOpen,
+            size: iconSizeCard,
+            color: brown,
+          ),
           Text(
             noItemsHere,
             style: TextStyle(

@@ -89,7 +89,7 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
                 const FileExplorerConnector(),
               ];
               return SizedBox(
-                height: context.screenHeight * 1.2,
+                height: context.screenHeight * screenHeightValue,
                 child: GestureDetector(
                   child: screens[_selectedIndex],
                 ),
