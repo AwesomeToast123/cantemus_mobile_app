@@ -37,28 +37,23 @@ class _HomeScreenContentState extends State<HomeScreenContent> {
                 height: eventListHeight,
                 decoration: const BoxDecoration(color: gold),
                 padding: const EdgeInsets.all(paddingHomeScreen),
-                child: ListView.builder(
-                  itemCount: itemCountPlaceHolderValue,
-                  itemBuilder: (context, index) {
-                    return Column(
-                      children: [
-                        WelcomeNameConnector(
-                          isGuest: widget.isGuest,
-                        ),
-                        const Gap(gapBetweenHomeScreenWidget),
-                        const TodaysEventWidget(
-                          isEmpty: true,
-                          isHome: true,
-                        ),
-                        const Gap(gapBetweenHomeScreenWidget),
-                        const UpcomingEventsWidget(isHome: true),
-                        const Gap(gapBetweenHomeScreenWidget),
-                        const MyItemsWidget(isEmpty: true),
-                        const Gap(gapBetweenHomeScreenWidget),
-                        const ArchivedItemsWidget(isEmpty: true),
-                      ],
-                    );
-                  },
+                child: Column(
+                  children: [
+                    WelcomeNameConnector(
+                      isGuest: widget.isGuest,
+                    ),
+                    const Gap(gapBetweenHomeScreenWidget),
+                    const TodaysEventWidget(
+                      isEmpty: true,
+                      isHome: true,
+                    ),
+                    const Gap(gapBetweenHomeScreenWidget),
+                    const UpcomingEventsWidget(isHome: true),
+                    const Gap(gapBetweenHomeScreenWidget),
+                    const MyItemsWidget(isEmpty: true),
+                    const Gap(gapBetweenHomeScreenWidget),
+                    const ArchivedItemsWidget(isEmpty: true),
+                  ],
                 ),
               ),
             );

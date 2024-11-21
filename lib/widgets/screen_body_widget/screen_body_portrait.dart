@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/events_screen_feature/events_screen_connector.dart';
 import 'package:cantemus_mobile/features/favorites_screen_feature/favorite_screen_connector.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_connector.dart';
@@ -71,7 +72,7 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
               const FileExplorerConnector(),
             ];
             return SizedBox(
-              height: MediaQuery.of(context).size.height,
+              height: context.screenHeight,
               child: GestureDetector(
                 child: screens[_selectedIndex],
               ),
@@ -88,7 +89,7 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
                 const FileExplorerConnector(),
               ];
               return SizedBox(
-                height: MediaQuery.of(context).size.height,
+                height: context.screenHeight * 1.2,
                 child: GestureDetector(
                   child: screens[_selectedIndex],
                 ),

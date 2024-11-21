@@ -15,6 +15,7 @@ class UpcomingEventsCardDisplay extends StatefulWidget {
     this.eventImage,
     this.eventBegins,
     this.eventId,
+    this.eventUuid,
     super.key,
   });
 
@@ -27,6 +28,7 @@ class UpcomingEventsCardDisplay extends StatefulWidget {
   final String? eventImage;
   final String? eventBegins;
   final String? eventId;
+  final String? eventUuid;
 
   @override
   State<UpcomingEventsCardDisplay> createState() =>
@@ -34,6 +36,7 @@ class UpcomingEventsCardDisplay extends StatefulWidget {
 }
 
 class _UpcomingEventsCardDisplayState extends State<UpcomingEventsCardDisplay> {
+  @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: ListView.builder(
@@ -53,7 +56,7 @@ class _UpcomingEventsCardDisplayState extends State<UpcomingEventsCardDisplay> {
                   pieces: widget.eventPieces ?? placeHolderPieces,
                   image: widget.eventImage ?? imagePlaceHolder,
                   eventId: widget.eventId ?? blankText,
-                  id: "1",
+                  uuid: widget.eventUuid ?? blankText,
                 ),
               ),
             ),
@@ -94,14 +97,13 @@ class _UpcomingEventsCardDisplayState extends State<UpcomingEventsCardDisplay> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           SizedBox(
-                            width:
-                                context.screenWidth * mediaQueryMultiplierWidth,
+                            width: context.screenWidth * mediaQueryMultiplierWidth,
                             child: const Text(
                               placeHolderDescription,
                               style: TextStyle(
                                 color: boldGray,
                                 fontSize: eventDescriptionFont,
-                                fontWeight: FontWeight.w400,
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
                           ),
