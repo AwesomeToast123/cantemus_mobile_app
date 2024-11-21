@@ -10,8 +10,8 @@ class EventDetailScreen extends StatelessWidget {
     required this.guest,
     required this.pieces,
     required this.image,
-    required this.id,
     required this.eventId,
+    required this.uuid,
     super.key,
   });
 
@@ -22,9 +22,9 @@ class EventDetailScreen extends StatelessWidget {
   final String guest;
   final String pieces;
   final String image;
-  final String id;
   final String eventId;
-
+  final String uuid;
+  
   @override
   Widget build(BuildContext context) {
     return EventDetailBody(
@@ -36,7 +36,7 @@ class EventDetailScreen extends StatelessWidget {
       guest: guest,
       pieces: pieces,
       image: image,
-      id: id,
+      id: uuid,
     );
   }
 }
