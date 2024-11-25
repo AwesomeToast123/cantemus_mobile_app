@@ -1,3 +1,4 @@
+import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -51,7 +52,9 @@ class _MyItemsCardDisplayState extends State<MyItemsCardDisplay> {
                             ),
                           ),
                         ),
-                        Text(widget.eventDateBegin ?? placeHolderDate),
+                        Text(
+                          context.cutDate(widget.eventDateBegin.toString()),
+                        ),
                       ],
                     ),
                   ],

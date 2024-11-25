@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/folder_content_screen/folder_content_display/folder_content_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
@@ -8,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 
-class SharedItemCard extends StatefulWidget {
+class SharedItemCard extends StatelessWidget {
   const SharedItemCard({
     this.title = "Choir Rehearsal",
     this.dateModified = "13-02-2023",
@@ -27,11 +28,6 @@ class SharedItemCard extends StatefulWidget {
   final EventExtractModel? event;
 
   @override
-  State<SharedItemCard> createState() => _SharedItemCardState();
-}
-
-class _SharedItemCardState extends State<SharedItemCard> {
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: gold,
@@ -41,12 +37,13 @@ class _SharedItemCardState extends State<SharedItemCard> {
           GestureDetector(
             onTap: () => Navigator.push(
               context,
-              widget.isFolder
+              isFolder
                   ? MaterialPageRoute(
-                builder: (context) =>
-                    FolderContentScreen(title: widget.title),
-              )
-                  : MaterialPageRoute(builder: (context) => Container()),
+                      builder: (context) => FolderContentScreen(title: title),
+                    )
+                  : MaterialPageRoute(
+                      builder: (context) => Container(),
+                    ),
             ),
             child: Container(
               height: containerHeight,
@@ -79,15 +76,15 @@ class _SharedItemCardState extends State<SharedItemCard> {
                               child: CircleAvatar(
                                 backgroundColor: brown,
                                 child: CircleAvatar(
-                                  child: widget.isFolder
+                                  child: isFolder
                                       ? const Icon(
-                                    FontAwesomeIcons.solidFolder,
-                                  )
+                                          FontAwesomeIcons.solidFolder,
+                                        )
                                       : fileTypeIcon(
-                                    mark: widget.fileExtension,
-                                    size: iconDefaultSize,
-                                    color: white,
-                                  ),
+                                          mark: fileExtension,
+                                          size: iconDefaultSize,
+                                          color: white,
+                                        ),
                                 ),
                               ),
                             ),
@@ -101,7 +98,7 @@ class _SharedItemCardState extends State<SharedItemCard> {
                           SizedBox(
                             width: sizedBoxWidth,
                             child: Text(
-                              widget.title,
+                              title,
                               style: const TextStyle(
                                 fontSize: eventNameFont,
                                 color: brown,
@@ -126,8 +123,11 @@ class _SharedItemCardState extends State<SharedItemCard> {
                                   ),
                                   text: sharedHeaderText,
                                   children: [
+                                    const TextSpan(text: stringSpacer),
                                     TextSpan(
-                                      text: widget.dateModified,
+                                      text: context.cutDate(
+                                        dateModified.toString(),
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -146,7 +146,8 @@ class _SharedItemCardState extends State<SharedItemCard> {
                           showDialog(
                             context: context,
                             builder: (context) => const DialogShareWidget(
-                                title: upcomingEventNamePlaceHolder),
+                              title: upcomingEventNamePlaceHolder,
+                            ),
                           );
                         },
                         icon: const Icon(

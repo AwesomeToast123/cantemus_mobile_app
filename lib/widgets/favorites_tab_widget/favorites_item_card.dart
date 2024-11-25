@@ -1,3 +1,4 @@
+import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/folder_content_screen/folder_content_display/folder_content_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
@@ -7,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 
-class FavoritesItemCard extends StatefulWidget {
+class FavoritesItemCard extends StatelessWidget {
   const FavoritesItemCard({
     this.title = "Choir Rehearsal",
     this.dateModified = "13-02-2023",
@@ -24,11 +25,6 @@ class FavoritesItemCard extends StatefulWidget {
   final bool isFolder;
 
   @override
-  State<FavoritesItemCard> createState() => _FavoritesItemCardState();
-}
-
-class _FavoritesItemCardState extends State<FavoritesItemCard> {
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: gold,
@@ -38,10 +34,10 @@ class _FavoritesItemCardState extends State<FavoritesItemCard> {
           GestureDetector(
             onTap: () => Navigator.push(
               context,
-              widget.isFolder
+              isFolder
                   ? MaterialPageRoute(
                       builder: (context) => FolderContentScreen(
-                        title: widget.title,
+                        title: title,
                       ),
                     )
                   : MaterialPageRoute(builder: (context) => Container()),
@@ -62,14 +58,14 @@ class _FavoritesItemCardState extends State<FavoritesItemCard> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       const Gap(gapFavoriteCardSeparator),
-                      widget.isFolder
+                      isFolder
                           ? const Icon(
                               FontAwesomeIcons.solidFolder,
                               size: iconSizeItemCard,
                               color: brown,
                             )
                           : fileTypeIcon(
-                              mark: widget.fileExtension,
+                              mark: fileExtension,
                               size: iconSizeItemCard,
                             ),
                       const Gap(gapFavoriteCardSeparator),
@@ -80,7 +76,7 @@ class _FavoritesItemCardState extends State<FavoritesItemCard> {
                           SizedBox(
                             width: sizedBoxWidth,
                             child: Text(
-                              widget.title,
+                              title,
                               style: const TextStyle(
                                 fontSize: eventNameFont,
                                 color: brown,
@@ -108,10 +104,15 @@ class _FavoritesItemCardState extends State<FavoritesItemCard> {
                                     color: brown,
                                     fontWeight: FontWeight.bold,
                                   ),
-                                  text: modifiedText,
+                                  text: addedAtText,
                                   children: [
+                                    const TextSpan(
+                                      text: stringSpacer,
+                                    ),
                                     TextSpan(
-                                      text: widget.dateModified,
+                                      text: context.cutDate(
+                                        dateModified.toString(),
+                                      ),
                                     ),
                                   ],
                                 ),

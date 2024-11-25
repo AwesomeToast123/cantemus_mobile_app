@@ -38,6 +38,8 @@ class UpcomingEventsCardDisplay extends StatefulWidget {
 class _UpcomingEventsCardDisplayState extends State<UpcomingEventsCardDisplay> {
   @override
   Widget build(BuildContext context) {
+    String? cutDate = "Date Posted:" + widget.eventBegins!.substring(0, 10);
+
     return SingleChildScrollView(
       child: ListView.builder(
         shrinkWrap: true,
@@ -85,7 +87,11 @@ class _UpcomingEventsCardDisplayState extends State<UpcomingEventsCardDisplay> {
                               ),
                             ),
                           ),
-                          Text(widget.eventBegins ?? placeHolderDate),
+                          Text(
+                            eventBeginsText +
+                                stringSpacer +
+                                context.cutDate(widget.eventBegins.toString()),
+                          ),
                         ],
                       ),
                     ),
@@ -97,7 +103,8 @@ class _UpcomingEventsCardDisplayState extends State<UpcomingEventsCardDisplay> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           SizedBox(
-                            width: context.screenWidth * mediaQueryMultiplierWidth,
+                            width:
+                                context.screenWidth * mediaQueryMultiplierWidth,
                             child: const Text(
                               placeHolderDescription,
                               style: TextStyle(

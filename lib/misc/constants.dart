@@ -20,7 +20,7 @@ const resendNow = 'Resend now';
 const resendIn = 'Resend in';
 const otpHintText = '0';
 const homeHeaderText = "Home";
-const sharedHeaderText = "Shared";
+const sharedHeaderText = "Shared at: ";
 const favoriteHeaderText = "Favorite";
 const eventsHeaderText = "Events";
 const fileExplorerText = "Files";
@@ -123,8 +123,9 @@ const favoritesEmptyText = "Favorites tab is empty";
 const favoritesEmptyTextSuggestion = "Add a star to a file to populate the tab";
 const incorrectEmailAndPassword = "Incorrect email or password";
 const appIsOfflineText = "App is offline";
-const unableToConnectToTheInternetText =  "Unable to connect to the internet";
-const appIsOfflineRecommendations = "Please connect to the internet to view its content";
+const unableToConnectToTheInternetText = "Unable to connect to the internet";
+const appIsOfflineRecommendations =
+    "Please connect to the internet to view its content";
 const blankText = "";
 const placeHolderLorem =
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras et enim pellentesque mauris blandit mattis. Nulla a enim et nisl tincidunt aliquet eu sit amet libero. Proin id bibendum risus. Pellentesque euismod odio nec efficitur fringilla. Vivamus mollis ante nibh, ac auctor mauris";
@@ -168,6 +169,9 @@ const entireEventEmptySuggestion = "one of the tabs must be populated";
 const eventAddedToFavoriteText = "Event added to favorites";
 const chatGroupsText = "Chat Groups";
 const addedToFavoritesText = "Added to favorites";
+const eventBeginsText = "Event begins:";
+const addedAtText = "Added:";
+const stringSpacer = " ";
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -322,6 +326,7 @@ const double gapFileExplorerScreenTop = 20;
 const double gapSharedScreenTop = 20;
 const double gapBottomModalSeparator = 10;
 const double gapItemListCardSeparator = 10;
+const double gapItemFileExplorerMultiplier = 7;
 const double gapModifiedSeparatorIcon = 5;
 const double gapIconSetsWindowSeparator = 10;
 const double gapEmptyScreen = 10;
@@ -338,8 +343,6 @@ const double gapOfflineAuthentication = 200;
 const double gapOfflineHeader = 10;
 const double gapEmptyScreenAbove = 300;
 const double gapEmptyScreenWindows = 300;
-
-
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;

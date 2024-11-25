@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/folder_content_screen/folder_content_display/folder_content_screen.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/widgets/shared_tab_widgets/dialog_share_widget.dart';
@@ -41,7 +42,9 @@ class FileExplorerListCard extends StatelessWidget {
                   ? MaterialPageRoute(
                       builder: (context) => FolderContentScreen(title: title),
                     )
-                  : MaterialPageRoute(builder: (context) => Container()),
+                  : MaterialPageRoute(
+                      builder: (context) => Container(),
+                    ),
             ),
             child: Container(
               height: containerHeight,
@@ -96,10 +99,14 @@ class FileExplorerListCard extends StatelessWidget {
                                     color: brown,
                                     fontWeight: FontWeight.bold,
                                   ),
-                                  text: modifiedText,
+                                  text: addedAtText,
                                   children: [
+                                    const TextSpan(
+                                      text: stringSpacer,
+                                    ),
                                     TextSpan(
-                                      text: dateModified,
+                                      text: context
+                                          .cutDate(dateModified.toString()),
                                     ),
                                   ],
                                 ),
@@ -110,7 +117,8 @@ class FileExplorerListCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const Gap(gapItemListCardSeparator),
+                  const Gap(
+                      gapItemListCardSeparator * gapItemFileExplorerMultiplier),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
@@ -138,4 +146,3 @@ class FileExplorerListCard extends StatelessWidget {
     );
   }
 }
-
