@@ -20,6 +20,7 @@ const resendIn = 'Resend in';
 const otpHintText = '0';
 const homeHeaderText = "Home";
 const sharedHeaderText = "Date Shared: ";
+const sharedTopHeaderText = "Shared";
 const favoriteHeaderText = "Favorite";
 const eventsHeaderText = "Events";
 const fileExplorerText = "Files";

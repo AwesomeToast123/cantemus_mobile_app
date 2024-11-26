@@ -35,7 +35,7 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
 
   final headerTexts = [
     homeHeaderText,
-    sharedHeaderText,
+    sharedTopHeaderText,
     favoriteHeaderText,
     eventsHeaderText,
     fileExplorerText,
