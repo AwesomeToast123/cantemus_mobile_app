@@ -19,7 +19,7 @@ const resendNow = 'Resend now';
 const resendIn = 'Resend in';
 const otpHintText = '0';
 const homeHeaderText = "Home";
-const sharedHeaderText = "Shared at: ";
+const sharedHeaderText = "Date Shared: ";
 const favoriteHeaderText = "Favorite";
 const eventsHeaderText = "Events";
 const fileExplorerText = "Files";
@@ -169,7 +169,7 @@ const eventAddedToFavoriteText = "Event added to favorites";
 const chatGroupsText = "Chat Groups";
 const addedToFavoritesText = "Added to favorites";
 const eventBeginsText = "Event begins:";
-const addedAtText = "Added:";
+const addedAtText = "Date Added:";
 const stringSpacer = " ";
 
 //profile screen
