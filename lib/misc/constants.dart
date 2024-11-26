@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 
 const titleText = "Cantemus";
 const signInText = "Sign In";
@@ -221,12 +220,12 @@ const double eventListHeight = 1000;
 
 //Todays event widget
 const double widthTodaysEvent = 334;
-const double heightTodaysEvent = 154;
+const double heightTodaysEvent = 160;
 const double radiusOfCardEvent = 12;
 const double fontSizeEventHeader = 20;
 const double fontSizeViewMore = 15;
 const double fontSizeEventNameAndPlace = 15;
-const double paddingTodaysEventWidget = 6;
+const double paddingTodaysEventWidget = 10;
 
 //favorites screen content
 const double radiusCardFavorite = 10;
@@ -642,3 +641,6 @@ const double chatRoomList = 100;
 const double fontSizeChat = 40;
 const double containerPaddingChat = 710;
 const double radiusCircularChat = 15;
+
+//Todays Event Widget
+

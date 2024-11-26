@@ -53,7 +53,7 @@ class TodaysEventWidget extends StatelessWidget {
               style: TextStyle(
                 color: brown,
                 fontWeight: FontWeight.bold,
-                fontSize: fontSizeEventHeader,
+                fontSize: titleFontHeader,
               ),
             ),
           ),
@@ -68,7 +68,7 @@ class TodaysEventWidget extends StatelessWidget {
                   style: const TextStyle(
                     color: charcoal,
                     fontWeight: FontWeight.w600,
-                    fontSize: fontSizeEventNameAndPlace,
+                    fontSize:fontSizeEventNameAndPlace,
                   ),
                 ),
               ],
@@ -132,5 +132,5 @@ class TodaysEventWidget extends StatelessWidget {
             ),
           )
         : const TodaysEventEmptyWidget();
-  }
+   }
 }
