@@ -1,4 +1,4 @@
-import 'package:cantemus_mobile/widgets/profile_screen_display/profile_screen_body.dart';
+import 'package:cantemus_mobile/widgets/profile_screen_widgets/profile_screen_body.dart';
 import 'package:flutter/material.dart';
 
 class ProfileScreen extends StatelessWidget {

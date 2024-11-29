@@ -1,5 +1,5 @@
-import 'package:cantemus_mobile/widgets/profile_screen_display/profile_guest_screen.dart';
-import 'package:cantemus_mobile/widgets/profile_screen_display/profile_screen_update.dart';
+import 'package:cantemus_mobile/widgets/profile_screen_widgets/profile_guest_screen.dart';
+import 'package:cantemus_mobile/widgets/profile_screen_widgets/profile_screen_update.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
