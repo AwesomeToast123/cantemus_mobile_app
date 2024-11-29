@@ -32,21 +32,6 @@ class ScreenBodyPortrait extends StatefulWidget {
 
 class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
   int _selectedIndex = 0;
-
-  final headerTexts = [
-    homeHeaderText,
-    sharedTopHeaderText,
-    favoriteHeaderText,
-    eventsHeaderText,
-    fileExplorerText,
-  ];
-
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -71,13 +56,15 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
               const EventsScreenConnector(),
               const FileExplorerConnector(),
             ];
+
             return SizedBox(
-              height: context.screenHeight,
+              height: context.screenHeight * screenHeightValue,
               child: GestureDetector(
                 child: screens[_selectedIndex],
               ),
             );
           }
+
           return ListView.builder(
             itemCount: itemCountScreenBody,
             itemBuilder: (context, index) {
@@ -88,6 +75,7 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
                 const EventsScreenConnector(),
                 const FileExplorerConnector(),
               ];
+
               return SizedBox(
                 height: context.screenHeight * screenHeightValue,
                 child: GestureDetector(
@@ -99,13 +87,28 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
         },
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (errorMessage) {
-          WidgetsBinding.instance.addPostFrameCallback((_) => _showErrorMessageSnackBar(context, errorMessage));
+          WidgetsBinding.instance.addPostFrameCallback(
+              (_) => _showErrorMessageSnackBar(context, errorMessage));
           return const Center(
             child: Text(appIsOfflineText),
           );
         },
       ),
     );
+  }
+
+  final headerTexts = [
+    homeHeaderText,
+    sharedTopHeaderText,
+    favoriteHeaderText,
+    eventsHeaderText,
+    fileExplorerText,
+  ];
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
   }
 }
 

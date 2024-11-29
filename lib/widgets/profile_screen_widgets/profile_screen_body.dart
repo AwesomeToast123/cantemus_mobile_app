@@ -1,5 +1,5 @@
 import 'package:cantemus_mobile/widgets/profile_screen_widgets/profile_guest_screen.dart';
-import 'package:cantemus_mobile/widgets/profile_screen_widgets/profile_screen_update.dart';
+import 'package:cantemus_mobile/widgets/profile_screen_widgets/profile_screen_display.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -48,7 +48,7 @@ class ProfileScreenBody extends StatelessWidget {
           ),
         ],
       ),
-      body: isGuest ? const ProfileScreenContent() : const ProfileGuestScreen(),
+      body: isGuest ? const ProfileScreenDisplay() : const ProfileGuestScreen(),
     );
   }
 }

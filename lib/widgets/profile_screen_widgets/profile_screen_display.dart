@@ -44,7 +44,7 @@ class _ProfileScreenDisplayState extends State<ProfileScreenDisplay> {
                               color: brown,
                               size: iconSizeImage,
                             ),
-                          ),
+                       ),
                   ),
                   const Text(firstNameText),
                   const Gap(gapTextFieldSeparatorImage),
@@ -71,7 +71,7 @@ class _ProfileScreenDisplayState extends State<ProfileScreenDisplay> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => const ProfileScreenContent(),
+                          builder: (context) => const ProfileScreenUpdate(),
                         ),
                       );
                     },
@@ -83,9 +83,8 @@ class _ProfileScreenDisplayState extends State<ProfileScreenDisplay> {
         },
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (errorMessage) {
-          WidgetsBinding.instance.addPostFrameCallback(
-              (_) => _showErrorMessageSnackBar(context, errorMessage));
-          return const Center(child: Text("Error"));
+          WidgetsBinding.instance.addPostFrameCallback((_) => _showErrorMessageSnackBar(context, errorMessage));
+          return const Center(child: Text(errorText));
         },
       ),
     );
@@ -93,7 +92,7 @@ class _ProfileScreenDisplayState extends State<ProfileScreenDisplay> {
 
   void _showErrorMessageSnackBar(BuildContext context, String? errorMessage) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(errorMessage ?? "")),
+      SnackBar(content: Text(errorMessage ?? blankText)),
     );
   }
 }

@@ -8,14 +8,14 @@ import 'package:cantemus_mobile/widgets/universal_widgets/text_field_widget.dart
 import 'package:cantemus_mobile/widgets/universal_widgets/universal_button_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class ProfileScreenContent extends StatefulWidget {
-  const ProfileScreenContent({super.key});
+class ProfileScreenUpdate extends StatefulWidget {
+  const ProfileScreenUpdate({super.key});
 
   @override
-  State<ProfileScreenContent> createState() => _ProfileScreenContentState();
+  State<ProfileScreenUpdate> createState() => _ProfileScreenUpdateState();
 }
 
-class _ProfileScreenContentState extends State<ProfileScreenContent> {
+class _ProfileScreenUpdateState extends State<ProfileScreenUpdate> {
   final TextEditingController _firstName = TextEditingController();
   final TextEditingController _email = TextEditingController();
   final TextEditingController _lastName = TextEditingController();
@@ -24,7 +24,6 @@ class _ProfileScreenContentState extends State<ProfileScreenContent> {
   final TextEditingController _address = TextEditingController();
   final TextEditingController _comments = TextEditingController();
   final TextEditingController _birthDate = TextEditingController();
-
   final List<String> _valuesEmail = [];
   final List<String> _valuesPhone = [];
   SharedPreferences? sharedPreferences;
@@ -124,8 +123,8 @@ class _ProfileScreenContentState extends State<ProfileScreenContent> {
                           comments: _comments.text,
                           address: _address.text,
                         );
-                  },
-                ),
+                   },
+                 ),
               ],
             ),
           ],
