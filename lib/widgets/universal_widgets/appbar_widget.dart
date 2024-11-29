@@ -26,7 +26,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     SharedPreferences? sharedPreferences;
-
+    
     return AppBar(
       iconTheme: const IconThemeData(color: boldGray),
       scrolledUnderElevation: elevationShadowButton,
