@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:cantemus_mobile/api/models/users/profile_extract_model.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -24,75 +23,121 @@ class ProfileScreenDisplay extends StatefulWidget {
 class _ProfileScreenDisplayState extends State<ProfileScreenDisplay> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: widget.eventDetail?.when(
-        (data) {
-          return SingleChildScrollView(
-            reverse: true,
-            child: Container(
-              padding: const EdgeInsets.all(paddingProfileScreen),
-              child: Column(
-                children: [
-                  CircleAvatar(
-                    radius: radiusSize,
-                    backgroundColor: white,
-                    child: data.first.image != null
-                        ? Image.file(data.first.image as File)
-                        : const Center(
-                            child: Icon(
-                              FontAwesomeIcons.image,
-                              color: brown,
-                              size: iconSizeImage,
-                            ),
-                       ),
+    return SingleChildScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      child: Center(
+        child: SizedBox(
+          height: sizedBoxListHeight,
+          child: Column(
+            children: [
+              const CircleAvatar(
+                radius: radiusSize,
+                backgroundColor: white,
+                child: Center(
+                  child: Icon(
+                    FontAwesomeIcons.image,
+                    color: brown,
+                    size: iconSizeImage,
                   ),
-                  const Text(firstNameText),
-                  const Gap(gapTextFieldSeparatorImage),
-                  const Text(lastNameText),
-                  const Gap(gapTextFieldSeparator),
-                  const Text(emailText),
-                  const Gap(gapTextFieldSeparator),
-                  const Text(voiceRange),
-                  const Gap(gapTextFieldSeparator),
-                  const Text(addressText),
-                  const Gap(gapTextFieldSeparator),
-                  const Text(presentationText),
-                  const Gap(gapTextFieldSeparator),
-                  const Text(birthdayText),
-                  const Gap(gapTextFieldSeparator),
-                  const Text(createdAtText),
-                  const Gap(gapTextFieldSeparator),
-                  const Text(tagsItemHeader),
-                  const Gap(gapTextFieldSeparator),
-                  const Text(labelItemHeader),
-                  UniversalButton(
-                    text: updateProfile,
-                    function: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const ProfileScreenUpdate(),
-                        ),
-                      );
-                    },
-                  ),
-                ],
+                ),
               ),
-            ),
-          );
-        },
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (errorMessage) {
-          WidgetsBinding.instance.addPostFrameCallback((_) => _showErrorMessageSnackBar(context, errorMessage));
-          return const Center(child: Text(errorText));
-        },
+              const Text(
+                firstNameText,
+                style: TextStyle(
+                  color: charcoal,
+                  fontSize: createEventFontSize,
+                ),
+              ),
+              const Gap(
+                gapTextFieldSeparatorImage,
+              ),
+              const Text(
+                lastNameText,
+                style: TextStyle(
+                  color: charcoal,
+                  fontSize: createEventFontSize,
+                ),
+              ),
+              const Gap(gapTextFieldSeparator),
+              const Text(
+                emailText,
+                style: TextStyle(
+                  color: charcoal,
+                  fontSize: createEventFontSize,
+                ),
+              ),
+              const Gap(gapTextFieldSeparator),
+              const Text(
+                voiceRange,
+                style: TextStyle(
+                  color: charcoal,
+                  fontSize: createEventFontSize,
+                ),
+              ),
+              const Gap(gapTextFieldSeparator),
+              const Text(
+                addressText,
+                style: TextStyle(
+                  color: charcoal,
+                  fontSize: createEventFontSize,
+                ),
+              ),
+              const Gap(gapTextFieldSeparator),
+              const Text(
+                presentationText,
+                style: TextStyle(
+                  color: charcoal,
+                  fontSize: createEventFontSize,
+                ),
+              ),
+              const Gap(gapTextFieldSeparator),
+              const Text(
+                birthdayText,
+                style: TextStyle(
+                  color: charcoal,
+                  fontSize: createEventFontSize,
+                ),
+              ),
+              const Gap(gapTextFieldSeparator),
+              const Text(
+                createdAtText,
+                style: TextStyle(
+                  color: charcoal,
+                  fontSize: createEventFontSize,
+                ),
+              ),
+              const Gap(gapTextFieldSeparator),
+              const Text(
+                tagsItemHeader,
+                style: TextStyle(
+                  color: charcoal,
+                  fontSize: createEventFontSize,
+                ),
+              ),
+              const Gap(gapTextFieldSeparator),
+              const Text(
+                labelItemHeader,
+                style: TextStyle(
+                  color: charcoal,
+                  fontSize: createEventFontSize,
+                ),
+              ),
+              const Gap(gapTextFieldSeparator),
+              UniversalButton(
+                text: updateProfile,
+                function: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const ProfileScreenUpdate(),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
       ),
-    );
-  }
-
-  void _showErrorMessageSnackBar(BuildContext context, String? errorMessage) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(errorMessage ?? blankText)),
     );
   }
 }

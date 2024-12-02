@@ -15,7 +15,8 @@ class ProfileScreenUpdate extends StatefulWidget {
   State<ProfileScreenUpdate> createState() => _ProfileScreenUpdateState();
 }
 
-class _ProfileScreenUpdateState extends State<ProfileScreenUpdate> {
+class _ProfileScreenUpdateState extends State<ProfileScreenUpdate>
+{
   final TextEditingController _firstName = TextEditingController();
   final TextEditingController _email = TextEditingController();
   final TextEditingController _lastName = TextEditingController();
