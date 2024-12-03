@@ -108,8 +108,7 @@ class _SharedScreenState extends State<SharedScreen> {
                               const TextStyle(fontWeight: FontWeight.bold),
                           renderBorder: true,
                           borderColor: brown,
-                          borderRadius:
-                              BorderRadius.circular(radiusToggleButton),
+                          borderRadius: BorderRadius.circular(radiusToggleButton),
                           children: const [
                             Icon(FontAwesomeIcons.alignJustify),
                             Icon(FontAwesomeIcons.tableCells),

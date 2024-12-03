@@ -28,7 +28,7 @@ class _SharedScreenListState extends State<SharedScreenList> {
     return SingleChildScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
       child: SizedBox(
-        height: sizedBoxListHeight,
+        height: sizedBoxListHeight * screenHeightValue,
         child: widget.eventResult?.when(
           (data) {
             if (data.isEmpty) {

@@ -22,11 +22,16 @@ class SearchSharedAction extends ReduxAction<AppState> {
     final filterShared = state.extractEvents
         .where((element) => element.eventTitle.contains(query))
         .toList();
-    return state.copyWith(extractEvents: filterShared);
+    return state.copyWith(eventSearch: filterShared);
   }
 }
 
-class ClearSearchedFavoriteAction extends ReduxAction<AppState> {
+class ClearSearchedSharedAction extends ReduxAction<AppState> {
+  @override
+  AppState reduce() => state.copyWith(eventSearch: List.empty());
+}
+
+class DisposeSearchedSharedAction extends ReduxAction<AppState> {
   @override
   AppState reduce() => state.copyWith(eventDetail: null);
 }
