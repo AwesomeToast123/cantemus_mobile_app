@@ -1,6 +1,6 @@
 import 'dart:async';
-
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/creation_feature/create_folder_screen/create_folder_screen.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_empty.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_explorer_list.dart';
@@ -77,7 +77,7 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
           ? const OfflineNotificationWidget()
           : SingleChildScrollView(
               child: Container(
-                height: MediaQuery.of(context).size.height,
+                height: context.screenHeight,
                 decoration: const BoxDecoration(color: gold),
                 padding: const EdgeInsets.all(paddingHomeScreen),
                 child: Column(
