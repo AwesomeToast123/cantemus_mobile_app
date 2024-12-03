@@ -23,118 +23,121 @@ class ProfileScreenDisplay extends StatefulWidget {
 class _ProfileScreenDisplayState extends State<ProfileScreenDisplay> {
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      child: Center(
-        child: SizedBox(
-          height: sizedBoxListHeight,
-          child: Column(
-            children: [
-              const CircleAvatar(
-                radius: radiusSize,
-                backgroundColor: white,
-                child: Center(
-                  child: Icon(
-                    FontAwesomeIcons.image,
-                    color: brown,
-                    size: iconSizeImage,
+    return Scaffold(
+      backgroundColor: gold,
+      body: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: Center(
+          child: SizedBox(
+            height: sizedBoxListHeight,
+            child: Column(
+              children: [
+                const CircleAvatar(
+                  radius: radiusSize,
+                  backgroundColor: white,
+                  child: Center(
+                    child: Icon(
+                      FontAwesomeIcons.image,
+                      color: brown,
+                      size: iconSizeImage,
+                    ),
                   ),
                 ),
-              ),
-              const Text(
-                firstNameText,
-                style: TextStyle(
-                  color: charcoal,
-                  fontSize: createEventFontSize,
+                const Text(
+                  firstNameText,
+                  style: TextStyle(
+                    color: charcoal,
+                    fontSize: createEventFontSize,
+                  ),
                 ),
-              ),
-              const Gap(
-                gapTextFieldSeparatorImage,
-              ),
-              const Text(
-                lastNameText,
-                style: TextStyle(
-                  color: charcoal,
-                  fontSize: createEventFontSize,
+                const Gap(
+                  gapTextFieldSeparatorImage,
                 ),
-              ),
-              const Gap(gapTextFieldSeparator),
-              const Text(
-                emailText,
-                style: TextStyle(
-                  color: charcoal,
-                  fontSize: createEventFontSize,
+                const Text(
+                  lastNameText,
+                  style: TextStyle(
+                    color: charcoal,
+                    fontSize: createEventFontSize,
+                  ),
                 ),
-              ),
-              const Gap(gapTextFieldSeparator),
-              const Text(
-                voiceRange,
-                style: TextStyle(
-                  color: charcoal,
-                  fontSize: createEventFontSize,
+                const Gap(gapTextFieldSeparator),
+                const Text(
+                  emailText,
+                  style: TextStyle(
+                    color: charcoal,
+                    fontSize: createEventFontSize,
+                  ),
                 ),
-              ),
-              const Gap(gapTextFieldSeparator),
-              const Text(
-                addressText,
-                style: TextStyle(
-                  color: charcoal,
-                  fontSize: createEventFontSize,
+                const Gap(gapTextFieldSeparator),
+                const Text(
+                  voiceRange,
+                  style: TextStyle(
+                    color: charcoal,
+                    fontSize: createEventFontSize,
+                  ),
                 ),
-              ),
-              const Gap(gapTextFieldSeparator),
-              const Text(
-                presentationText,
-                style: TextStyle(
-                  color: charcoal,
-                  fontSize: createEventFontSize,
+                const Gap(gapTextFieldSeparator),
+                const Text(
+                  addressText,
+                  style: TextStyle(
+                    color: charcoal,
+                    fontSize: createEventFontSize,
+                  ),
                 ),
-              ),
-              const Gap(gapTextFieldSeparator),
-              const Text(
-                birthdayText,
-                style: TextStyle(
-                  color: charcoal,
-                  fontSize: createEventFontSize,
+                const Gap(gapTextFieldSeparator),
+                const Text(
+                  presentationText,
+                  style: TextStyle(
+                    color: charcoal,
+                    fontSize: createEventFontSize,
+                  ),
                 ),
-              ),
-              const Gap(gapTextFieldSeparator),
-              const Text(
-                createdAtText,
-                style: TextStyle(
-                  color: charcoal,
-                  fontSize: createEventFontSize,
+                const Gap(gapTextFieldSeparator),
+                const Text(
+                  birthdayText,
+                  style: TextStyle(
+                    color: charcoal,
+                    fontSize: createEventFontSize,
+                  ),
                 ),
-              ),
-              const Gap(gapTextFieldSeparator),
-              const Text(
-                tagsItemHeader,
-                style: TextStyle(
-                  color: charcoal,
-                  fontSize: createEventFontSize,
+                const Gap(gapTextFieldSeparator),
+                const Text(
+                  createdAtText,
+                  style: TextStyle(
+                    color: charcoal,
+                    fontSize: createEventFontSize,
+                  ),
                 ),
-              ),
-              const Gap(gapTextFieldSeparator),
-              const Text(
-                labelItemHeader,
-                style: TextStyle(
-                  color: charcoal,
-                  fontSize: createEventFontSize,
+                const Gap(gapTextFieldSeparator),
+                const Text(
+                  tagsItemHeader,
+                  style: TextStyle(
+                    color: charcoal,
+                    fontSize: createEventFontSize,
+                  ),
                 ),
-              ),
-              const Gap(gapTextFieldSeparator),
-              UniversalButton(
-                text: updateProfile,
-                function: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const ProfileScreenUpdate(),
-                    ),
-                  );
-                },
-              ),
-            ],
+                const Gap(gapTextFieldSeparator),
+                const Text(
+                  labelItemHeader,
+                  style: TextStyle(
+                    color: charcoal,
+                    fontSize: createEventFontSize,
+                  ),
+                ),
+                const Gap(gapTextFieldSeparator),
+                UniversalButton(
+                  text: updateProfile,
+                  function: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ProfileScreenUpdate(),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),

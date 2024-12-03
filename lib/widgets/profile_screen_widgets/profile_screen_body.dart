@@ -16,7 +16,6 @@ class ProfileScreenBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: gold,
       appBar: AppBar(
         scrolledUnderElevation: shadowElevationValue,
         iconTheme: const IconThemeData(color: grey),
