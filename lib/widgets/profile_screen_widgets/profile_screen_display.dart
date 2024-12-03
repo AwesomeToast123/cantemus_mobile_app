@@ -43,21 +43,27 @@ class _ProfileScreenDisplayState extends State<ProfileScreenDisplay> {
                     ),
                   ),
                 ),
-                const Text(
-                  firstNameText,
-                  style: TextStyle(
-                    color: charcoal,
-                    fontSize: createEventFontSize,
-                  ),
-                ),
-                const Gap(
-                  gapTextFieldSeparatorImage,
-                ),
-                const Text(
-                  lastNameText,
-                  style: TextStyle(
-                    color: charcoal,
-                    fontSize: createEventFontSize,
+                const Gap(gapTextFieldSeparator),
+                RichText(
+                  text: const TextSpan(
+                    style: TextStyle(
+                      color: charcoal,
+                      fontSize: createEventFontSize,
+                    ),
+                    children: [
+                       TextSpan(
+                         text:lastNameText,
+                       ),
+                       TextSpan(
+                        text: stringSpacer,
+                      ),
+                      TextSpan(
+                        text: stringSpacer,
+                      ),
+                      TextSpan(
+                        text: firstNameText,
+                      )
+                    ],
                   ),
                 ),
                 const Gap(gapTextFieldSeparator),
