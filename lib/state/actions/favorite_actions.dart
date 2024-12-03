@@ -9,7 +9,7 @@ class FavoriteEventAction extends LoadingAction {
 
   @override
   FutureOr<AppState?> reduce() async {
-    final events = await ApiService().favoriteApi.getFavoritePost(offset: 0, limit: 25);
+    await ApiService().favoriteApi.getFavoritePost(offset: 0, limit: 25);
     return state.copyWith();
   }
 }
@@ -24,11 +24,16 @@ class SearchFavoritesAction extends ReduxAction<AppState> {
     final filterFavorites = state.extractEvents
         .where((element) => element.eventTitle.contains(query))
         .toList();
-    return state.copyWith(extractEvents: filterFavorites);
+    return state.copyWith(eventSearch: filterFavorites);
   }
 }
 
 class ClearSearchedFavoriteAction extends ReduxAction<AppState> {
+  @override
+  AppState reduce() => state.copyWith(eventSearch: List.empty());
+}
+
+class DisposeFavoriteAction extends ReduxAction<AppState> {
   @override
   AppState reduce() => state.copyWith(eventDetail: null);
 }

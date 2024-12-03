@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/creation_feature/create_folder_screen/create_folder_screen.dart';
 import 'package:cantemus_mobile/features/favorites_screen_feature/favorites_screen_display/favorites_empty.dart';
 import 'package:cantemus_mobile/features/favorites_screen_feature/favorites_screen_display/favorites_list_view.dart';
@@ -77,7 +78,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
           ? const OfflineNotificationWidget()
           : SingleChildScrollView(
               child: Container(
-                height: MediaQuery.of(context).size.height,
+                height: context.screenHeight,
                 decoration: const BoxDecoration(color: gold),
                 padding: const EdgeInsets.all(paddingHomeScreen),
                 child: Column(
