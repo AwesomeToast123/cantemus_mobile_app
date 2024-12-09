@@ -1,5 +1,6 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:cantemus_mobile/data/item_card_data.dart';
+import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_empty.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -27,46 +28,49 @@ class _FileExplorerScreenWindowState extends State<FileExplorerScreenWindow> {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      child: widget.eventResult?.when(
-        (data) {
-          if (data.isEmpty) {
-            return const Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                FileEmptyScreen(),
-              ],
-            );
-          }
-          return GridView.builder(
-            itemCount: data.length,
-            shrinkWrap: true,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisSpacing: windowCrossAxisSpacing,
-              mainAxisSpacing: windowMainAxisSpacing,
-              crossAxisCount: windowCrossAxisCount,
-            ),
-            itemBuilder: (context, index) {
-              return SizedBox(
-                height: sizedBoxWidthWindow,
-                width: sizedBoxHeightWindow,
-                child: ItemScreenWindow(
-                  isFolder: true,
-                  title: data[index].eventTitle,
-                  fileExtension: "pdf",
-                  modified: data[index].updatedAt,
-                  owner: data[index].uuid,
-                ),
+      child: SizedBox(
+        height: context.screenHeight,
+        child: widget.eventResult?.when(
+          (data) {
+            if (data.isEmpty) {
+              return const Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  FileEmptyScreen(),
+                ],
               );
-            },
-          );
-        },
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (errorMessage) {
-          WidgetsBinding.instance.addPostFrameCallback(
-              (_) => _showErrorMessageSnackBar(context, errorMessage));
-          return const Center(child: Text(blankText));
-        },
+            }
+            return GridView.builder(
+              itemCount: data.length,
+              shrinkWrap: true,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisSpacing: windowCrossAxisSpacing,
+                mainAxisSpacing: windowMainAxisSpacing,
+                crossAxisCount: windowCrossAxisCount,
+              ),
+              itemBuilder: (context, index) {
+                return SizedBox(
+                  height: context.screenHeight,
+                  width: sizedBoxHeightWindow,
+                  child: ItemScreenWindow(
+                    isFolder: true,
+                    title: data[index].eventTitle,
+                    fileExtension: "pdf",
+                    modified: data[index].updatedAt,
+                    owner: data[index].uuid,
+                  ),
+                );
+              },
+            );
+          },
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (errorMessage) {
+            WidgetsBinding.instance.addPostFrameCallback(
+                (_) => _showErrorMessageSnackBar(context, errorMessage));
+            return const Center(child: Text(blankText));
+          },
+        ),
       ),
     );
   }

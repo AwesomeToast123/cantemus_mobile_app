@@ -1,5 +1,5 @@
 import 'package:cantemus_mobile/data/item_card_data.dart';
-import 'package:cantemus_mobile/features/folder_content_screen/folder_content_display/folder_content_screen.dart';
+import 'package:cantemus_mobile/features/folder_content_screen/folder_content_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/shared_tab_widgets/dialog_share_widget.dart';
