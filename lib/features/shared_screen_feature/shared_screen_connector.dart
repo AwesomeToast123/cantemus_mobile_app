@@ -1,5 +1,5 @@
 import 'package:async_redux/async_redux.dart';
-import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_display/shared_screen.dart';
+import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen.dart';
 import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_vm.dart';
 import 'package:cantemus_mobile/state/actions/event_actions.dart';
 import 'package:cantemus_mobile/state/app_state.dart';

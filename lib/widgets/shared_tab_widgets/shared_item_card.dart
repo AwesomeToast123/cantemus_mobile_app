@@ -1,6 +1,6 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:cantemus_mobile/extension/extension_events.dart';
-import 'package:cantemus_mobile/features/folder_content_screen/folder_content_display/folder_content_screen.dart';
+import 'package:cantemus_mobile/features/folder_content_screen/folder_content_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/shared_tab_widgets/dialog_share_widget.dart';

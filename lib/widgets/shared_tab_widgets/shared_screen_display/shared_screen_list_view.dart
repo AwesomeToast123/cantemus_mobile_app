@@ -1,8 +1,8 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
-import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_display/shared_empty.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/widgets/shared_tab_widgets/shared_item_card.dart';
+import 'package:cantemus_mobile/widgets/shared_tab_widgets/shared_screen_display/shared_empty.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
