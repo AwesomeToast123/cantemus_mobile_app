@@ -23,11 +23,11 @@ class SharedScreenWindowed extends StatefulWidget {
 class _SharedScreenWindowedState extends State<SharedScreenWindowed> {
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: context.screenHeight,
-      child: SingleChildScrollView(
-        child: widget.eventResult?.when(
-          (data) {
+    return SingleChildScrollView(
+      child: SizedBox(
+        height: context.screenHeight,
+        child:  widget.eventResult?.when(
+              (data) {
             if (data.isEmpty) {
               return const Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -62,7 +62,7 @@ class _SharedScreenWindowedState extends State<SharedScreenWindowed> {
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (errorMessage) {
             WidgetsBinding.instance.addPostFrameCallback(
-                (_) => _showErrorMessageSnackBar(context, errorMessage));
+                    (_) => _showErrorMessageSnackBar(context, errorMessage));
             return const Center(child: Text(blankText));
           },
         ),

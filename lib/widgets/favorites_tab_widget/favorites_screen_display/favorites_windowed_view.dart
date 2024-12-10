@@ -1,5 +1,6 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:cantemus_mobile/data/item_card_data.dart';
+import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/widgets/favorites_tab_widget/favorites_screen_display/favorites_empty.dart';
@@ -25,46 +26,52 @@ class _FavoritesScreenWindowState extends State<FavoritesScreenWindow> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: widget.eventResult?.when(
-        (data) {
-          if (data.isEmpty) {
-            return const Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                FavoritesEmptyScreen(),
-              ],
-            );
-          }
-          return GridView.builder(
-            shrinkWrap: true,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              mainAxisSpacing: windowMainAxisSpacing,
-              crossAxisCount: windowCrossAxisCount,
-            ),
-            itemCount: data.length,
-            itemBuilder: (context, index) {
-              return SizedBox(
-                height: sizedBoxContainerWidthPortrait,
-                width: sizedBoxHeightWindow,
-                child: FavoritesWindowMode(
-                  isFolder: dataSample.data[index].isFolder,
-                  title: data[index].eventTitle,
-                  fileExtension: dataSample.data[index].fileExtension,
-                  modified: data[index].createAt,
-                  owner: data[index].uuid,
+    return SizedBox(
+      height: context.screenHeight,
+      child: SingleChildScrollView(
+        child: SizedBox(
+          height: context.screenHeight,
+          child: widget.eventResult?.when(
+            (data) {
+              if (data.isEmpty) {
+                return const Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    FavoritesEmptyScreen(),
+                  ],
+                );
+              }
+              return GridView.builder(
+                itemCount: data.length,
+                shrinkWrap: true,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  mainAxisSpacing: windowMainAxisSpacing,
+                  crossAxisCount: windowCrossAxisCount,
                 ),
+                itemBuilder: (context, index) {
+                  return SizedBox(
+                    height: sizedBoxWidthWindow,
+                    width: sizedBoxHeightWindow,
+                    child: FavoritesWindowMode(
+                      isFolder: dataSample.data[index].isFolder,
+                      title: data[index].eventTitle,
+                      fileExtension: dataSample.data[index].fileExtension,
+                      modified: data[index].createAt,
+                      owner: data[index].uuid,
+                    ),
+                  );
+                },
               );
             },
-          );
-        },
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (errorMessage) {
-          WidgetsBinding.instance.addPostFrameCallback(
-              (_) => _showErrorMessageSnackBar(context, errorMessage));
-          return const Center(child: Text(blankText));
-        },
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (errorMessage) {
+              WidgetsBinding.instance.addPostFrameCallback(
+                  (_) => _showErrorMessageSnackBar(context, errorMessage));
+              return const Center(child: Text(blankText));
+            },
+          ),
+        ),
       ),
     );
   }
