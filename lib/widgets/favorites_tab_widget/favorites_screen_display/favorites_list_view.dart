@@ -1,8 +1,8 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
-import 'package:cantemus_mobile/features/favorites_screen_feature/favorites_screen_display/favorites_empty.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/widgets/favorites_tab_widget/favorites_item_card.dart';
+import 'package:cantemus_mobile/widgets/favorites_tab_widget/favorites_screen_display/favorites_empty.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
