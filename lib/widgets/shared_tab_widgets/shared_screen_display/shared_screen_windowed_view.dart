@@ -26,8 +26,8 @@ class _SharedScreenWindowedState extends State<SharedScreenWindowed> {
     return SingleChildScrollView(
       child: SizedBox(
         height: context.screenHeight,
-        child:  widget.eventResult?.when(
-              (data) {
+        child: widget.eventResult?.when(
+          (data) {
             if (data.isEmpty) {
               return const Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -39,6 +39,7 @@ class _SharedScreenWindowedState extends State<SharedScreenWindowed> {
                 ],
               );
             }
+
             return GridView.builder(
               shrinkWrap: true,
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -62,7 +63,7 @@ class _SharedScreenWindowedState extends State<SharedScreenWindowed> {
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (errorMessage) {
             WidgetsBinding.instance.addPostFrameCallback(
-                    (_) => _showErrorMessageSnackBar(context, errorMessage));
+                (_) => _showErrorMessageSnackBar(context, errorMessage));
             return const Center(child: Text(blankText));
           },
         ),

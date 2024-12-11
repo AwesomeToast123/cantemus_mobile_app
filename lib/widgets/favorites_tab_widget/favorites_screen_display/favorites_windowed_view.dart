@@ -42,26 +42,27 @@ class _FavoritesScreenWindowState extends State<FavoritesScreenWindow> {
                   ],
                 );
               }
-              return GridView.builder(
-                itemCount: data.length,
-                shrinkWrap: true,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  mainAxisSpacing: windowMainAxisSpacing,
-                  crossAxisCount: windowCrossAxisCount,
+              return SizedBox(
+                height: context.screenHeight,
+                child: GridView.builder(
+                  itemCount: data.length,
+                  shrinkWrap: true,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    mainAxisSpacing: windowMainAxisSpacing,
+                    crossAxisCount: windowCrossAxisCount,
+                  ),
+                  itemBuilder: (context, index) {
+                    return SizedBox(
+                      height: sizedBoxWidthWindow,
+                      width: sizedBoxHeightWindow,
+                      child: FavoritesWindowMode(
+                        title: data[index].eventTitle,
+                        modified: data[index].createAt,
+                        owner: data[index].uuid,
+                      ),
+                    );
+                  },
                 ),
-                itemBuilder: (context, index) {
-                  return SizedBox(
-                    height: sizedBoxWidthWindow,
-                    width: sizedBoxHeightWindow,
-                    child: FavoritesWindowMode(
-                      isFolder: dataSample.data[index].isFolder,
-                      title: data[index].eventTitle,
-                      fileExtension: dataSample.data[index].fileExtension,
-                      modified: data[index].createAt,
-                      owner: data[index].uuid,
-                    ),
-                  );
-                },
               );
             },
             loading: () => const Center(child: CircularProgressIndicator()),
