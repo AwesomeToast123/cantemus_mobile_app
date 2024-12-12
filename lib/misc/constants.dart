@@ -172,6 +172,9 @@ const addedToFavoritesText = "Added to favorites";
 const eventBeginsText = "Event begins:";
 const addedAtText = "Date Added:";
 const stringSpacer = " ";
+const alertTextExpired = "Session expired please login to back";
+const okConfirmationText = "OK";
+
 
 //profile screen
 const double paddingProfileScreen = 45;
