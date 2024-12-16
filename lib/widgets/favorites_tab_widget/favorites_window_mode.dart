@@ -10,6 +10,7 @@ import 'package:gap/gap.dart';
 
 class FavoritesWindowMode extends StatelessWidget {
   const FavoritesWindowMode({
+    required this.eventUuid,
     this.owner = ownerPlaceHolder,
     this.title = upcomingEventNamePlaceHolder,
     this.modified = placeHolderDate,
@@ -22,6 +23,7 @@ class FavoritesWindowMode extends StatelessWidget {
   final String title;
   final String modified;
   final String fileExtension;
+  final String eventUuid;
   final bool isFolder;
 
   @override
@@ -39,26 +41,26 @@ class FavoritesWindowMode extends StatelessWidget {
               onTap: () => Navigator.push(
                 context,
                 isFolder
-                        ? MaterialPageRoute(
-                      builder: (context) => FolderContentScreen(title: title),
-                    )
-                        : MaterialPageRoute(
-                      builder: (context) => const PdfViewerWidget(),
-                    ),
-                  ),
+                    ? MaterialPageRoute(
+                        builder: (context) => FolderContentScreen(title: title),
+                      )
+                    : MaterialPageRoute(
+                        builder: (context) => const PdfViewerWidget(),
+                      ),
+              ),
               child: Stack(
                 children: [
                   Center(
                     child: isFolder
                         ? const Icon(
-                      FontAwesomeIcons.solidFolder,
-                      size: iconSizeWindow,
-                      color: brown,
-                    )
+                            FontAwesomeIcons.solidFolder,
+                            size: iconSizeWindow,
+                            color: brown,
+                          )
                         : fileTypeIcon(
-                      mark: fileExtension,
-                      size: iconSizeWindow,
-                    ),
+                            mark: fileExtension,
+                            size: iconSizeWindow,
+                          ),
                   ),
                   Positioned(
                     left: leftPositionedFavoritesGroup,
@@ -68,9 +70,9 @@ class FavoritesWindowMode extends StatelessWidget {
                       height: heightFavoritesWindowIcons,
                       decoration: BoxDecoration(
                         color:
-                        Colors.black.withOpacity(opacityIconsWindowValue),
+                            Colors.black.withOpacity(opacityIconsWindowValue),
                         borderRadius:
-                        BorderRadius.circular(circularIconsWindowValue),
+                            BorderRadius.circular(circularIconsWindowValue),
                       ),
                       child: const Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -121,8 +123,10 @@ class FavoritesWindowMode extends StatelessWidget {
                     onPressed: () {
                       showDialog(
                         context: context,
-                        builder: (context) => const DialogShareWidget(
-                            title: upcomingEventNamePlaceHolder),
+                        builder: (context) =>  DialogShareWidget(
+                          title: upcomingEventNamePlaceHolder,
+                          eventUuid: eventUuid,
+                        ),
                       );
                     },
                     icon: const Icon(

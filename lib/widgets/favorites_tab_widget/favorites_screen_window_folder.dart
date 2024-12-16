@@ -7,7 +7,12 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 
 class FavoritesScreenWindowFolder extends StatefulWidget {
-  const FavoritesScreenWindowFolder({super.key});
+  const FavoritesScreenWindowFolder({
+    required this.eventUuid,
+    super.key,
+  });
+
+  final String eventUuid;
 
   @override
   State<FavoritesScreenWindowFolder> createState() =>
@@ -98,7 +103,9 @@ class _FavoritesScreenWindowFolderState
                                 showDialog(
                                   context: context,
                                   builder: (context) => const DialogShareWidget(
-                                      title: upcomingEventNamePlaceHolder),
+                                    title: upcomingEventNamePlaceHolder,
+                                    eventUuid: '',
+                                  ),
                                 );
                               },
                               icon: const Icon(

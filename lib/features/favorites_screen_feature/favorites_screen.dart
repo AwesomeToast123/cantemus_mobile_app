@@ -51,7 +51,6 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
 
   @override
   void dispose() {
-    _deleteSearchInput();
     _debounce.cancel();
     super.dispose();
   }

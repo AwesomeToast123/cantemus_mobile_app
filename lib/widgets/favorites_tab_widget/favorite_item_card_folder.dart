@@ -7,7 +7,12 @@ import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 
 class FavoriteItemCardFolder extends StatefulWidget {
-  const FavoriteItemCardFolder({super.key});
+  const FavoriteItemCardFolder({
+    required this.eventUuid,
+    super.key,
+  });
+
+  final String eventUuid;
 
   @override
   State<FavoriteItemCardFolder> createState() => _FavoriteItemCardFolderState();
@@ -88,8 +93,9 @@ class _FavoriteItemCardFolderState extends State<FavoriteItemCardFolder> {
                                   showDialog(
                                     context: context,
                                     builder: (context) =>
-                                        const DialogShareWidget(
+                                         DialogShareWidget(
                                       title: upcomingEventNamePlaceHolder,
+                                          eventUuid: widget.eventUuid,
                                     ),
                                   );
                                 },

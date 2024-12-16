@@ -56,6 +56,7 @@ class _FavoritesScreenWindowState extends State<FavoritesScreenWindow> {
                       height: sizedBoxWidthWindow,
                       width: sizedBoxHeightWindow,
                       child: FavoritesWindowMode(
+                        eventUuid: data[index].uuid,
                         title: data[index].eventTitle,
                         modified: data[index].createAt,
                         owner: data[index].uuid,

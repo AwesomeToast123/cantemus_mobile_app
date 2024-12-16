@@ -41,6 +41,7 @@ class _FavoritesViewListState extends State<FavoritesViewList> {
                 ],
               );
             }
+
             return ListView.builder(
               shrinkWrap: true,
               itemCount: data.length,
@@ -50,6 +51,7 @@ class _FavoritesViewListState extends State<FavoritesViewList> {
                   child: FavoritesItemCard(
                     title: data[index].eventTitle,
                     dateModified: data[index].createAt,
+                    eventUuid: data[index].uuid,
                   ),
                 );
               },

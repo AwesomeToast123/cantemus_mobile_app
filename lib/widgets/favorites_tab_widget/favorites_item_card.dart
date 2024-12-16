@@ -10,6 +10,7 @@ import 'package:gap/gap.dart';
 
 class FavoritesItemCard extends StatelessWidget {
   const FavoritesItemCard({
+    required this.eventUuid,
     this.title = "Choir Rehearsal",
     this.dateModified = "13-02-2023",
     this.owner = "Me",
@@ -22,6 +23,7 @@ class FavoritesItemCard extends StatelessWidget {
   final String dateModified;
   final String owner;
   final String fileExtension;
+  final String eventUuid;
   final bool isFolder;
 
   @override
@@ -131,8 +133,10 @@ class FavoritesItemCard extends StatelessWidget {
                         onPressed: () {
                           showDialog(
                             context: context,
-                            builder: (context) => const DialogShareWidget(
-                                title: upcomingEventNamePlaceHolder),
+                            builder: (context) => DialogShareWidget(
+                              title: upcomingEventNamePlaceHolder,
+                              eventUuid: eventUuid,
+                            ),
                           );
                         },
                         icon: const Icon(
