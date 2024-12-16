@@ -51,7 +51,6 @@ class _SharedScreenState extends State<SharedScreen> {
 
   @override
   void dispose() {
-    _deleteSearchInput();
     _debounce.cancel();
     super.dispose();
   }

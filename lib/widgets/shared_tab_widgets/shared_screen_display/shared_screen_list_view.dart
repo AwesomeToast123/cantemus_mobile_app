@@ -52,6 +52,7 @@ class _SharedScreenListState extends State<SharedScreenList> {
                     title: data[index].eventTitle,
                     dateModified: data[index].createAt,
                     owner: data[index].uuid,
+                    eventUuid: data[index].uuid,
                     event: event,
                   ),
                 );

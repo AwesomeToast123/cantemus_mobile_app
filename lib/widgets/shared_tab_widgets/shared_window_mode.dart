@@ -12,6 +12,7 @@ class SharedWindowMode extends StatelessWidget {
   const SharedWindowMode({
     this.owner = ownerPlaceHolder,
     this.title = upcomingEventNamePlaceHolder,
+    required this.eventUuid,
     this.modified = placeHolderDate,
     this.isFolder = true,
     this.fileExtension = ".pdf",
@@ -25,6 +26,7 @@ class SharedWindowMode extends StatelessWidget {
   final String fileExtension;
   final bool isFolder;
   final bool isPortrait;
+  final String eventUuid;
 
   @override
   Widget build(BuildContext context) {
@@ -113,6 +115,7 @@ class SharedWindowMode extends StatelessWidget {
                           context: context,
                           builder: (context) => const DialogShareWidget(
                             title: upcomingEventNamePlaceHolder,
+                            eventUuid: '',
                           ),
                         );
                       },

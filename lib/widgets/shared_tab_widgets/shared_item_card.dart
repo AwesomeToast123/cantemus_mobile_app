@@ -11,6 +11,7 @@ import 'package:gap/gap.dart';
 
 class SharedItemCard extends StatelessWidget {
   const SharedItemCard({
+    required this.eventUuid,
     this.title = "Choir Rehearsal",
     this.dateModified = "13-02-2023",
     this.owner = "Me",
@@ -24,8 +25,10 @@ class SharedItemCard extends StatelessWidget {
   final String dateModified;
   final String owner;
   final String fileExtension;
+  final String eventUuid;
   final bool isFolder;
   final EventExtractModel? event;
+
 
   @override
   Widget build(BuildContext context) {
@@ -145,8 +148,9 @@ class SharedItemCard extends StatelessWidget {
                         onPressed: () {
                           showDialog(
                             context: context,
-                            builder: (context) => const DialogShareWidget(
+                            builder: (context) => DialogShareWidget(
                               title: upcomingEventNamePlaceHolder,
+                              eventUuid: eventUuid,
                             ),
                           );
                         },

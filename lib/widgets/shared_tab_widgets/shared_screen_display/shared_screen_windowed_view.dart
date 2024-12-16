@@ -55,6 +55,7 @@ class _SharedScreenWindowedState extends State<SharedScreenWindowed> {
                   child: SharedWindowMode(
                     title: data[index].eventTitle,
                     modified: data[index].createAt,
+                    eventUuid: data[index].uuid,
                   ),
                 );
               },
