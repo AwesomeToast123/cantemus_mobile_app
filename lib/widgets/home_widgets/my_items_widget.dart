@@ -39,7 +39,7 @@ class _MyItemsWidgetState extends State<MyItemsWidget> {
                 eventTitle: widget.eventDetails!.eventTitle,
                 eventDateBegin: widget.eventDetails!.beginAtEvent,
               ),
-      ],
-    );
+         ],
+     );
   }
 }

@@ -9,12 +9,14 @@ import 'package:cantemus_mobile/misc/themes.dart';
 class MyItemsCardDisplay extends StatefulWidget {
   const MyItemsCardDisplay({
     this.eventTitle,
+    this.eventUuid,
     this.eventDateBegin,
     super.key,
   });
 
   final String? eventTitle;
   final String? eventDateBegin;
+  final String? eventUuid;
 
   @override
   State<MyItemsCardDisplay> createState() => _MyItemsCardDisplayState();
@@ -79,6 +81,7 @@ class _MyItemsCardDisplayState extends State<MyItemsCardDisplay> {
                           context: context,
                           builder: (context) => DialogShareWidget(
                             title: widget.eventTitle.toString(),
+                            eventUuid: widget.eventUuid.toString(),
                           ),
                         );
                       },
