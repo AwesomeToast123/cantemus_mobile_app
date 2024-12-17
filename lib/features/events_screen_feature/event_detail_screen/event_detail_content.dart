@@ -53,6 +53,7 @@ class EventDetailContent extends StatelessWidget {
                 height: eventPieceHeightSizedBox,
                 width: eventGuestWidthSizedBox,
                 child: EventPieces(
+                  eventUuid: eventId,
                   title: title,
                   description: description,
                   image: image,

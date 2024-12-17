@@ -8,6 +8,7 @@ import 'package:cantemus_mobile/misc/themes.dart';
 class EventPieces extends StatelessWidget {
   const EventPieces({
     required this.title,
+    required this.eventUuid,
     required this.description,
     required this.image,
     super.key,
@@ -16,6 +17,7 @@ class EventPieces extends StatelessWidget {
   final String title;
   final String description;
   final String image;
+  final String eventUuid;
 
   @override
   Widget build(BuildContext context) {
@@ -69,8 +71,10 @@ class EventPieces extends StatelessWidget {
                       ],
                     ),
                     IconButton(
-                      onPressed: () => const DialogShareWidget(
-                          title: upcomingEventNamePlaceHolder),
+                      onPressed: () => DialogShareWidget(
+                        title: upcomingEventNamePlaceHolder,
+                        eventUuid: eventUuid,
+                      ),
                       icon: const Icon(
                         FontAwesomeIcons.ellipsisVertical,
                         color: brown,
