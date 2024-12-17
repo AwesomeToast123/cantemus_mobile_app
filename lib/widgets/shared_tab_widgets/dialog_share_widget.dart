@@ -6,11 +6,13 @@ import 'package:flutter/material.dart';
 
 class DialogShareWidget extends StatelessWidget {
   const DialogShareWidget({
+    required this.eventUuid,
     required this.title,
     super.key,
   });
 
   final String title;
+  final String eventUuid;
 
   @override
   Widget build(BuildContext context) {

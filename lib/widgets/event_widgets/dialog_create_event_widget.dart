@@ -24,8 +24,9 @@ Future<void> dialogBuilderCreateEvent({
         content: Container(
           padding: const EdgeInsets.all(paddingCreateEvents),
           decoration: const BoxDecoration(
-              borderRadius: BorderRadius.all(
-                  Radius.circular(radiusCircularCreateEvents))),
+            borderRadius:
+                BorderRadius.all(Radius.circular(radiusCircularCreateEvents)),
+          ),
           height: heightDialogCreateEvents,
           child: Text(
             title,
@@ -62,8 +63,8 @@ Future<void> dialogBuilderCreateEvent({
                         labels: label,
                         tags: tags,
                       );
-                  ApiService().guestApi.addGuest(
-                        uuid: "16eec125-c3da-4e53-8b22-eefe8c9018e1",
+                  ApiService().guestApi.addGuest(eventUuid: ''
+                      //eventUuid: eventUuid,
                       );
                 },
                 child: const Text(
