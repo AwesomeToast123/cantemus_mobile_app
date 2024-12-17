@@ -53,7 +53,6 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
 
   @override
   void dispose() {
-    _deleteSearchInput();
     _debounce.cancel();
     super.dispose();
   }

@@ -15,6 +15,7 @@ class ItemScreenWindowFolder extends StatelessWidget {
     this.modified = placeHolderDate,
     this.isFolder = true,
     this.fileExtension = ".pdf",
+    required this.eventUuid,
     super.key,
   });
 
@@ -22,6 +23,7 @@ class ItemScreenWindowFolder extends StatelessWidget {
   final String title;
   final String modified;
   final String fileExtension;
+  final String eventUuid;
   final bool isFolder;
 
   @override
@@ -104,8 +106,10 @@ class ItemScreenWindowFolder extends StatelessWidget {
                     onPressed: () {
                       showDialog(
                         context: context,
-                        builder: (context) => const DialogShareWidget(
-                            title: upcomingEventNamePlaceHolder),
+                        builder: (context) => DialogShareWidget(
+                          title: upcomingEventNamePlaceHolder,
+                          eventUuid: eventUuid,
+                        ),
                       );
                     },
                     icon: const Icon(

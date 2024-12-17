@@ -10,6 +10,7 @@ import 'package:gap/gap.dart';
 
 class ItemScreenWindow extends StatelessWidget {
   const ItemScreenWindow({
+    required this.eventUuid,
     this.owner = ownerPlaceHolder,
     this.title = upcomingEventNamePlaceHolder,
     this.modified = placeHolderDate,
@@ -22,6 +23,7 @@ class ItemScreenWindow extends StatelessWidget {
   final String title;
   final String modified;
   final String fileExtension;
+  final String eventUuid;
   final bool isFolder;
 
   @override
@@ -39,26 +41,26 @@ class ItemScreenWindow extends StatelessWidget {
               onTap: () => Navigator.push(
                 context,
                 isFolder
-                        ? MaterialPageRoute(
-                      builder: (context) => FolderContentScreen(title: title),
-                    )
-                        : MaterialPageRoute(
-                      builder: (context) => const PdfViewerWidget(),
-                    ),
-                  ),
+                    ? MaterialPageRoute(
+                        builder: (context) => FolderContentScreen(title: title),
+                      )
+                    : MaterialPageRoute(
+                        builder: (context) => const PdfViewerWidget(),
+                      ),
+              ),
               child: Stack(
                 children: [
                   Center(
                     child: isFolder
                         ? const Icon(
-                      FontAwesomeIcons.solidFolder,
-                      size: iconSizeWindow,
-                      color: brown,
-                    )
+                            FontAwesomeIcons.solidFolder,
+                            size: iconSizeWindow,
+                            color: brown,
+                          )
                         : fileTypeIcon(
-                      mark: fileExtension,
-                      size: iconSizeWindow,
-                    ),
+                            mark: fileExtension,
+                            size: iconSizeWindow,
+                          ),
                   ),
                   Positioned(
                     left: leftPositionedFavoritesSingle,
@@ -66,7 +68,7 @@ class ItemScreenWindow extends StatelessWidget {
                     child: CircleAvatar(
                       radius: radiusCircleWindow,
                       backgroundColor:
-                      Colors.black.withOpacity(opacityIconsWindowValue),
+                          Colors.black.withOpacity(opacityIconsWindowValue),
                       child: const Icon(
                         FontAwesomeIcons.userGroup,
                         color: boldGray,
@@ -105,8 +107,10 @@ class ItemScreenWindow extends StatelessWidget {
                     onPressed: () {
                       showDialog(
                         context: context,
-                        builder: (context) => const DialogShareWidget(
-                            title: upcomingEventNamePlaceHolder),
+                        builder: (context) => DialogShareWidget(
+                          title: upcomingEventNamePlaceHolder,
+                          eventUuid: eventUuid,
+                        ),
                       );
                     },
                     icon: const Icon(

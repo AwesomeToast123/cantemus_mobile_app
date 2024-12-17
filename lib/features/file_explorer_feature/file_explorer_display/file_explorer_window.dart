@@ -58,7 +58,8 @@ class _FileExplorerScreenWindowState extends State<FileExplorerScreenWindow> {
                     title: data[index].eventTitle,
                     fileExtension: "pdf",
                     modified: data[index].updatedAt,
-                    owner: data[index].uuid,
+                    owner: data[index].createAt,
+                    eventUuid: data[index].uuid,
                   ),
                 );
               },

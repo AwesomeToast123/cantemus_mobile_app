@@ -49,6 +49,7 @@ class _FileExplorerListState extends State<FileExplorerList> {
                   child: FileExplorerListCard(
                     eventTitle: data[index].eventTitle,
                     dateModified: data[index].createAt,
+                    eventUuid: data[index].uuid,
                   ),
                 );
               },

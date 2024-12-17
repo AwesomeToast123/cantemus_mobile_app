@@ -10,6 +10,7 @@ import 'package:cantemus_mobile/misc/themes.dart';
 
 class FileExplorerListCard extends StatelessWidget {
   const FileExplorerListCard({
+    required this.eventUuid,
     this.title = "Choir Rehearsal",
     this.dateModified = "13-02-2023",
     this.owner = "Me",
@@ -25,6 +26,7 @@ class FileExplorerListCard extends StatelessWidget {
   final String fileExtension;
   final bool isFolder;
   final String eventTitle;
+  final String eventUuid;
 
   @override
   Widget build(BuildContext context) {
@@ -124,8 +126,10 @@ class FileExplorerListCard extends StatelessWidget {
                         onPressed: () {
                           showDialog(
                             context: context,
-                            builder: (context) => const DialogShareWidget(
-                                title: upcomingEventNamePlaceHolder),
+                            builder: (context) =>  DialogShareWidget(
+                              title: upcomingEventNamePlaceHolder,
+                              eventUuid: eventUuid,
+                            ),
                           );
                         },
                         icon: const Icon(

@@ -10,6 +10,7 @@ import 'package:gap/gap.dart';
 
 class ListItemCardFolder extends StatefulWidget {
   const ListItemCardFolder({
+    required this.eventUuid,
     this.title = "Choir Rehearsal",
     this.dateModified = "13-02-2023",
     this.owner = "Me",
@@ -22,6 +23,7 @@ class ListItemCardFolder extends StatefulWidget {
   final String dateModified;
   final String owner;
   final String fileExtension;
+  final String eventUuid;
   final bool isFolder;
 
   @override
@@ -141,9 +143,10 @@ class _ListItemCardFolderState extends State<ListItemCardFolder> {
                                         showDialog(
                                           context: context,
                                           builder: (context) =>
-                                              const DialogShareWidget(
-                                                  title:
-                                                      upcomingEventNamePlaceHolder),
+                                              DialogShareWidget(
+                                            title: upcomingEventNamePlaceHolder,
+                                            eventUuid: widget.eventUuid,
+                                          ),
                                         );
                                       },
                                       icon: const Icon(
