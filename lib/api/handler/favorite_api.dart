@@ -24,7 +24,7 @@ class FavoriteApi {
 
     return await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
       "jsonrpc": "2.0",
-      "method": "files.FavoriteList",
+      "method": "items.FavoriteList",
       "params": [
         {
           "page": {
@@ -38,44 +38,38 @@ class FavoriteApi {
   }
 
   Future<void> deleteFavorite({required String items}) async {
-    final uri = baseUrl.replace(path: '${baseUrl.path}/rpc');
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
-    
+
     try {
-      final Response response = await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
+      await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
         "jsonrpc": "2.0",
-        "method": "files.FavoriteRemove",
+        "method": "items.FavoriteRemove",
         "params": [
           {
             "items": [],
           }
         ],
         "id": idIncrement,
-      }).then((response){
-        return response.data;
-      });
+      }).then((response) {});
     } catch (e) {
       print('Error: $e');
     }
   }
 
   Future<void> addFavorite() async {
-    final uri = baseUrl.replace(path: '${baseUrl.path}/rpc');
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
 
     try {
-      final Response response = await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
+      await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
         "jsonrpc": "2.0",
-        "method": "files.FavoriteAdd",
+        "method": "items.FavoriteAdd",
         "params": [
           {
             "items": [],
           }
         ],
         "id": idIncrement,
-      }).then((response){
-        return response.data;
-      });
+      }).then((response) {});
     } catch (e) {
       print('Error: $e');
     }

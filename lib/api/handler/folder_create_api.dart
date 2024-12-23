@@ -13,8 +13,7 @@ class FolderCreateApi {
   SharedPreferences? sharedPreferences;
   int idNumbers = 1;
 
-  Future<void> addFolder({required String uuid}) async
-  {
+  Future<void> addFolder({required String uuid}) async {
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
 
     final uri = baseUrl.replace(
@@ -22,7 +21,7 @@ class FolderCreateApi {
     );
 
     try {
-      final response = await apiClient.dio.postUri(uri, data: {
+      await apiClient.dio.postUri(uri, data: {
         "jsonrpc": "2.0",
         "method": "files.FolderCreate",
         "params": [
@@ -42,7 +41,7 @@ class FolderCreateApi {
       path: '${baseUrl.path}/rpc',
     );
 
-    final response = await apiClient.dio.postUri(uri, data: {
+    await apiClient.dio.postUri(uri, data: {
       "jsonrpc": "2.0",
       "method": "files.FolderCreate",
       "params": [

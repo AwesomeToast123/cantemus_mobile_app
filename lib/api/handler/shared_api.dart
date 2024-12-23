@@ -34,7 +34,7 @@ class SharedApi {
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
 
     try {
-      final Response response =
+
           await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
         "jsonrpc": "2.0",
         "method": "files.UnShare",
@@ -45,9 +45,7 @@ class SharedApi {
           }
         ],
         "id": idIncrement,
-      }).then((response) {
-        return response.data;
-      });
+      }).then((response) {});
     } catch (e) {
       print('Error: $e');
     }

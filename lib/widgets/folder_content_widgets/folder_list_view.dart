@@ -22,7 +22,7 @@ class _FolderListViewState extends State<FolderListView> {
           SizedBox(
             height: sizedBoxHeightToggle,
             width: sizedBoxWidthToggle,
-            child: ListItemCardFolder(),
+            child: ListItemCardFolder(eventUuid: '',),
           ),
         ],
       ),
