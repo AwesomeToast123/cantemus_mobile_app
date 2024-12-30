@@ -346,6 +346,7 @@ const double gapOfflineAuthentication = 200;
 const double gapOfflineHeader = 10;
 const double gapEmptyScreenAbove = 300;
 const double gapEmptyScreenWindows = 300;
+const double gapSpacingTags = 10;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -648,3 +649,5 @@ const double radiusCircularChat = 15;
 
 //Todays Event Widget
 
+
+//Tag List

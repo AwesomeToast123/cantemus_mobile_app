@@ -1,5 +1,5 @@
+import 'package:cantemus_mobile/widgets/event_widgets/event_detail_widget/event_detail_tag_list.dart';
 import 'package:cantemus_mobile/widgets/event_widgets/event_header_buttons.dart';
-import 'package:cantemus_mobile/widgets/event_widgets/event_header_tags.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -63,7 +63,13 @@ class _EventDetailHeaderState extends State<EventDetailHeader> {
             EventHeaderButtons(eventId: widget.eventId),
           ],
         ),
-        const EventHeaderTags(tagName: tagTextPlaceHolder),
+        Container(
+          height: 100,
+          child: const EventDetailTagList(
+            tagsCount: 5,
+            tagName: 'Name',
+          ),
+        ),
         Container(
           padding: const EdgeInsets.all(paddingBiography),
           child: Column(
