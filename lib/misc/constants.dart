@@ -602,6 +602,10 @@ const int itemCountSampleLandscape = 6;
 //event_detail_header
 const double iconSizeEventHeader = 30;
 
+//event_detail_tag_list
+const double heightTagListSizedBox = 70;
+const double paddingTagListSizedBox = 20;
+
 //Universal Button
 const double fontSizeButton = 15;
 
