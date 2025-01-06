@@ -50,13 +50,14 @@ class EventDetailContent extends StatelessWidget {
               ),
               const Gap(gapBetweenHomeScreenWidget),
               SizedBox(
-                height: eventPieceHeightSizedBox,
                 width: eventGuestWidthSizedBox,
-                child: EventPieces(
-                  eventUuid: eventId,
-                  title: title,
-                  description: description,
-                  image: image,
+                child: Expanded(
+                  child: EventPieces(
+                    eventUuid: eventId,
+                    title: title,
+                    description: description,
+                    image: image,
+                  ),
                 ),
               ),
               const Gap(gapBetweenHomeScreenWidget),

@@ -25,6 +25,8 @@ class EventGuestList extends StatelessWidget {
         EventHeaderCard(title: headerTitle),
         Expanded(
           child: ListView.builder(
+            physics:  const NeverScrollableScrollPhysics(),
+            reverse: true,
             itemCount: itemCountHolder,
             itemBuilder: (context, index) {
               return Container(
