@@ -44,6 +44,7 @@ class _UpcomingEventsCardDisplayState extends State<UpcomingEventsCardDisplay> {
       child: ListView.builder(
         shrinkWrap: true,
         itemCount: itemCountPlaceHolder,
+        physics: const NeverScrollableScrollPhysics(),
         itemBuilder: (context, index) {
           return GestureDetector(
             onTap: () => Navigator.push(

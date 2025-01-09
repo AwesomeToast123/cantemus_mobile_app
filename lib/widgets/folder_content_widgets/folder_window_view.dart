@@ -33,6 +33,7 @@ class _FolderWindowViewState extends State<FolderWindowView> {
             fileExtension: data.dataSampleFolder[index].fileExtension,
             modified: data.dataSampleFolder[index].dateModified,
             owner: data.dataSampleFolder[index].owner,
+            eventUuid: "",
           ),
         );
       },

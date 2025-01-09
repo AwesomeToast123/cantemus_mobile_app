@@ -8,7 +8,7 @@ import 'package:cantemus_mobile/widgets/home_widgets/sub_widgets/header_card.dar
 class ArchivedItemsWidget extends StatefulWidget {
   const ArchivedItemsWidget({
     this.eventDetails,
-    required this.isEmpty,
+    this.isEmpty = true,
     super.key,
   });
 
@@ -25,7 +25,7 @@ class _ArchivedItemsWidgetState extends State<ArchivedItemsWidget> {
     return Column(
       children: [
         HeaderCardWidget(title: archivedItemsText, navigateScreen: () => const EventsScreenConnector()),
-        const EmptyWidget(),
+        widget.isEmpty ? const EmptyWidget() : const EmptyWidget(),
       ],
     );
   }

@@ -28,6 +28,7 @@ class _MyItemsCardDisplayState extends State<MyItemsCardDisplay> {
     return SingleChildScrollView(
       child: ListView.builder(
         shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
         itemCount: itemCardCountPlaceHolder,
         itemBuilder: (BuildContext context, int index) {
           return Container(
