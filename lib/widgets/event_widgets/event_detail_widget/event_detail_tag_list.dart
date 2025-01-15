@@ -23,15 +23,22 @@ class _EventDetailTagListState extends State<EventDetailTagList> {
   Widget build(BuildContext context) {
     return SizedBox(
       width: context.screenWidth,
+      height: heightTagListSizedBox,
       child: ListView.builder(
+        shrinkWrap: true,
+        padding: const EdgeInsets.all(paddingTagListSizedBox),
         scrollDirection: Axis.horizontal,
         itemCount: widget.tagsCount,
         itemBuilder: (context, index) {
-          return Row(
-            children: [
-              EventHeaderTags(tagName: widget.tagName),
-              const Gap(gapSpacingTags),
-            ],
+          return FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                EventHeaderTags(tagName: widget.tagName),
+                const Gap(gapSpacingTags),
+              ],
+            ),
           );
         },
       ),

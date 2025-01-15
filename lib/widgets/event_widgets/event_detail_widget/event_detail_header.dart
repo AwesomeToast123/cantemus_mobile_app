@@ -63,12 +63,9 @@ class _EventDetailHeaderState extends State<EventDetailHeader> {
             EventHeaderButtons(eventId: widget.eventId),
           ],
         ),
-        Container(
-          height: 100,
-          child: const EventDetailTagList(
-            tagsCount: 5,
-            tagName: 'Name',
-          ),
+        const EventDetailTagList(
+          tagsCount: 5,
+          tagName: 'Name',
         ),
         Container(
           padding: const EdgeInsets.all(paddingBiography),

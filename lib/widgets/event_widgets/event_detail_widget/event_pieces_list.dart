@@ -21,70 +21,83 @@ class EventPieces extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-        itemCount: itemCountHolder,
-        itemBuilder: (context, index) {
-          return Column(
-            children: [
-              const Gap(gapFavoriteCardSeparator),
-              Container(
-                height: containerHeight,
-                decoration: const BoxDecoration(
-                  color: gold,
-                  borderRadius: BorderRadius.all(Radius.circular(radiusOfCard)),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    const Row(
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          piecesToBePlayedText,
+          style: TextStyle(
+            color: brown,
+            fontWeight: FontWeight.bold,
+            fontSize: titleHeaderEventDetailPiece,
+          ),
+        ),
+        ListView.builder(
+            itemCount: itemCountHolder,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            reverse: true,
+            itemBuilder: (context, index) {
+              return Column(
+                children: [
+                  const Gap(gapFavoriteCardSeparator),
+                  SizedBox(
+                    height: containerHeight,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        CircleAvatar(
-                          backgroundColor: brown,
-                          maxRadius: circularRadiusPiece,
-                        ),
-                        Gap(gapFavoriteCardSeparator),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                        const Row(
                           children: [
-                            SizedBox(
-                              width: sizedBoxWidth,
-                              child: Text(
-                                upcomingEventNamePlaceHolder,
-                                style: TextStyle(
-                                  fontSize: fontSizeNamePiece,
-                                  color: brown,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
+                            CircleAvatar(
+                              backgroundColor: brown,
+                              maxRadius: circularRadiusPiece,
                             ),
-                            Text(
-                              pieceDescriptionPlaceHolder,
-                              style: TextStyle(
-                                color: charcoal,
-                                fontWeight: FontWeight.w700,
-                                fontSize: fontSizeDescriptionPiece,
-                              ),
+                            Gap(gapFavoriteCardSeparator),
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(
+                                  width: sizedBoxWidth,
+                                  child: Text(
+                                    upcomingEventNamePlaceHolder,
+                                    style: TextStyle(
+                                      fontSize: fontSizeNamePiece,
+                                      color: brown,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                                Text(
+                                  pieceDescriptionPlaceHolder,
+                                  style: TextStyle(
+                                    color: charcoal,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: fontSizeDescriptionPiece,
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
                         ),
+                        IconButton(
+                          onPressed: () => DialogShareWidget(
+                            title: upcomingEventNamePlaceHolder,
+                            eventUuid: eventUuid,
+                          ),
+                          icon: const Icon(
+                            FontAwesomeIcons.ellipsisVertical,
+                            color: brown,
+                          ),
+                        ),
                       ],
                     ),
-                    IconButton(
-                      onPressed: () => DialogShareWidget(
-                        title: upcomingEventNamePlaceHolder,
-                        eventUuid: eventUuid,
-                      ),
-                      icon: const Icon(
-                        FontAwesomeIcons.ellipsisVertical,
-                        color: brown,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          );
-        });
+                  ),
+                ],
+              );
+            }),
+      ],
+    );
   }
 }

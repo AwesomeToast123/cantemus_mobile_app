@@ -174,6 +174,8 @@ const addedAtText = "Date Added:";
 const stringSpacer = " ";
 const alertTextExpired = "Session expired please login to back";
 const okConfirmationText = "OK";
+const piecesToBePlayedText =  "Pieces to be played";
+
 
 
 //profile screen
@@ -212,7 +214,7 @@ const int selectIndexValue = 0;
 //Upcoming event card widget
 const int itemCountPlaceHolder = 4;
 const double sizedBoxWidth = 180;
-const double containerHeight = 65;
+const double containerHeight = 60;
 const double eventNameFont = 15;
 const double eventDescriptionFont = 13;
 const double mediaQueryMultiplierWidth = 0.4;
@@ -420,13 +422,14 @@ const double fontSizeBiography = 20;
 const double paddingBiography = 15;
 const double paddingBiographyLeft = 5;
 const double titleHeaderEventDetail = 32;
+const double titleHeaderEventDetailPiece = 30;
 const double tagChipWidth = 80;
 const double tagChipHeight = 30;
 const double circularRadiusTagChip = 5;
 const double paddingTitleRight = 1;
 const double imageHeight = 180;
 const double radiusCircularImageDetail = 10;
-const double eventPieceHeightSizedBox = 150;
+const double eventPieceHeightSizedBox = 230;
 const double eventGuestHeightSizedBox = 200;
 const double eventGuestWidthSizedBox = 400;
 
@@ -601,6 +604,10 @@ const int itemCountSampleLandscape = 6;
 
 //event_detail_header
 const double iconSizeEventHeader = 30;
+
+//event_detail_tag_list
+const double heightTagListSizedBox = 70;
+const double paddingTagListSizedBox = 20;
 
 //Universal Button
 const double fontSizeButton = 15;
