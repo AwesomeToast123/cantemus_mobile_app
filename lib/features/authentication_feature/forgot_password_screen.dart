@@ -74,7 +74,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               const Gap(gapForgotPasswordHeader),
               AuthenticationTextFieldWidget(
                 hintText: emailText,
-                controller: _newPassword,
+                controller: _email,
                 isPassword: false,
                 icons: FontAwesomeIcons.envelopesBulk,
               ),
