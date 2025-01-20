@@ -101,7 +101,7 @@ class _ConfirmForgotPasswordScreenState
                         ),
                       ),
                     );
-                    await ApiService().authenticationApi.confirmPassword(
+                    await ApiService().authenticationApi.confirmChangePassword(
                           confirmationCode: _confirmForgotCode.text,
                           email: widget.email,
                         );

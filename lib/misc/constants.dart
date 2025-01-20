@@ -175,7 +175,8 @@ const stringSpacer = " ";
 const alertTextExpired = "Session expired please login to back";
 const okConfirmationText = "OK";
 const piecesToBePlayedText =  "Pieces to be played";
-
+const newPasswordHintText = "New password";
+const notificationEmpty = "Please complete one of the textfields";
 
 
 //profile screen

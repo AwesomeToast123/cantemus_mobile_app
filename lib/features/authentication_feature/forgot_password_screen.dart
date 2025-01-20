@@ -1,3 +1,4 @@
+import 'package:cantemus_mobile/api/api_service.dart';
 import 'package:cantemus_mobile/api/models/events/event_model.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/widgets/authentication_widgets/forgot_password_widgets/confirm_forgot_passsword_screen.dart';
@@ -24,7 +25,8 @@ class ForgotPasswordScreen extends StatefulWidget {
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   SharedPreferences? sharedPreferences;
-  final TextEditingController _forgotPassword = TextEditingController();
+  final TextEditingController _newPassword = TextEditingController();
+  final TextEditingController _email = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +74,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               const Gap(gapForgotPasswordHeader),
               AuthenticationTextFieldWidget(
                 hintText: emailText,
-                controller: _forgotPassword,
+                controller: _newPassword,
+                isPassword: false,
+                icons: FontAwesomeIcons.envelopesBulk,
+              ),
+              const Gap(gapForgotPasswordHeader),
+              AuthenticationTextFieldWidget(
+                hintText: newPasswordHintText,
+                controller: _newPassword,
                 isPassword: false,
                 icons: FontAwesomeIcons.envelopesBulk,
               ),
@@ -80,29 +89,31 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               AuthenticationButton(
                 buttonText: nextText,
                 callBackFunction: () async {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const ConfirmForgotPasswordScreen(
-                        email: '',
+                  if (_email.text.isEmpty || _newPassword.text.isEmpty) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          notificationEmpty,
+                          style: TextStyle(color: white),
+                        ),
+                        backgroundColor: brown,
                       ),
-                    ),
-                  );
-                  /*
-                  sharedPreferences = await SharedPreferences.getInstance();
-                  var email = sharedPreferences?.getString('email');
-
-                  final bool isChanged =
-                      await ApiService().authenticationApi.changePassword(
-                            email: email.toString(),
-                            password: _forgotPassword.text,
-                          );
-                  if (isChanged == true) {
-                    dialogBuilderForgotPassword(context: context);
+                    );
                   } else {
-                    dialogBuilderForgotPasswordFailed(context: context);
+                    ApiService().authenticationApi.changePassword(
+                          email: _email.toString(),
+                          password: _newPassword.toString(),
+                        );
+
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ConfirmForgotPasswordScreen(
+                          email: _email.text,
+                        ),
+                      ),
+                    );
                   }
-                   */
                 },
                 isColored: true,
                 isTextColored: false,

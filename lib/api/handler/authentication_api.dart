@@ -99,6 +99,7 @@ class AuthenticationApi {
       "method": "auth.ChangePassword",
       "params": [
         {
+          "email": email.toString(),
           "pass": password.toString(),
         }
       ],
@@ -137,7 +138,7 @@ class AuthenticationApi {
     }).then((response) {});
   }
 
-  Future<void> confirmPassword({
+  Future<void> confirmChangePassword({
     required String confirmationCode,
     required String email,
   }) async {

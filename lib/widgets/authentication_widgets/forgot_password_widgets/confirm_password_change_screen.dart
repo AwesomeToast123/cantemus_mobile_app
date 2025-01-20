@@ -84,7 +84,7 @@ class _ConfirmPasswordChangeScreenState
                 isColored: true,
                 isTextColored: false,
                 callBackFunction: () async {
-                  await ApiService().authenticationApi.confirmPassword(
+                  await ApiService().authenticationApi.confirmChangePassword(
                         confirmationCode: _confirmChangePasswordCode.text,
                         email: widget.signUpEmail,
                       );
