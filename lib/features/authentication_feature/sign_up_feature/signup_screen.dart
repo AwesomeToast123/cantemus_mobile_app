@@ -74,11 +74,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ),
                 const Gap(gapBetweenHeaderAndForms),
                 AuthenticationTextFieldWidget(
-                  hintText: emailText,
-                  controller: _registerEmail,
-                  isPassword: false,
-                  icons: FontAwesomeIcons.envelopesBulk,
-                ),
+                    hintText: emailText,
+                    controller: _registerEmail,
+                    isPassword: false,
+                    icons: FontAwesomeIcons.envelopesBulk,
+                  ),
                 const Gap(gapBetweenForms),
                 AuthenticationTextFieldWidget(
                   hintText: passwordText,
@@ -87,35 +87,39 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   icons: FontAwesomeIcons.lock,
                 ),
                 const Gap(gapBetweenFormsAndButton),
-                AuthenticationButton(
-                  buttonText: signUpTextHeader,
-                  isColored: true,
-                  isTextColored: false,
-                  callBackFunction: () async => {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => ConfirmProfileScreen(
-                          signUpEmail: _registerEmail.text,
-                          signUpPassword: _registerPassword.text,
+                FittedBox(
+                  child: AuthenticationButton(
+                    buttonText: signUpTextHeader,
+                    isColored: true,
+                    isTextColored: false,
+                    callBackFunction: () async => {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => ConfirmProfileScreen(
+                            signUpEmail: _registerEmail.text,
+                            signUpPassword: _registerPassword.text,
+                          ),
                         ),
                       ),
-                    ),
-                  },
+                    },
+                  ),
                 ),
                 const Gap(gapBetweenButtons),
-                AuthenticationButton(
-                  buttonText: alreadyHaveAnAccount,
-                  callBackFunction: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) =>
-                          SignInScreen(eventDetail: widget.eventDetail),
+                FittedBox(
+                  child: AuthenticationButton(
+                    buttonText: alreadyHaveAnAccount,
+                    callBackFunction: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            SignInScreen(eventDetail: widget.eventDetail),
+                      ),
                     ),
+                    isColored: false,
+                    isTextColored: true,
+                    fontSize: signUpTextFont,
                   ),
-                  isColored: false,
-                  isTextColored: true,
-                  fontSize: signUpTextFont,
                 ),
               ],
             ),

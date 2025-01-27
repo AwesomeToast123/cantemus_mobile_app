@@ -1,6 +1,6 @@
 import 'package:cantemus_mobile/api/api_service.dart';
 import 'package:cantemus_mobile/api/models/events/event_model.dart';
-import 'package:cantemus_mobile/features/authentication_feature/forgot_password_screen.dart';
+import 'package:cantemus_mobile/widgets/forgot_password_widgets/forgot_password_screen.dart';
 import 'package:cantemus_mobile/features/authentication_feature/sign_up_feature/sign_up_connector.dart';
 import 'package:cantemus_mobile/features/screen_body_feature/screen_body_connector.dart';
 import 'package:cantemus_mobile/misc/async.dart';
@@ -115,11 +115,13 @@ class _SignInScreenState extends State<SignInScreen> {
                             ),
                           ),
                         ),
-                        child: const Text(
-                          forgotPasswordText,
-                          style: TextStyle(
-                            fontSize: forgotPasswordFont,
-                            color: brown,
+                        child: const FittedBox(
+                          child: Text(
+                            forgotPasswordText,
+                            style: TextStyle(
+                              fontSize: forgotPasswordFont,
+                              color: brown,
+                            ),
                           ),
                         ),
                       ),
@@ -127,68 +129,74 @@ class _SignInScreenState extends State<SignInScreen> {
                   ],
                 ),
                 const Gap(gapBetweenFormsAndButton),
-                AuthenticationButton(
-                  isColored: true,
-                  isTextColored: false,
-                  buttonText: signInText,
-                  callBackFunction: () async {
-                    final bool isLoggedIn =
-                        await ApiService().authenticationApi.signIn(
-                              email: _email.text,
-                              password: _password.text,
-                            );
-                    if (isLoggedIn == true) {
+                FittedBox(
+                  child: AuthenticationButton(
+                    isColored: true,
+                    isTextColored: false,
+                    buttonText: signInText,
+                    callBackFunction: () async {
+                      final bool isLoggedIn =
+                          await ApiService().authenticationApi.signIn(
+                                email: _email.text,
+                                password: _password.text,
+                              );
+                      if (isLoggedIn == true) {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const ScreenBodyConnector(
+                              isGuest: true,
+                            ),
+                          ),
+                        );
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                              incorrectEmailAndPassword,
+                              style: TextStyle(color: white),
+                            ),
+                            backgroundColor: brown,
+                          ),
+                        );
+                      }
+                    },
+                  ),
+                ),
+                const Gap(gapBetweenButtons),
+                FittedBox(
+                  child: AuthenticationButton(
+                    buttonText: continueAsGuest,
+                    callBackFunction: () async {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (context) => const ScreenBodyConnector(
-                            isGuest: true,
+                            isGuest: false,
                           ),
                         ),
                       );
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(
-                            incorrectEmailAndPassword,
-                            style: TextStyle(color: white),
-                          ),
-                          backgroundColor: brown,
-                        ),
-                      );
-                    }
-                  },
+                    },
+                    isColored: false,
+                    isTextColored: true,
+                    fontSize: signUpTextFont,
+                  ),
                 ),
                 const Gap(gapBetweenButtons),
-                AuthenticationButton(
-                  buttonText: continueAsGuest,
-                  callBackFunction: () async {
-                    Navigator.push(
+                FittedBox(
+                  child: AuthenticationButton(
+                    buttonText: signUpText,
+                    callBackFunction: () => Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const ScreenBodyConnector(
-                          isGuest: false,
-                        ),
+                        builder: (context) =>
+                            SignUpConnector(eventDetail: widget.eventDetail),
                       ),
-                    );
-                  },
-                  isColored: false,
-                  isTextColored: true,
-                  fontSize: signUpTextFont,
-                ),
-                const Gap(gapBetweenButtons),
-                AuthenticationButton(
-                  buttonText: signUpText,
-                  callBackFunction: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) =>
-                          SignUpConnector(eventDetail: widget.eventDetail),
                     ),
+                    isColored: false,
+                    isTextColored: true,
+                    fontSize: signUpTextFont,
                   ),
-                  isColored: false,
-                  isTextColored: true,
-                  fontSize: signUpTextFont,
                 ),
               ],
             ),

@@ -11,7 +11,7 @@ class AuthenticationButton extends StatelessWidget {
     required this.callBackFunction,
     required this.isColored,
     required this.isTextColored,
-    this.fontSize = 25,
+    this.fontSize = 30,
   });
 
   final String? email;

@@ -240,7 +240,7 @@ const int itemCountPlaceHolderValue = 1;
 
 //Header
 const double radiusHeader = 6;
-const double titleFontHeader = 25;
+const double titleFontHeader = 20;
 const double viewMoreFontHeader = 15;
 const double headerHeight = 50;
 const double paddingHeaderCard = 6;
@@ -286,7 +286,7 @@ const int zeroValue = 0;
 const double titleFont = 70;
 const double signInTextFont = 25;
 const double createAnAccountFont = 17;
-const double signUpTextFont = 17;
+const double signUpTextFont = 22;
 const double forgotPasswordFont = 13;
 const double rememberMeFont = 13;
 const double defaultButtonFont = 25;
@@ -361,7 +361,7 @@ const double signInScreenPadding = 30;
 
 //Button Constants
 const double widthSignInButton = 400;
-const double heightSignInButton = 60;
+const double heightSignInButton = 70;
 const double borderSignInCircular = 15.0;
 const double sizedIconWidth = 20;
 const double buttonTextSize = 25;
