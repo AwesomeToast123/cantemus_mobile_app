@@ -8,6 +8,10 @@ import 'package:flutter/material.dart';
 class HomeScreenConnector extends StatelessWidget {
   const HomeScreenConnector({super.key});
 
+  //final String userName;
+  //final String password;
+
+
   @override
   Widget build(BuildContext context) {
     return StoreConnector<AppState, HomeScreenVm>(

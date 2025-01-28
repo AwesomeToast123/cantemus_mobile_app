@@ -15,8 +15,7 @@ class HomeScreenVmFactory
 }
 
 class HomeScreenVm extends Vm {
-  HomeScreenVm({
-    required this.extractEvents,
+  HomeScreenVm({required this.extractEvents,
   }) : super(equals: [extractEvents]);
 
   final Async<List<EventExtractModel>> extractEvents;

@@ -12,13 +12,13 @@ import 'package:cantemus_mobile/widgets/home_widgets/my_items_widget.dart';
 
 class HomeScreenContent extends StatefulWidget {
   const HomeScreenContent({
-    this.isGuest,
+    this.isGuest = false,
     this.eventResult,
     super.key,
   });
 
   final Async<List<EventExtractModel>>? eventResult;
-  final bool? isGuest;
+  final bool isGuest;
 
   @override
   State<HomeScreenContent> createState() => _HomeScreenContentState();
