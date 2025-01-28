@@ -14,7 +14,7 @@ class _ButtonSortWidgetState extends State<ButtonSortWidget> {
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
-      style: ButtonStyle(backgroundColor: MaterialStateProperty.all(brown)),
+      style: ButtonStyle(backgroundColor: WidgetStateProperty.all(brown)),
       onPressed: () {
         showModalBottomSheet<void>(
           context: context,
@@ -22,7 +22,7 @@ class _ButtonSortWidgetState extends State<ButtonSortWidget> {
             return SingleChildScrollView(
               child: Container(
                 decoration: const BoxDecoration(
-                  color: white,
+                  color: gold,
                   borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(radiusFilterButton),
                     topRight: Radius.circular(radiusFilterButton),

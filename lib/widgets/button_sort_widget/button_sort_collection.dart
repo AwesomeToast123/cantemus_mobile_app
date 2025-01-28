@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/button_sort_widget/button_sort_item.dart';
 import 'package:flutter/material.dart';
 
@@ -15,6 +16,7 @@ class _ButtonSortCollectionState extends State<ButtonSortCollection> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: gold,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.start,
