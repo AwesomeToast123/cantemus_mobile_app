@@ -16,8 +16,9 @@ class SharedScreenConnector extends StatelessWidget {
       builder: (context, vm) => SharedScreen(
         eventResult: vm.extractEvents,
         onDeleteInput: vm.onDelete,
-        onSearchPokemon: vm.onSearch,
+        onSearchItem: vm.onSearch,
         searchedEvent: vm.eventSearch,
+        onRefresh: vm.onRefresh,
         isConnected: true,
         key: key,
       ),

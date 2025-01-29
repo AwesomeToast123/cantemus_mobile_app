@@ -17,6 +17,16 @@ class GetEventAction extends LoadingAction {
   }
 }
 
+class RefreshEventsAction extends ReduxAction<AppState>{
+  @override
+  FutureOr<AppState?> reduce() async {
+    await Future.delayed(const Duration(seconds: 2));
+
+    final events = await ApiService().eventApi.getEventPost(offset: 0, limit: 25);
+    return state.copyWith(extractEvents: events);
+  }
+}
+
 class SearchEventsAction extends ReduxAction<AppState> {
   SearchEventsAction({required this.query});
 

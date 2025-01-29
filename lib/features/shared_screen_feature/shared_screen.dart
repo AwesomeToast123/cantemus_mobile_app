@@ -21,16 +21,18 @@ class SharedScreen extends StatefulWidget {
   const SharedScreen({
     this.eventResult,
     this.isConnected,
-    this.onSearchPokemon,
+    this.onSearchItem,
     this.onDeleteInput,
     this.searchedEvent,
+    this.onRefresh,
     super.key,
   });
 
   final Async<List<EventExtractModel>>? eventResult;
   final List<EventExtractModel>? searchedEvent;
   final bool? isConnected;
-  final Function(String)? onSearchPokemon;
+  final Function(String)? onSearchItem;
+  final Future<VoidCallback>?  onRefresh;
   final VoidCallback? onDeleteInput;
 
   @override
@@ -64,6 +66,7 @@ class _SharedScreenState extends State<SharedScreen> {
       SharedScreenList(
         eventResult: widget.eventResult,
         isSearching: isSearching,
+        onRefreshShared: widget.onRefresh,
       ),
       SharedScreenWindowed(
         eventResult: widget.eventResult,
@@ -152,7 +155,7 @@ class _SharedScreenState extends State<SharedScreen> {
 
   void _searchEvent(String text) {
     _debounce = Timer(const Duration(milliseconds: 1000), () {
-      widget.onSearchPokemon!(text);
+      widget.onSearchItem!(text);
       setState(() => isSearching = true);
     });
   }
@@ -162,4 +165,6 @@ class _SharedScreenState extends State<SharedScreen> {
     sharedSearch.clear();
     setState(() => isSearching = false);
   }
+
+
 }

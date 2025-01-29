@@ -15,7 +15,8 @@ class SharedScreenVmFactory
         onDelete: () => dispatchSync(ClearSearchedEventAction()),
         onSearch: (query) => dispatchSync(SearchEventsAction(query: query)),
         eventSearch: state.eventSearch,
-      );
+        onRefresh: () => dispatch(RefreshEventsAction()),
+   );
 
   Async<List<EventExtractModel>> _eventResult() {
     return Async(state.extractEvents);
@@ -28,10 +29,12 @@ class SharedBodyVm extends Vm {
     required this.extractEvents,
     required this.onDelete,
     required this.eventSearch,
+    required this.onRefresh,
   }) : super(equals: [extractEvents, eventSearch]);
 
   final Async<List<EventExtractModel>> extractEvents;
   final VoidCallback onDelete;
   final List<EventExtractModel> eventSearch;
   final Function(String) onSearch;
+  final dynamic onRefresh;
 }

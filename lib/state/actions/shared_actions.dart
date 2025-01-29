@@ -4,6 +4,7 @@ import 'package:async_redux/async_redux.dart';
 import 'package:cantemus_mobile/state/actions/actions.dart';
 import 'package:cantemus_mobile/state/app_state.dart';
 
+
 class SharedAction extends LoadingAction {
   SharedAction({required super.actionKey});
 
@@ -29,6 +30,16 @@ class SearchSharedAction extends ReduxAction<AppState> {
 class ClearSearchedSharedAction extends ReduxAction<AppState> {
   @override
   AppState reduce() => state.copyWith(eventSearch: List.empty());
+}
+
+class RefreshSharedAction extends ReduxAction<AppState> {
+
+  @override
+  FutureOr<AppState?> reduce() async {
+    await Future.delayed(const Duration(seconds: 2));
+
+    throw UnimplementedError();
+  }
 }
 
 class DisposeSearchedSharedAction extends ReduxAction<AppState> {
