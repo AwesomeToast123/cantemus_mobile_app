@@ -1,3 +1,6 @@
+import 'dart:ffi';
+
+import 'package:async_redux/async_redux.dart';
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -10,13 +13,15 @@ class SharedScreenList extends StatefulWidget {
   const SharedScreenList({
     this.eventResult,
     this.events,
-    required this.isSearching,
+    required this.onRefreshShared,
+    this.isSearching,
     super.key,
   });
 
   final Async<List<EventExtractModel>>? eventResult;
   final List<EventExtractModel>? events;
-  final bool isSearching;
+  final Function()? onRefreshShared;
+  final bool? isSearching;
 
   @override
   State<SharedScreenList> createState() => _SharedScreenListState();
@@ -41,23 +46,28 @@ class _SharedScreenListState extends State<SharedScreenList> {
                 ],
               );
             }
-            return ListView.builder(
-              shrinkWrap: true,
-              itemCount: data.length,
-              itemBuilder: (context, index) {
-                final event = data[index];
-                return SizedBox(
-                  height: sizedBoxListCardHeight,
-                  child: SharedItemCard(
-                    title: data[index].eventTitle,
-                    dateModified: data[index].createAt,
-                    owner: data[index].uuid,
-                    eventUuid: data[index].uuid,
-                    event: event,
-                  ),
-                );
-              },
-            );
+
+            return RefreshIndicator(
+                onRefresh: () async {
+                  widget.onRefreshShared!();
+                },
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: data.length,
+                  itemBuilder: (context, index) {
+                    final event = data[index];
+                    return SizedBox(
+                      height: sizedBoxListCardHeight,
+                      child: SharedItemCard(
+                        title: data[index].eventTitle,
+                        dateModified: data[index].createAt,
+                        owner: data[index].uuid,
+                        eventUuid: data[index].uuid,
+                        event: event,
+                      ),
+                    );
+                  },
+                ));
           },
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (errorMessage) {
@@ -74,5 +84,12 @@ class _SharedScreenListState extends State<SharedScreenList> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(errorMessage ?? blankText)),
     );
+  }
+
+  Future<void> _refreshData() async {
+    await Future.delayed(const Duration(seconds: 2));
+    setState(() {
+      widget.eventResult;
+    });
   }
 }

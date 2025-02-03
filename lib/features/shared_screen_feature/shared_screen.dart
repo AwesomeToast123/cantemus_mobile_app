@@ -32,7 +32,7 @@ class SharedScreen extends StatefulWidget {
   final List<EventExtractModel>? searchedEvent;
   final bool? isConnected;
   final Function(String)? onSearchItem;
-  final Future<VoidCallback>?  onRefresh;
+  final Function()? onRefresh;
   final VoidCallback? onDeleteInput;
 
   @override
