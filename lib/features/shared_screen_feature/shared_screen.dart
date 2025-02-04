@@ -165,6 +165,4 @@ class _SharedScreenState extends State<SharedScreen> {
     sharedSearch.clear();
     setState(() => isSearching = false);
   }
-
-
 }

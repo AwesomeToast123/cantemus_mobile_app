@@ -30,9 +30,9 @@ class SharedWindowMode extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: sizedBoxWidthWindow,
-      width: sizedBoxHeightWindow,
+    return FittedBox(
+      //height: sizedBoxWidthWindow,
+      //width: sizedBoxHeightWindow,
       child: Card(
         color: white,
         child: Padding(

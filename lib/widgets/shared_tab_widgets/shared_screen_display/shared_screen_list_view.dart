@@ -46,28 +46,28 @@ class _SharedScreenListState extends State<SharedScreenList> {
                 ],
               );
             }
-
             return RefreshIndicator(
-                onRefresh: () async {
-                  widget.onRefreshShared!();
+              onRefresh: () async {
+                widget.onRefreshShared!();
+              },
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: data.length,
+                itemBuilder: (context, index) {
+                  final event = data[index];
+                  return SizedBox(
+                    height: sizedBoxListCardHeight,
+                    child: SharedItemCard(
+                      title: data[index].eventTitle,
+                      dateModified: data[index].createAt,
+                      owner: data[index].uuid,
+                      eventUuid: data[index].uuid,
+                      event: event,
+                    ),
+                  );
                 },
-                child: ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: data.length,
-                  itemBuilder: (context, index) {
-                    final event = data[index];
-                    return SizedBox(
-                      height: sizedBoxListCardHeight,
-                      child: SharedItemCard(
-                        title: data[index].eventTitle,
-                        dateModified: data[index].createAt,
-                        owner: data[index].uuid,
-                        eventUuid: data[index].uuid,
-                        event: event,
-                      ),
-                    );
-                  },
-                ));
+              ),
+            );
           },
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (errorMessage) {

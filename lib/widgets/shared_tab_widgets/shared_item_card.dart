@@ -29,143 +29,144 @@ class SharedItemCard extends StatelessWidget {
   final bool isFolder;
   final EventExtractModel? event;
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: gold,
-      body: Column(
-        children: [
-          const Gap(gapFavoriteCardSeparator),
-          GestureDetector(
-            onTap: () => Navigator.push(
-              context,
-              isFolder
-                  ? MaterialPageRoute(
-                      builder: (context) => FolderContentScreen(title: title),
-                    )
-                  : MaterialPageRoute(
-                      builder: (context) => Container(),
-                    ),
-            ),
-            child: Container(
-              height: containerHeight,
-              decoration: const BoxDecoration(
-                color: white,
-                borderRadius: BorderRadius.all(Radius.circular(radiusOfCard)),
+      body: FittedBox(
+        child: Column(
+          children: [
+            const Gap(gapFavoriteCardSeparator),
+            GestureDetector(
+              onTap: () => Navigator.push(
+                context,
+                isFolder
+                    ? MaterialPageRoute(
+                  builder: (context) => FolderContentScreen(title: title),
+                )
+                    : MaterialPageRoute(
+                  builder: (context) => Container(),
+                ),
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      SizedBox(
-                        width: sizedBoxStackWidth,
-                        height: sizedBoxStackHeight,
-                        child: Stack(
-                          children: <Widget>[
-                            const Positioned(
-                              right: positionRightShared,
-                              child: CircleAvatar(
-                                backgroundColor: brown,
-                                backgroundImage: AssetImage("images/Pyg.jpg"),
-                              ),
-                            ),
-                            Positioned(
-                              left: positionLeftShared,
-                              child: CircleAvatar(
-                                backgroundColor: brown,
+              child: Container(
+                height: containerHeight,
+                decoration: const BoxDecoration(
+                  color: white,
+                  borderRadius: BorderRadius.all(Radius.circular(radiusOfCard)),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          width: sizedBoxStackWidth,
+                          height: sizedBoxStackHeight,
+                          child: Stack(
+                            children: <Widget>[
+                              const Positioned(
+                                right: positionRightShared,
                                 child: CircleAvatar(
-                                  child: isFolder
-                                      ? const Icon(
-                                          FontAwesomeIcons.solidFolder,
-                                        )
-                                      : fileTypeIcon(
-                                          mark: fileExtension,
-                                          size: iconDefaultSize,
-                                          color: white,
-                                        ),
+                                  backgroundColor: brown,
+                                  backgroundImage: AssetImage("images/Pyg.jpg"),
                                 ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(
-                            width: sizedBoxWidth,
-                            child: Text(
-                              title,
-                              style: const TextStyle(
-                                fontSize: eventNameFont,
-                                color: brown,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                          Row(
-                            children: [
-                              const Icon(
-                                FontAwesomeIcons.solidUser,
-                                color: brown,
-                                size: iconSizeModified,
-                              ),
-                              const Gap(gapModifiedSeparatorIcon),
-                              RichText(
-                                text: TextSpan(
-                                  style: const TextStyle(
-                                    fontSize: eventNameFont,
-                                    color: brown,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                  text: sharedHeaderText,
-                                  children: [
-                                    const TextSpan(text: stringSpacer),
-                                    TextSpan(
-                                      text: context.cutDate(
-                                        dateModified.toString(),
-                                      ),
+                              Positioned(
+                                left: positionLeftShared,
+                                child: CircleAvatar(
+                                  backgroundColor: brown,
+                                  child: CircleAvatar(
+                                    child: isFolder
+                                        ? const Icon(
+                                      FontAwesomeIcons.solidFolder,
+                                    )
+                                        : fileTypeIcon(
+                                      mark: fileExtension,
+                                      size: iconDefaultSize,
+                                      color: white,
                                     ),
-                                  ],
+                                  ),
                                 ),
                               ),
                             ],
                           ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      IconButton(
-                        onPressed: () {
-                          showDialog(
-                            context: context,
-                            builder: (context) => DialogShareWidget(
-                              title: upcomingEventNamePlaceHolder,
-                              eventUuid: eventUuid,
-                            ),
-                          );
-                        },
-                        icon: const Icon(
-                          FontAwesomeIcons.ellipsisVertical,
-                          color: brown,
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              width: sizedBoxWidth,
+                              child: Text(
+                                title,
+                                style: const TextStyle(
+                                  fontSize: eventNameFont,
+                                  color: brown,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Row(
+                              children: [
+                                const Icon(
+                                  FontAwesomeIcons.solidUser,
+                                  color: brown,
+                                  size: iconSizeModified,
+                                ),
+                                const Gap(gapModifiedSeparatorIcon),
+                                RichText(
+                                  text: TextSpan(
+                                    style: const TextStyle(
+                                      fontSize: eventNameFont,
+                                      color: brown,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    text: sharedHeaderText,
+                                    children: [
+                                      const TextSpan(text: stringSpacer),
+                                      TextSpan(
+                                        text: context.cutDate(
+                                          dateModified.toString(),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        IconButton(
+                          onPressed: () {
+                            showDialog(
+                              context: context,
+                              builder: (context) => DialogShareWidget(
+                                title: upcomingEventNamePlaceHolder,
+                                eventUuid: eventUuid,
+                              ),
+                            );
+                          },
+                          icon: const Icon(
+                            FontAwesomeIcons.ellipsisVertical,
+                            color: brown,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
