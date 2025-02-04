@@ -16,24 +16,26 @@ class DialogShareWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
-      backgroundColor: white,
-      surfaceTintColor: Colors.transparent,
-      title: Text(
-        '$shareDialogString' '$title',
-        style: const TextStyle(
-          color: brown,
-          fontWeight: FontWeight.w500,
-          height: textHeightDialog,
+    return FittedBox(
+      child:  AlertDialog(
+        backgroundColor: white,
+        surfaceTintColor: Colors.transparent,
+        title: Text(
+          '$shareDialogString' '$title',
+          style: const TextStyle(
+            color: brown,
+            fontWeight: FontWeight.w500,
+            height: textHeightDialog,
+          ),
         ),
+        content: const ScreenBodyDialogWidget(),
+        actions: const <Widget>[
+          DialogFooter(
+            eventId: "",
+            users: "",
+          ),
+        ],
       ),
-      content: const ScreenBodyDialogWidget(),
-      actions: const <Widget>[
-        DialogFooter(
-          eventId: "",
-          users: "",
-        ),
-      ],
     );
   }
 }
