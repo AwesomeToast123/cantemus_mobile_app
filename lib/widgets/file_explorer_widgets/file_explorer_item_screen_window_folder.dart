@@ -28,99 +28,101 @@ class ItemScreenWindowFolder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(paddingWindow),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Gap(gapWindowTopSeparator),
-            GestureDetector(
-              onTap: () => Navigator.push(
-                context,
-                isFolder
-                    ? MaterialPageRoute(
-                        builder: (context) => FolderContentScreen(title: title),
+    return FittedBox(
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(paddingWindow),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Gap(gapWindowTopSeparator),
+              GestureDetector(
+                onTap: () => Navigator.push(
+                  context,
+                  isFolder
+                      ? MaterialPageRoute(
+                    builder: (context) => FolderContentScreen(title: title),
+                  )
+                      : MaterialPageRoute(
+                    builder: (context) => const PdfViewerWidget(),
+                  ),
+                ),
+                child: Stack(
+                  children: [
+                    Center(
+                      child: isFolder
+                          ? const Icon(
+                        FontAwesomeIcons.solidFolder,
+                        size: iconSizeWindow,
+                        color: brown,
                       )
-                    : MaterialPageRoute(
-                        builder: (context) => const PdfViewerWidget(),
+                          : fileTypeIcon(
+                        mark: fileExtension,
+                        size: iconSizeWindow,
                       ),
+                    ),
+                    Positioned(
+                      left: leftPositionedFavoritesSingle,
+                      top: topPositionedFavoritesSingle,
+                      child: CircleAvatar(
+                        radius: radiusCircleWindow,
+                        backgroundColor:
+                        Colors.black.withOpacity(opacityIconsWindowValue),
+                        child: const Icon(
+                          FontAwesomeIcons.userGroup,
+                          color: boldGray,
+                          size: iconSetsWindowSize,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              child: Stack(
-                children: [
-                  Center(
-                    child: isFolder
-                        ? const Icon(
-                            FontAwesomeIcons.solidFolder,
-                            size: iconSizeWindow,
+              const Gap(gapWindowBottomSeparator),
+              Center(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    fileTypeIcon(
+                      mark: fileExtension,
+                      size: iconFileTypeWindowSize,
+                    ),
+                    const Gap(gapIconSetsWindowSeparator),
+                    SizedBox(
+                      width: sizeBoxWindowWidth,
+                      child: Center(
+                        child: Text(
+                          title,
+                          style: const TextStyle(
+                            fontSize: fontSizeWindow,
                             color: brown,
-                          )
-                        : fileTypeIcon(
-                            mark: fileExtension,
-                            size: iconSizeWindow,
+                            fontWeight: FontWeight.w500,
                           ),
-                  ),
-                  Positioned(
-                    left: leftPositionedFavoritesSingle,
-                    top: topPositionedFavoritesSingle,
-                    child: CircleAvatar(
-                      radius: radiusCircleWindow,
-                      backgroundColor:
-                          Colors.black.withOpacity(opacityIconsWindowValue),
-                      child: const Icon(
-                        FontAwesomeIcons.userGroup,
-                        color: boldGray,
-                        size: iconSetsWindowSize,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const Gap(gapWindowBottomSeparator),
-            Center(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  fileTypeIcon(
-                    mark: fileExtension,
-                    size: iconFileTypeWindowSize,
-                  ),
-                  const Gap(gapIconSetsWindowSeparator),
-                  SizedBox(
-                    width: sizeBoxWindowWidth,
-                    child: Center(
-                      child: Text(
-                        title,
-                        style: const TextStyle(
-                          fontSize: fontSizeWindow,
-                          color: brown,
-                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ),
-                  ),
-                  IconButton(
-                    onPressed: () {
-                      showDialog(
-                        context: context,
-                        builder: (context) => DialogShareWidget(
-                          title: upcomingEventNamePlaceHolder,
-                          eventUuid: eventUuid,
-                        ),
-                      );
-                    },
-                    icon: const Icon(
-                      FontAwesomeIcons.ellipsisVertical,
-                      color: brown,
+                    IconButton(
+                      onPressed: () {
+                        showDialog(
+                          context: context,
+                          builder: (context) => DialogShareWidget(
+                            title: upcomingEventNamePlaceHolder,
+                            eventUuid: eventUuid,
+                          ),
+                        );
+                      },
+                      icon: const Icon(
+                        FontAwesomeIcons.ellipsisVertical,
+                        color: brown,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
