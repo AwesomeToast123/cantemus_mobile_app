@@ -31,7 +31,7 @@ class _FavoritesViewListState extends State<FavoritesViewList> {
         height: sizedBoxListHeight,
         child: widget.eventResult?.when(
           (data) {
-            if(data.isEmpty){
+            if (data.isEmpty) {
               return const Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -42,19 +42,22 @@ class _FavoritesViewListState extends State<FavoritesViewList> {
               );
             }
 
-            return ListView.builder(
-              shrinkWrap: true,
-              itemCount: data.length,
-              itemBuilder: (context, index) {
-                return SizedBox(
-                  height: sizedBoxListCardHeight,
-                  child: FavoritesItemCard(
-                    title: data[index].eventTitle,
-                    dateModified: data[index].createAt,
-                    eventUuid: data[index].uuid,
-                  ),
-                );
-              },
+            return RefreshIndicator(
+              onRefresh: () async {},
+              child:  ListView.builder(
+                shrinkWrap: true,
+                itemCount: data.length,
+                itemBuilder: (context, index) {
+                  return SizedBox(
+                    height: sizedBoxListCardHeight,
+                    child: FavoritesItemCard(
+                      title: data[index].eventTitle,
+                      dateModified: data[index].createAt,
+                      eventUuid: data[index].uuid,
+                    ),
+                  );
+                },
+              ),
             );
           },
           loading: () => const Center(child: CircularProgressIndicator()),

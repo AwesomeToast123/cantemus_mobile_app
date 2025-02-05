@@ -42,27 +42,30 @@ class _FavoritesScreenWindowState extends State<FavoritesScreenWindow> {
                   ],
                 );
               }
-              return SizedBox(
-                height: context.screenHeight,
-                child: GridView.builder(
-                  itemCount: data.length,
-                  shrinkWrap: true,
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    mainAxisSpacing: windowMainAxisSpacing,
-                    crossAxisCount: windowCrossAxisCount,
+              return RefreshIndicator(
+                onRefresh: () async {},
+                child:  SizedBox(
+                  height: context.screenHeight,
+                  child: GridView.builder(
+                    itemCount: data.length,
+                    shrinkWrap: true,
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      mainAxisSpacing: windowMainAxisSpacing,
+                      crossAxisCount: windowCrossAxisCount,
+                    ),
+                    itemBuilder: (context, index) {
+                      return SizedBox(
+                        height: sizedBoxWidthWindow,
+                        width: sizedBoxHeightWindow,
+                        child: FavoritesWindowMode(
+                          eventUuid: data[index].uuid,
+                          title: data[index].eventTitle,
+                          modified: data[index].createAt,
+                          owner: data[index].uuid,
+                        ),
+                      );
+                    },
                   ),
-                  itemBuilder: (context, index) {
-                    return SizedBox(
-                      height: sizedBoxWidthWindow,
-                      width: sizedBoxHeightWindow,
-                      child: FavoritesWindowMode(
-                        eventUuid: data[index].uuid,
-                        title: data[index].eventTitle,
-                        modified: data[index].createAt,
-                        owner: data[index].uuid,
-                      ),
-                    );
-                  },
                 ),
               );
             },
