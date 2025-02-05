@@ -9,7 +9,7 @@ class EventsScreenVmFactory
   @override
   fromStore() => EventsScreenVm(
         extractEvents: _eventResult(),
-        refreshEvents: _eventResult()
+        refreshEvents: _eventResult(),
       );
   Async<List<EventExtractModel>> _eventResult() {
     return Async(state.extractEvents);
