@@ -111,20 +111,22 @@ class TodaysEventWidget extends StatelessWidget {
                       ),
                     );
                   },
-                  child: Container(
-                    alignment: Alignment.centerRight,
-                    child: const Row(
-                      children: [
-                        Gap(gapViewMore),
-                        Text(
-                          viewMoreText,
-                          style: TextStyle(
-                            color: brown,
-                            fontWeight: FontWeight.w500,
-                            fontSize: fontSizeViewMore,
+                  child: FittedBox(
+                    child: Container(
+                      alignment: Alignment.centerRight,
+                      child: const Row(
+                        children: [
+                          Gap(gapViewMore),
+                          Text(
+                            viewMoreText,
+                            style: TextStyle(
+                              color: brown,
+                              fontWeight: FontWeight.w500,
+                              fontSize: fontSizeViewMore,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ) : Container(),

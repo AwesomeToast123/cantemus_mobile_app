@@ -1,4 +1,4 @@
-import 'package:cantemus_mobile/widgets/shared_tab_widgets/dialog_share_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/dialog_share_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -24,6 +24,7 @@ class EventPieces extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
         const Text(
           piecesToBePlayedText,
@@ -82,10 +83,15 @@ class EventPieces extends StatelessWidget {
                           ],
                         ),
                         IconButton(
-                          onPressed: () => DialogShareWidget(
-                            title: upcomingEventNamePlaceHolder,
-                            eventUuid: eventUuid,
-                          ),
+                          onPressed: () {
+                            showDialog(
+                              context: context,
+                              builder: (context) => DialogShareWidget(
+                                title: upcomingEventNamePlaceHolder,
+                                eventUuid: eventUuid,
+                              ),
+                            );
+                          },
                           icon: const Icon(
                             FontAwesomeIcons.ellipsisVertical,
                             color: brown,

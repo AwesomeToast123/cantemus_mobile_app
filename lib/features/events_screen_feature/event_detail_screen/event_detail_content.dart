@@ -41,12 +41,14 @@ class EventDetailContent extends StatelessWidget {
           physics: const BouncingScrollPhysics(),
           child: Column(
             children: [
-              EventDetailHeader(
-                description: description,
-                image: image,
-                title: title,
-                id: id,
-                eventId: eventId,
+              FittedBox(
+                child:  EventDetailHeader(
+                  description: description,
+                  image: image,
+                  title: title,
+                  id: id,
+                  eventId: eventId,
+                ),
               ),
               const Gap(gapBetweenHomeScreenWidget),
               SizedBox(
