@@ -9,11 +9,13 @@ import 'package:flutter/material.dart';
 class SharedScreenWindowed extends StatefulWidget {
   const SharedScreenWindowed({
     required this.isSearching,
+    required this.onRefreshShared,
     this.eventResult,
     super.key,
   });
 
   final Async<List<EventExtractModel>>? eventResult;
+  final Function()? onRefreshShared;
   final bool isSearching;
 
   @override
@@ -40,25 +42,30 @@ class _SharedScreenWindowedState extends State<SharedScreenWindowed> {
               );
             }
 
-            return GridView.builder(
-              shrinkWrap: true,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisSpacing: windowCrossAxisSpacing,
-                mainAxisSpacing: windowMainAxisSpacing,
-                crossAxisCount: windowCrossAxisCount,
-              ),
-              itemCount: data.length,
-              itemBuilder: (context, index) {
-                return SizedBox(
-                  height: sizedBoxWidthWindow,
-                  width: sizedBoxHeightWindow,
-                  child: SharedWindowMode(
-                    title: data[index].eventTitle,
-                    modified: data[index].createAt,
-                    eventUuid: data[index].uuid,
-                  ),
-                );
+            return RefreshIndicator(
+              onRefresh: () async {
+                widget.onRefreshShared!();
               },
+              child: GridView.builder(
+                shrinkWrap: true,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisSpacing: windowCrossAxisSpacing,
+                  mainAxisSpacing: windowMainAxisSpacing,
+                  crossAxisCount: windowCrossAxisCount,
+                ),
+                itemCount: data.length,
+                itemBuilder: (context, index) {
+                  return SizedBox(
+                    height: sizedBoxWidthWindow,
+                    width: sizedBoxHeightWindow,
+                    child: SharedWindowMode(
+                      title: data[index].eventTitle,
+                      modified: data[index].createAt,
+                      eventUuid: data[index].uuid,
+                    ),
+                  );
+                },
+              ),
             );
           },
           loading: () => const Center(child: CircularProgressIndicator()),

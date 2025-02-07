@@ -13,8 +13,8 @@ class SharedScreenList extends StatefulWidget {
   const SharedScreenList({
     this.eventResult,
     this.events,
-    required this.onRefreshShared,
     this.isSearching,
+    required this.onRefreshShared,
     super.key,
   });
 

@@ -59,7 +59,7 @@ class _SharedScreenState extends State<SharedScreen> {
 
   List<bool> isSelected = [true, false];
   bool isEmpty = false;
-
+  
   @override
   Widget build(BuildContext context) {
     final screens = [
@@ -68,9 +68,11 @@ class _SharedScreenState extends State<SharedScreen> {
         isSearching: isSearching,
         onRefreshShared: widget.onRefresh,
       ),
+
       SharedScreenWindowed(
         eventResult: widget.eventResult,
         isSearching: isSearching,
+        onRefreshShared: widget.onRefresh,
       ),
     ];
 

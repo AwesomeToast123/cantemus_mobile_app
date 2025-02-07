@@ -1,5 +1,5 @@
 import 'package:cantemus_mobile/extension/extension_events.dart';
-import 'package:cantemus_mobile/widgets/shared_tab_widgets/dialog_share_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/dialog_share_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
