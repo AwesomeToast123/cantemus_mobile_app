@@ -6,11 +6,12 @@ import 'package:cantemus_mobile/state/app_state.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreenConnector extends StatelessWidget {
-  const HomeScreenConnector({super.key});
+  const HomeScreenConnector({
+    required this.isGuest,
+    super.key,
+  });
 
-  //final String userName;
-  //final String password;
-
+  final bool isGuest;
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +19,7 @@ class HomeScreenConnector extends StatelessWidget {
       vm: () => HomeScreenVmFactory(),
       onInit: (store) => store.dispatchAndWait(GetEventAction(actionKey: '')),
       builder: (context, vm) => HomeScreenContent(
+        isGuest: isGuest,
         eventResult: vm.extractEvents,
         key: key,
       ),

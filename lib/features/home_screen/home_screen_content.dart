@@ -12,13 +12,13 @@ import 'package:cantemus_mobile/widgets/home_widgets/my_items_widget.dart';
 
 class HomeScreenContent extends StatefulWidget {
   const HomeScreenContent({
-    this.isGuest = false,
+    this.isGuest,
     this.eventResult,
     super.key,
   });
 
   final Async<List<EventExtractModel>>? eventResult;
-  final bool isGuest;
+  final bool? isGuest;
 
   @override
   State<HomeScreenContent> createState() => _HomeScreenContentState();
@@ -59,43 +59,41 @@ class _HomeScreenContentState extends State<HomeScreenContent> {
             );
           }
 
-          return SingleChildScrollView(
-            child: Container(
-              height: eventListHeight,
-              decoration: const BoxDecoration(color: gold),
-              padding: const EdgeInsets.all(paddingHomeScreen),
-              child: ListView.builder(
-                itemCount: itemCountPlaceHolderValue,
-                shrinkWrap: true,
-                itemBuilder: (context, index) {
-                  return Column(
-                    children: [
-                      WelcomeNameConnector(
-                        isGuest: widget.isGuest,
-                      ),
-                      const Gap(gapBetweenHomeScreenWidget),
-                      TodaysEventWidget(
-                        eventTitle: data[index].eventTitle,
-                        eventLocation: data[index].eventLocation,
-                        isEmpty: false,
-                        isHome: true,
-                      ),
-                      const Gap(gapBetweenHomeScreenWidget),
-                      UpcomingEventsWidget(
-                        eventDetails: data[index],
-                        isHome: true,
-                      ),
-                      const Gap(gapBetweenHomeScreenWidget),
-                      MyItemsWidget(
-                        isEmpty: false,
-                        eventDetails: data[index],
-                      ),
-                      const Gap(gapBetweenHomeScreenWidget),
-                      const ArchivedItemsWidget(isEmpty: true),
-                    ],
-                  );
-                },
-              ),
+          return Container(
+            height: eventListHeight,
+            decoration: const BoxDecoration(color: gold),
+            padding: const EdgeInsets.all(paddingHomeScreen),
+            child: ListView.builder(
+              itemCount: itemCountPlaceHolderValue,
+              shrinkWrap: true,
+              itemBuilder: (context, index) {
+                return Column(
+                  children: [
+                    WelcomeNameConnector(
+                      isGuest: widget.isGuest,
+                    ),
+                    const Gap(gapBetweenHomeScreenWidget),
+                    TodaysEventWidget(
+                      eventTitle: data[index].eventTitle,
+                      eventLocation: data[index].eventLocation,
+                      isEmpty: false,
+                      isHome: true,
+                    ),
+                    const Gap(gapBetweenHomeScreenWidget),
+                    UpcomingEventsWidget(
+                      eventDetails: data[index],
+                      isHome: true,
+                    ),
+                    const Gap(gapBetweenHomeScreenWidget),
+                    MyItemsWidget(
+                      isEmpty: false,
+                      eventDetails: data[index],
+                    ),
+                    const Gap(gapBetweenHomeScreenWidget),
+                    const ArchivedItemsWidget(isEmpty: true),
+                  ],
+                );
+              },
             ),
           );
         },
