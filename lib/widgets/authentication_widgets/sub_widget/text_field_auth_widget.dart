@@ -30,6 +30,7 @@ class _AuthenticationTextFieldWidgetState
   Widget build(BuildContext context) {
     return Material(
       borderRadius: const BorderRadius.all(Radius.circular(radiusCircular)),
+      color: white,
       elevation: elevationShadowForm,
       shadowColor: charcoal,
       child: TextField(
