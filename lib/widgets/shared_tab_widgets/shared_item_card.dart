@@ -50,6 +50,7 @@ class SharedItemCard extends StatelessWidget {
               ),
               child: Container(
                 height: containerHeight,
+                width: context.screenWidth,
                 decoration: const BoxDecoration(
                   color: white,
                   borderRadius: BorderRadius.all(Radius.circular(radiusOfCard)),
