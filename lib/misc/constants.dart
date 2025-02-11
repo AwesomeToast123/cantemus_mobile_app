@@ -215,7 +215,7 @@ const int selectIndexValue = 0;
 //Upcoming event card widget
 const int itemCountPlaceHolder = 4;
 const double sizedBoxWidth = 180;
-const double containerHeight = 60;
+const double containerHeight = 70;
 const double eventNameFont = 15;
 const double eventDescriptionFont = 13;
 const double mediaQueryMultiplierWidth = 0.4;
@@ -553,7 +553,7 @@ const double fontSizeWindow = 13;
 //Shared Item Card
 const double positionLeftShared = 50;
 const double positionRightShared = 50;
-const double sizedBoxStackHeight = 40;
+const double sizedBoxStackHeight = 45;
 const double sizedBoxStackWidth = 105;
 const double sizedBoxContainerWidthLandscape = 1000;
 const double sizedBoxContainerWidthPortrait = 1000;
