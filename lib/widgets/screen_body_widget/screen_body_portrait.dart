@@ -35,6 +35,7 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: gold,
       bottomNavigationBar: Theme(
         data: Theme.of(context).copyWith(canvasColor: brown),
         child: BottomNavWidget(
@@ -50,13 +51,15 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
         (data) {
           if (data.isEmpty) {
             final screens = [
-              const HomeScreenConnector(),
+              HomeScreenConnector(
+                isGuest: widget.isGuest,
+              ),
               const SharedScreenConnector(),
               const FavoriteScreenConnector(),
               const EventsScreenConnector(),
               const FileExplorerConnector(),
             ];
-
+            
             return SizedBox(
               height: context.screenHeight * screenHeightValue,
               child: GestureDetector(
@@ -69,7 +72,9 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
             itemCount: itemCountScreenBody,
             itemBuilder: (context, index) {
               final screens = [
-                const HomeScreenConnector(),
+                HomeScreenConnector(
+                  isGuest: widget.isGuest,
+                ),
                 const SharedScreenConnector(),
                 const FavoriteScreenConnector(),
                 const EventsScreenConnector(),
