@@ -59,41 +59,44 @@ class _HomeScreenContentState extends State<HomeScreenContent> {
             );
           }
 
-          return Container(
-            height: eventListHeight,
-            decoration: const BoxDecoration(color: gold),
-            padding: const EdgeInsets.all(paddingHomeScreen),
-            child: ListView.builder(
-              itemCount: itemCountPlaceHolderValue,
-              shrinkWrap: true,
-              itemBuilder: (context, index) {
-                return Column(
-                  children: [
-                    WelcomeNameConnector(
-                      isGuest: widget.isGuest,
-                    ),
-                    const Gap(gapBetweenHomeScreenWidget),
-                    TodaysEventWidget(
-                      eventTitle: data[index].eventTitle,
-                      eventLocation: data[index].eventLocation,
-                      isEmpty: false,
-                      isHome: true,
-                    ),
-                    const Gap(gapBetweenHomeScreenWidget),
-                    UpcomingEventsWidget(
-                      eventDetails: data[index],
-                      isHome: true,
-                    ),
-                    const Gap(gapBetweenHomeScreenWidget),
-                    MyItemsWidget(
-                      isEmpty: false,
-                      eventDetails: data[index],
-                    ),
-                    const Gap(gapBetweenHomeScreenWidget),
-                    const ArchivedItemsWidget(isEmpty: true),
-                  ],
-                );
-              },
+          return SingleChildScrollView(
+            child:  Container(
+              height: eventListHeight,
+              decoration: const BoxDecoration(color: gold),
+              padding: const EdgeInsets.all(paddingHomeScreen),
+              child: ListView.builder(
+                itemCount: itemCountPlaceHolderValue,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  return Column(
+                    children: [
+                      WelcomeNameConnector(
+                        isGuest: widget.isGuest,
+                      ),
+                      const Gap(gapBetweenHomeScreenWidget),
+                      TodaysEventWidget(
+                        eventTitle: data[index].eventTitle,
+                        eventLocation: data[index].eventLocation,
+                        isEmpty: false,
+                        isHome: true,
+                      ),
+                      const Gap(gapBetweenHomeScreenWidget),
+                      UpcomingEventsWidget(
+                        eventDetails: data[index],
+                        isHome: true,
+                      ),
+                      const Gap(gapBetweenHomeScreenWidget),
+                      MyItemsWidget(
+                        isEmpty: false,
+                        eventDetails: data[index],
+                      ),
+                      const Gap(gapBetweenHomeScreenWidget),
+                      const ArchivedItemsWidget(isEmpty: true),
+                    ],
+                  );
+                },
+              ),
             ),
           );
         },
