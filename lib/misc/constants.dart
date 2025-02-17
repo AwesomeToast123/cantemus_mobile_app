@@ -177,6 +177,11 @@ const okConfirmationText = "OK";
 const piecesToBePlayedText =  "Pieces to be played";
 const newPasswordHintText = "New password";
 const notificationEmpty = "Please complete one of the textfields";
+const chatCreationTextChoirName = "Choir Name";
+const createGroupChatTextButton = "Create Group Chat";
+const addChoirChatImage = "Add Choir Chat Image";
+const addMembersText = "Add Members";
+const orTextChatCreation = "OR";
 
 
 //profile screen
@@ -350,6 +355,7 @@ const double gapOfflineHeader = 10;
 const double gapEmptyScreenAbove = 300;
 const double gapEmptyScreenWindows = 300;
 const double gapSpacingTags = 10;
+const double gapChatCreateButtonSeparator = 40;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -654,6 +660,14 @@ const double chatRoomList = 100;
 const double fontSizeChat = 40;
 const double containerPaddingChat = 710;
 const double radiusCircularChat = 15;
+
+//chat_room creation
+const double chatRoomChoirName = 17;
+const double chatRoomCreatePadding = 20;
+
+//chat_room create button
+const double fontSizeChatCreateButton = 20;
+const double buttonHeightCreationChat = 50;
 
 //Todays Event Widget
 
