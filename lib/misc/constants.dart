@@ -182,6 +182,7 @@ const createGroupChatTextButton = "Create Group Chat";
 const addChoirChatImage = "Add Choir Chat Image";
 const addMembersText = "Add Members";
 const orTextChatCreation = "OR";
+const selectChoirText = "Select Choir";
 
 
 //profile screen
@@ -356,7 +357,7 @@ const double gapEmptyScreenAbove = 300;
 const double gapEmptyScreenWindows = 300;
 const double gapSpacingTags = 10;
 const double gapChatCreateButtonSeparator = 40;
-
+const double gapRoomCreateTextFieldVertical = 5;
 //Form Constants
 const double paddingInsetsVertical = 5.0;
 const double paddingInsetsHorizontal = 20.0;
@@ -664,10 +665,15 @@ const double radiusCircularChat = 15;
 //chat_room creation
 const double chatRoomChoirName = 17;
 const double chatRoomCreatePadding = 20;
+const double heightChatCreation = 1000;
 
 //chat_room create button
 const double fontSizeChatCreateButton = 20;
 const double buttonHeightCreationChat = 50;
+
+//chat_room_select_choir_widget
+const double chatRoomSelectHeight = 200;
+const double chatRoomSelectWidth = 200;
 
 //Todays Event Widget
 
