@@ -675,6 +675,10 @@ const double buttonHeightCreationChat = 50;
 const double chatRoomSelectHeight = 200;
 const double chatRoomSelectWidth = 200;
 
+//chatroom_add_members
+const double chatAddMemberHeight = 200;
+const double chatAddMemberWidth = 200;
+
 //Todays Event Widget
 
 

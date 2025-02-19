@@ -11,6 +11,8 @@ class TagFormWidget extends StatefulWidget {
     required this.header,
     required this.inputValues,
     this.isNumerical = false,
+    this.textFontWeight,
+    this.textColor,
     super.key,
   });
 
@@ -18,6 +20,8 @@ class TagFormWidget extends StatefulWidget {
   final String header;
   final bool isNumerical;
   final List<String> inputValues;
+  final Color? textColor;
+  final FontWeight? textFontWeight;
 
   @override
   State<TagFormWidget> createState() => _TagFormWidgetState();
@@ -43,9 +47,10 @@ class _TagFormWidgetState extends State<TagFormWidget> {
           children: [
             Text(
               widget.header,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: fontSizeTag,
-                color: charcoal,
+                color: widget.textColor ?? charcoal,
+                fontWeight: widget.textFontWeight,
               ),
             ),
             const Gap(gapTagFormWidget),
