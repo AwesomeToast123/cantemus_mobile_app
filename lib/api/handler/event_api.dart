@@ -182,4 +182,28 @@ class EventApi {
       print('Error: $e');
     }
   }
+
+  Future<void> searchByEvent(
+    String email,
+    String code,
+  ) async {
+    int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
+    
+    try {
+      final Response response =
+          await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
+        "jsonrpc": "2.0",
+        "method": "event.SearchBy",
+        "params": [
+          {
+            "email": email,
+            "code": code,
+          }
+        ],
+        "id": idIncrement
+      });
+    } catch (e) {
+      print('Error: $e');
+    }
+  }
 }

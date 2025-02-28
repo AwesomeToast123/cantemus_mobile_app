@@ -1,4 +1,3 @@
-import 'package:cantemus_mobile/features/creation_feature/create_folder_screen/create_folder_screen.dart';
 import 'package:cantemus_mobile/features/events_screen_feature/event_list_screen/events_list_screen.dart';
 import 'package:cantemus_mobile/features/favorites_screen_feature/favorite_screen_connector.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_explorer_screen.dart';
@@ -12,6 +11,7 @@ import 'package:cantemus_mobile/widgets/folder_content_widgets/folder_list_view.
 import 'package:cantemus_mobile/widgets/folder_content_widgets/folder_window_view.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/appbar_widget.dart';
 import 'package:cantemus_mobile/widgets/button_sort_widget/button_sort.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/create_item_screen_body.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/floating_action_button.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -134,7 +134,7 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
       ),
       floatingActionButton: const FloatingActionButtonWidget(
         icon: FontAwesomeIcons.squarePlus,
-        function: CreateFolderScreen(),
+        function: CreateItemScreenBody(),
         innerColor: gold,
       ),
     );
