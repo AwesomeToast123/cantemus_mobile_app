@@ -4,6 +4,7 @@ import 'package:cantemus_mobile/api/handler/event_api.dart';
 import 'package:cantemus_mobile/api/handler/event_api_invite.dart';
 import 'package:cantemus_mobile/api/handler/guest_api.dart';
 import 'package:cantemus_mobile/api/handler/item_create_api.dart';
+import 'package:cantemus_mobile/api/handler/shared_api.dart';
 import 'package:cantemus_mobile/api/handler/users_api.dart';
 
 import 'handler/favorite_api.dart';
@@ -27,6 +28,8 @@ class ApiService {
   UsersApi? _usersApi;
 
   GuestApi? _guestApi;
+
+  SharedApi? _sharedApi;
 
   FavoriteApi? _favoriteApi;
 
@@ -61,14 +64,21 @@ class ApiService {
       );
 
   EventApiInvite get eventInviteApi =>
-      _eventApiInvite ??
+      _eventApiInvite ??=
       EventApiInvite(
         apiClient: _apiClient,
         baseUri: _baseUrl,
       );
 
+  SharedApi get sharedApi =>
+      _sharedApi ??=
+      SharedApi(
+        apiClient: _apiClient,
+        baseUrl: _baseUrl,
+      );
+
   ItemCreateApi get itemCreateApi => _itemCreateApi ??= ItemCreateApi(
-    apiClient: _apiClient,
-    baseUrl: _baseUrl,
-  );
+        apiClient: _apiClient,
+        baseUrl: _baseUrl,
+      );
 }

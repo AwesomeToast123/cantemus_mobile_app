@@ -13,8 +13,7 @@ class SharedApi {
   SharedPreferences? sharedPreferences;
   int idNumbers = 1;
 
-  Future<void> getSharedPost(
-      {required String items, required String users}) async {
+  Future<void> getSharedPost({required String items, required String users}) async {
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
 
     return await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {

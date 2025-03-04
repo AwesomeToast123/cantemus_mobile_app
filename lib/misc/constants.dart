@@ -185,6 +185,10 @@ const addChoirChatImage = "Add Choir Chat Image";
 const addMembersText = "Add Members";
 const orTextChatCreation = "OR";
 const selectChoirText = "Select Choir";
+const nameTextHeader = "Name";
+const lyricsTextHeader = "Lyrics";
+const arrangerTextHeader = "Arranger";
+const composerTextHeader = "Composer";
 
 
 //profile screen
