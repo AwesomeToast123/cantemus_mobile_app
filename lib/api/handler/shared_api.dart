@@ -1,6 +1,9 @@
 import 'package:cantemus_mobile/api/api_client.dart';
+import 'package:cantemus_mobile/api/models/shared/shared_extract_model.dart';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+typedef Json = Map<String, dynamic>;
 
 class SharedApi {
   SharedApi({
@@ -50,20 +53,25 @@ class SharedApi {
     }
   }
 
-  Future<void> sharedToMe(
-      {required String items, required String users}) async {
+  Future<List<SharedExtractModel>> sharedToMe(
+      {required int offset, required int count}) async {
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
 
     return await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
       "jsonrpc": "2.0",
-      "method": "files.SharedToMe",
+      "method": "items.FolderSharedToMe",
       "params": [
         {
-          "items": items,
-          "users": users,
+          "page": {
+            "offset": offset,
+            "count": count,
+          }
         },
       ],
       "id": idIncrement
-    }).then((response) {});
+    }).then((response) {
+      return response.data["result"]["profile"].map<SharedExtractModel>(
+          (dynamic data) => SharedExtractModel.fromJson(data as Json));
+    });
   }
 }

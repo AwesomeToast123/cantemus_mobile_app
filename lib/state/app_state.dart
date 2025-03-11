@@ -4,6 +4,7 @@ import 'package:cantemus_mobile/api/models/authentication/signup_model.dart';
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:cantemus_mobile/api/models/events/event_model.dart';
 import 'package:cantemus_mobile/api/models/guest/guest_list_model.dart';
+import 'package:cantemus_mobile/api/models/shared/shared_extract_model.dart';
 import 'package:cantemus_mobile/api/models/users/profile_extract_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -16,9 +17,11 @@ class AppState with _$AppState {
   factory AppState({
     @Default(<EventModel>[]) List<EventModel> events,
     @Default(<EventExtractModel>[]) List<EventExtractModel> extractEvents,
+    @Default(<SharedExtractModel>[]) List<SharedExtractModel> extractSharedItems,
     @Default(<EventModel>[]) List<EventModel> filterEvents,
     @Default(<GuestListModel>[]) List<GuestListModel> guestList,
     @Default(<EventExtractModel>[]) List<EventExtractModel> eventSearch,
+    @Default(<SharedExtractModel>[]) List<SharedExtractModel> sharedSearch,
     @Default(<EventExtractModel>[]) List<EventExtractModel> favoriteList,
     @Default(null) EventExtractModel? eventDetail,
     @Default(null) ProfileExtractModel? profile,

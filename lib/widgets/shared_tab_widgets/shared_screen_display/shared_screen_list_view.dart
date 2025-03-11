@@ -1,7 +1,4 @@
-import 'dart:ffi';
-
-import 'package:async_redux/async_redux.dart';
-import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/api/models/shared/shared_extract_model.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/widgets/shared_tab_widgets/shared_item_card.dart';
@@ -18,8 +15,8 @@ class SharedScreenList extends StatefulWidget {
     super.key,
   });
 
-  final Async<List<EventExtractModel>>? eventResult;
-  final List<EventExtractModel>? events;
+  final Async<List<SharedExtractModel>>? eventResult;
+  final List<SharedExtractModel>? events;
   final Function()? onRefreshShared;
   final bool? isSearching;
 
@@ -84,12 +81,5 @@ class _SharedScreenListState extends State<SharedScreenList> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(errorMessage ?? blankText)),
     );
-  }
-
-  Future<void> _refreshData() async {
-    await Future.delayed(const Duration(seconds: 2));
-    setState(() {
-      widget.eventResult;
-    });
   }
 }

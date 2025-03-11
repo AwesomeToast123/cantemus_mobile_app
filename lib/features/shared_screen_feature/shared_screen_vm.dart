@@ -1,7 +1,6 @@
 import 'dart:ui';
-
 import 'package:async_redux/async_redux.dart';
-import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/api/models/shared/shared_extract_model.dart';
 import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_connector.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/state/actions/event_actions.dart';
@@ -11,35 +10,35 @@ class SharedScreenVmFactory
     extends VmFactory<AppState, SharedScreenConnector, SharedBodyVm> {
   @override
   fromStore() => SharedBodyVm(
-        extractEvents: _eventResult(),
+        extractShared: _sharedResult(),
         onDelete: () => dispatchSync(ClearSearchedEventAction()),
         onSearch: (query) => dispatchSync(SearchEventsAction(query: query)),
-        eventSearch: state.eventSearch,
+        sharedSearch: state.sharedSearch,
         onRefresh: () => _refreshResult(),
    );
 
-  Async<List<EventExtractModel>> _eventResult() {
-    return Async(state.extractEvents);
+  Async<List<SharedExtractModel>> _sharedResult() {
+    return Async(state.extractSharedItems);
   }
 
-  Async<List<EventExtractModel>> _refreshResult() {
-    return Async(state.extractEvents);
+  Async<List<SharedExtractModel>> _refreshResult() {
+    return Async(state.extractSharedItems);
   }
 }
 
 class SharedBodyVm extends Vm {
   SharedBodyVm({
     required this.onSearch,
-    required this.extractEvents,
+    required this.extractShared,
     required this.onDelete,
-    required this.eventSearch,
+    required this.sharedSearch,
     this.onRefresh,
 
-  }) : super(equals: [extractEvents, eventSearch]);
+  }) : super(equals: [extractShared, sharedSearch]);
 
-  final Async<List<EventExtractModel>> extractEvents;
+  final Async<List<SharedExtractModel>> extractShared;
   final VoidCallback onDelete;
-  final List<EventExtractModel> eventSearch;
+  final List<SharedExtractModel> sharedSearch;
   final Function(String) onSearch;
   final Function()? onRefresh;
 }

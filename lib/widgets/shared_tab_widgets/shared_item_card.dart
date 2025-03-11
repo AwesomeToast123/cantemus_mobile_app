@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/api/models/shared/shared_extract_model.dart';
 import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/folder_content_screen/folder_content_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -27,7 +28,7 @@ class SharedItemCard extends StatelessWidget {
   final String fileExtension;
   final String eventUuid;
   final bool isFolder;
-  final EventExtractModel? event;
+  final SharedExtractModel? event;
 
   @override
   Widget build(BuildContext context) {

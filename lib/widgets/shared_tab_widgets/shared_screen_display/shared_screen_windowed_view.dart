@@ -1,4 +1,4 @@
-import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/api/models/shared/shared_extract_model.dart';
 import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -14,7 +14,7 @@ class SharedScreenWindowed extends StatefulWidget {
     super.key,
   });
 
-  final Async<List<EventExtractModel>>? eventResult;
+  final Async<List<SharedExtractModel>>? eventResult;
   final Function()? onRefreshShared;
   final bool isSearching;
 

@@ -1,6 +1,5 @@
 import 'dart:async';
-
-import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/api/models/shared/shared_extract_model.dart';
 import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/creation_feature/create_folder_screen/create_folder_screen.dart';
 import 'package:cantemus_mobile/misc/async.dart';
@@ -28,8 +27,8 @@ class SharedScreen extends StatefulWidget {
     super.key,
   });
 
-  final Async<List<EventExtractModel>>? eventResult;
-  final List<EventExtractModel>? searchedEvent;
+  final Async<List<SharedExtractModel>>? eventResult;
+  final List<SharedExtractModel>? searchedEvent;
   final bool? isConnected;
   final Function(String)? onSearchItem;
   final Function()? onRefresh;
