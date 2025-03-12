@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/api/models/favorites/favorite_extract_model.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/widgets/favorites_tab_widget/favorites_item_card.dart';
@@ -13,7 +14,7 @@ class FavoritesViewList extends StatefulWidget {
     super.key,
   });
 
-  final Async<List<EventExtractModel>>? eventResult;
+  final Async<List<FavoriteExtractModel>>? eventResult;
   final bool isSearching;
 
   @override
@@ -51,8 +52,8 @@ class _FavoritesViewListState extends State<FavoritesViewList> {
                   return SizedBox(
                     height: sizedBoxListCardHeight,
                     child: FavoritesItemCard(
-                      title: data[index].eventTitle,
-                      dateModified: data[index].createAt,
+                      title: data[index].favoriteTitle,
+                      dateModified: data[index].type,
                       eventUuid: data[index].uuid,
                     ),
                   );

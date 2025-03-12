@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:async_redux/async_redux.dart';
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/api/models/favorites/favorite_extract_model.dart';
 import 'package:cantemus_mobile/features/favorites_screen_feature/favorite_screen_connector.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/state/actions/event_actions.dart';
@@ -11,26 +12,26 @@ class FavoriteScreenVmFactory
     extends VmFactory<AppState, FavoriteScreenConnector, FavoriteScreenVm> {
   @override
   fromStore() => FavoriteScreenVm(
-        extractEvents: _eventResult(),
+        extractFavorite: _favoriteResult(),
         onDelete: () => dispatchSync(ClearSearchedEventAction()),
-        eventSearch: state.eventSearch,
+        favoriteSearch: state.favoriteSearch,
         onSearch: (query) => dispatchSync(SearchEventsAction(query: query)),
       );
 
-  Async<List<EventExtractModel>> _eventResult() {
-    return Async(state.extractEvents);
+  Async<List<FavoriteExtractModel>> _favoriteResult() {
+    return Async(state.favoriteList);
   }
 }
 
 class FavoriteScreenVm extends Vm {
   FavoriteScreenVm({
-    required this.extractEvents,
+    required this.extractFavorite,
     required this.onDelete,
-    required this.eventSearch,
+    required this.favoriteSearch,
     required this.onSearch,
-  }) : super(equals: [extractEvents]);
-  final Async<List<EventExtractModel>> extractEvents;
+  }) : super(equals: [extractFavorite]);
+  final Async<List<FavoriteExtractModel>> extractFavorite;
   final VoidCallback onDelete;
-  final List<EventExtractModel> eventSearch;
+  final List<FavoriteExtractModel> favoriteSearch;
   final Function(String) onSearch;
 }

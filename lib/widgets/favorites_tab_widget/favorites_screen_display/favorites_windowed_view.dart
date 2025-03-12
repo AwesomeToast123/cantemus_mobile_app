@@ -1,4 +1,4 @@
-import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/api/models/favorites/favorite_extract_model.dart';
 import 'package:cantemus_mobile/data/item_card_data.dart';
 import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/misc/async.dart';
@@ -14,7 +14,7 @@ class FavoritesScreenWindow extends StatefulWidget {
     super.key,
   });
 
-  final Async<List<EventExtractModel>>? eventResult;
+  final Async<List<FavoriteExtractModel>>? eventResult;
   final bool isSearching;
 
   @override
@@ -59,8 +59,8 @@ class _FavoritesScreenWindowState extends State<FavoritesScreenWindow> {
                         width: sizedBoxHeightWindow,
                         child: FavoritesWindowMode(
                           eventUuid: data[index].uuid,
-                          title: data[index].eventTitle,
-                          modified: data[index].createAt,
+                          title: data[index].favoriteTitle,
+                          modified: data[index].type,
                           owner: data[index].uuid,
                         ),
                       );

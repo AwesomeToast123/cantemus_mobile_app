@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/api/models/favorites/favorite_extract_model.dart';
 import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/creation_feature/create_folder_screen/create_folder_screen.dart';
 import 'package:cantemus_mobile/misc/async.dart';
@@ -19,7 +19,7 @@ import 'package:gap/gap.dart';
 
 class FavoritesScreen extends StatefulWidget {
   const FavoritesScreen({
-    this.eventResult,
+    this.favoriteResult,
     this.isConnected,
     this.searchedEvent,
     this.onSearchPokemon,
@@ -27,8 +27,8 @@ class FavoritesScreen extends StatefulWidget {
     super.key,
   });
 
-  final Async<List<EventExtractModel>>? eventResult;
-  final List<EventExtractModel>? searchedEvent;
+  final Async<List<FavoriteExtractModel>>? favoriteResult;
+  final List<FavoriteExtractModel>? searchedEvent;
   final bool? isConnected;
   final Function(String)? onSearchPokemon;
   final VoidCallback? onDeleteInput;
@@ -62,11 +62,11 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   Widget build(BuildContext context) {
     final screens = [
       FavoritesViewList(
-        eventResult: widget.eventResult,
+        eventResult: widget.favoriteResult,
         isSearching: isSearching,
       ),
       FavoritesScreenWindow(
-        eventResult: widget.eventResult,
+        eventResult: widget.favoriteResult,
         isSearching: isSearching,
       ),
     ];
