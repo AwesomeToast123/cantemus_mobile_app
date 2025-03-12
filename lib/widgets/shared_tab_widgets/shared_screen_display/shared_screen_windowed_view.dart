@@ -59,8 +59,8 @@ class _SharedScreenWindowedState extends State<SharedScreenWindowed> {
                     height: sizedBoxWidthWindow,
                     width: sizedBoxHeightWindow,
                     child: SharedWindowMode(
-                      title: data[index].eventTitle,
-                      modified: data[index].createAt,
+                      title: data[index].shareTitle,
+                      modified: data[index].type,
                       eventUuid: data[index].uuid,
                     ),
                   );

@@ -3,6 +3,7 @@ import 'package:cantemus_mobile/api/models/authentication/signin_model.dart';
 import 'package:cantemus_mobile/api/models/authentication/signup_model.dart';
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:cantemus_mobile/api/models/events/event_model.dart';
+import 'package:cantemus_mobile/api/models/favorites/favorite_extract_model.dart';
 import 'package:cantemus_mobile/api/models/guest/guest_list_model.dart';
 import 'package:cantemus_mobile/api/models/shared/shared_extract_model.dart';
 import 'package:cantemus_mobile/api/models/users/profile_extract_model.dart';
@@ -22,7 +23,8 @@ class AppState with _$AppState {
     @Default(<GuestListModel>[]) List<GuestListModel> guestList,
     @Default(<EventExtractModel>[]) List<EventExtractModel> eventSearch,
     @Default(<SharedExtractModel>[]) List<SharedExtractModel> sharedSearch,
-    @Default(<EventExtractModel>[]) List<EventExtractModel> favoriteList,
+    @Default(<FavoriteExtractModel>[]) List<FavoriteExtractModel> favoriteSearch,
+    @Default(<FavoriteExtractModel>[]) List<FavoriteExtractModel> favoriteList,
     @Default(null) EventExtractModel? eventDetail,
     @Default(null) ProfileExtractModel? profile,
     @Default(null) SignInModel? signIn,

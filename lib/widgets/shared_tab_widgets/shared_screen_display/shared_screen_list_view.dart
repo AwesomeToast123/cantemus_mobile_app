@@ -55,8 +55,8 @@ class _SharedScreenListState extends State<SharedScreenList> {
                   return SizedBox(
                     height: sizedBoxListCardHeight,
                     child: SharedItemCard(
-                      title: data[index].eventTitle,
-                      dateModified: data[index].createAt,
+                      title: data[index].shareTitle,
+                      dateModified: data[index].type,
                       owner: data[index].uuid,
                       eventUuid: data[index].uuid,
                       event: event,
