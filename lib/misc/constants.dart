@@ -189,6 +189,10 @@ const nameTextHeader = "Name";
 const lyricsTextHeader = "Lyrics";
 const arrangerTextHeader = "Arranger";
 const composerTextHeader = "Composer";
+const folderUploadSuccessText = "Folder Succesfully uploaded";
+const fileSharedText = "File has been shared";
+const fileUnsharedText = "File has been unshared";
+const itemCreateSuccessText = "Item Created";
 
 
 //profile screen
