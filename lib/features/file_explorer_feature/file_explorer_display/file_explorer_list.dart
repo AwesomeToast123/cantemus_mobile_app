@@ -1,5 +1,6 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_empty.dart';
+import 'package:cantemus_mobile/api/models/file/file_extract_model.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/widgets/file_explorer_widgets/file_explorer_list_card.dart';
@@ -9,11 +10,11 @@ import 'package:gap/gap.dart';
 class FileExplorerList extends StatefulWidget {
   const FileExplorerList({
     required this.isSearching,
-    this.eventResult,
+    this.fileResult,
     super.key,
   });
 
-  final Async<List<EventExtractModel>>? eventResult;
+  final Async<List<FileExtractModel>>? fileResult;
   final bool isSearching;
 
 
@@ -28,7 +29,7 @@ class _FileExplorerListState extends State<FileExplorerList> {
       physics: const AlwaysScrollableScrollPhysics(),
       child: SizedBox(
         height: sizedBoxListHeight,
-        child: widget.eventResult?.when(
+        child: widget.fileResult?.when(
           (data) {
             if(data.isEmpty){
               return const Column(
@@ -47,8 +48,8 @@ class _FileExplorerListState extends State<FileExplorerList> {
                 return SizedBox(
                   height: sizedBoxListCardHeight,
                   child: FileExplorerListCard(
-                    eventTitle: data[index].eventTitle,
-                    dateModified: data[index].createAt,
+                    eventTitle: data[index].fileTitle,
+                    dateModified: data[index].name,
                     eventUuid: data[index].uuid,
                   ),
                 );

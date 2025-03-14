@@ -14,10 +14,10 @@ class FileExplorerConnector extends StatelessWidget {
       vm: () => FileExplorerVmFactory(),
       onInit: (store) => store.dispatchAndWait(GetEventAction(actionKey: '')),
       builder: (context, vm) => FileExplorerScreen(
-        eventResult: vm.extractEvents,
+        fileResult: vm.extractFile,
         onDeleteInput: vm.onDelete,
-        onSearchPokemon: vm.onSearch,
-        searchedEvent: vm.eventSearch,
+        onSearchFile: vm.onSearch,
+        searchedFile: vm.fileSearch,
         isConnected: true,
         key: key,
       ),

@@ -18,7 +18,6 @@ class CreateFileApi {
       "method": "files.Create",
       "params": [
         {
-          "container": "uuid targetbcontainer",
           "profile": {},
         }
       ],
@@ -28,7 +27,6 @@ class CreateFileApi {
 
   Future<void> deleteFile({required String uuid}) async {
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
-
     return await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
       "jsonrpc": "2.0",
       "method": "files.Delete",

@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/api/models/file/file_extract_model.dart';
 import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/creation_feature/create_folder_screen/create_folder_screen.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_empty.dart';
@@ -18,17 +18,17 @@ import 'package:gap/gap.dart';
 
 class FileExplorerScreen extends StatefulWidget {
   const FileExplorerScreen({
-    this.eventResult,
+    this.fileResult,
     this.isConnected,
-    this.searchedEvent,
-    this.onSearchPokemon,
+    this.searchedFile,
+    this.onSearchFile,
     this.onDeleteInput,
     super.key,
   });
 
-  final Async<List<EventExtractModel>>? eventResult;
-  final List<EventExtractModel>? searchedEvent;
-  final Function(String)? onSearchPokemon;
+  final Async<List<FileExtractModel>>? fileResult;
+  final List<FileExtractModel>? searchedFile;
+  final Function(String)? onSearchFile;
   final VoidCallback? onDeleteInput;
   final bool? isConnected;
 
@@ -61,11 +61,11 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
   Widget build(BuildContext context) {
     final screens = [
       FileExplorerList(
-        eventResult: widget.eventResult,
+        fileResult: widget.fileResult,
         isSearching: isSearching,
       ),
       FileExplorerScreenWindow(
-        eventResult: widget.eventResult,
+        fileResult: widget.fileResult,
         isSearching: isSearching,
       ),
     ];
@@ -152,7 +152,7 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
 
   void _searchEvent(String text) {
     _debounce = Timer(const Duration(milliseconds: 1000), () {
-      widget.onSearchPokemon!(text);
+      widget.onSearchFile!(text);
       setState(() => isSearching = true);
     });
   }

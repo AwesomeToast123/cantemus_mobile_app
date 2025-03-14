@@ -14,8 +14,8 @@ class FileAction extends LoadingAction {
 
   @override
   FutureOr<AppState?> reduce() async {
-    final file = await ApiService().eventApi.getEventPost(offset: 0, limit: 25);
-    return state.copyWith(extractEvents: file);
+    final file = await ApiService().itemCreateApi.getItem(offset: 0, limit: 25);
+    return state.copyWith(extractFile: file);
   }
 }
 

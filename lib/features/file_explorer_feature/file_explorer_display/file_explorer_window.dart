@@ -1,4 +1,4 @@
-import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/api/models/file/file_extract_model.dart';
 import 'package:cantemus_mobile/data/item_card_data.dart';
 import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_empty.dart';
@@ -10,11 +10,11 @@ import 'package:flutter/material.dart';
 class FileExplorerScreenWindow extends StatefulWidget {
   const FileExplorerScreenWindow({
     required this.isSearching,
-    this.eventResult,
+    this.fileResult,
     super.key,
   });
 
-  final Async<List<EventExtractModel>>? eventResult;
+  final Async<List<FileExtractModel>>? fileResult;
   final bool isSearching;
 
   @override
@@ -30,7 +30,7 @@ class _FileExplorerScreenWindowState extends State<FileExplorerScreenWindow> {
     return SingleChildScrollView(
       child: SizedBox(
         height: context.screenHeight,
-        child: widget.eventResult?.when(
+        child: widget.fileResult?.when(
           (data) {
             if (data.isEmpty) {
               return const Column(
@@ -55,10 +55,10 @@ class _FileExplorerScreenWindowState extends State<FileExplorerScreenWindow> {
                   width: sizedBoxHeightWindow,
                   child: ItemScreenWindow(
                     isFolder: true,
-                    title: data[index].eventTitle,
+                    title: data[index].fileTitle,
                     fileExtension: "pdf",
-                    modified: data[index].updatedAt,
-                    owner: data[index].createAt,
+                    modified: data[index].name,
+                    owner: data[index].name,
                     eventUuid: data[index].uuid,
                   ),
                 );
