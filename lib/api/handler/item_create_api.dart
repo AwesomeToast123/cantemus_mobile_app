@@ -1,5 +1,7 @@
 import 'package:cantemus_mobile/api/api_client.dart';
+import 'package:cantemus_mobile/api/models/file/file_extract_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+typedef Json = Map<String, dynamic>;
 
 class ItemCreateApi {
   ItemCreateApi({
@@ -49,6 +51,34 @@ class ItemCreateApi {
         }
       ],
       "id": 1
+    });
+  }
+
+  Future<List<FileExtractModel>> getItem({required int offset, required int limit}) async {
+    final queryParam = <String, dynamic>{};
+
+    queryParam['limit'] = limit;
+    queryParam['offset'] = offset;
+
+    int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
+
+    return await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
+      "jsonrpc": 2.0,
+      "method": "items.Read",
+      "params": [
+        {
+          "page": {
+            "offset": offset,
+            "count": limit,
+          },
+        }
+      ],
+      "id": idIncrement,
+    }).then((response) {
+      return response.data["result"]["items"]
+          .map<FileExtractModel>(
+              (dynamic data) => FileExtractModel.fromJson(data as Json))
+          .toList();
     });
   }
 
