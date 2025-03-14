@@ -1,7 +1,7 @@
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/features/my_items_feature/my_items_screen.dart';
 import 'package:cantemus_mobile/widgets/home_widgets/empty_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:cantemus_mobile/features/my_items_screen/my_items_screen.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/widgets/home_widgets/sub_widgets/header_card.dart';
 import 'package:cantemus_mobile/widgets/home_widgets/sub_widgets/my_item_card_display.dart';
