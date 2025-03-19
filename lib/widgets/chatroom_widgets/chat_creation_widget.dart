@@ -1,7 +1,6 @@
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/chatroom_widgets/chat_room_create_textfield.dart';
-import 'package:cantemus_mobile/widgets/chatroom_widgets/chatroom_add_members.dart';
 import 'package:cantemus_mobile/widgets/chatroom_widgets/chatroom_create_button_widget.dart';
 import 'package:cantemus_mobile/widgets/chatroom_widgets/chatroom_select_choir_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/image_picker_widget.dart';
@@ -51,8 +50,8 @@ class _ChatCreationScreenState extends State<ChatCreationScreen> {
               ),
               const Gap(gapChatCreateButtonSeparator),
               const Text(orTextChatCreation),
-              const Expanded(
-                child: ChatroomSelectChoirWidget(),
+              const SizedBox(
+                  child: ChatroomSelectChoirWidget(),
               ),
               const Gap(gapChatCreateButtonSeparator),
               ChatroomCreateButtonWidget(
