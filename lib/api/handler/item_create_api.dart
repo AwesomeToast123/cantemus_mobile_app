@@ -1,6 +1,7 @@
 import 'package:cantemus_mobile/api/api_client.dart';
 import 'package:cantemus_mobile/api/models/file/file_extract_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 typedef Json = Map<String, dynamic>;
 
 class ItemCreateApi {
@@ -15,7 +16,7 @@ class ItemCreateApi {
   int idNumbers = 1;
 
   Future<void> itemCreate({
-    required String type,
+    required int type,
     required String name,
     required int color,
     required int bookletsQty,
@@ -28,33 +29,36 @@ class ItemCreateApi {
     required List<String> composer,
     required List<String> arranger,
   }) async {
-    await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
-      "jsonrpc": "2.0",
-      "method": "items.Create",
-      "params": [
-        {
-          "container": "container uuid",
-          "profile": {
-            "type": type,
-            "uid": uuid,
-            "name": name,
-            "tags": tag,
-            "labels": label,
-            "description": description,
-            "color": color,
-            "title": title,
-            "lyrics": lyrics,
-            "composer": composer,
-            "arranger": arranger,
-            "bookletsQty": bookletsQty
+    await apiClient.dio.post(
+      "http://54.37.227.143:4000/rpc",
+      data: {
+        "jsonrpc": "2.0",
+        "method": "items.Create",
+        "params": [
+          {
+            "profile": {
+              "type": type,
+              "uid": uuid,
+              "name": name,
+              "tags": tag,
+              "labels": label,
+              "description": description,
+              "color": color,
+              "title": title,
+              "lyrics": lyrics,
+              "composer": composer,
+              "arranger": arranger,
+              "bookletsQty": bookletsQty,
+            }
           }
-        }
-      ],
-      "id": 1
-    });
+        ],
+        "id": 1
+      },
+    );
   }
 
-  Future<List<FileExtractModel>> getItem({required int offset, required int limit}) async {
+  Future<List<FileExtractModel>> getItem(
+      {required int offset, required int limit}) async {
     final queryParam = <String, dynamic>{};
 
     queryParam['limit'] = limit;
