@@ -34,7 +34,7 @@ class FileExplorerListCard extends StatelessWidget {
       backgroundColor: gold,
       body: FittedBox(
         fit: BoxFit.fitWidth,
-        child:     Column(
+        child: Column(
           children: [
             const Gap(gapFavoriteCardSeparator),
             GestureDetector(

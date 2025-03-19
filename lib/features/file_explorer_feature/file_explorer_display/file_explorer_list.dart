@@ -43,7 +43,7 @@ class _FileExplorerListState extends State<FileExplorerList> {
             }
             return ListView.builder(
               shrinkWrap: true,
-              itemCount: data.length,
+              itemCount: data.length ?? 0,
               itemBuilder: (context, index) {
                 return SizedBox(
                   height: sizedBoxListCardHeight,
