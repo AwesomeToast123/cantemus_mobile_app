@@ -8,12 +8,12 @@ import 'package:cantemus_mobile/state/app_state.dart';
 
 class FileAction extends LoadingAction {
 
-  static const key = "get-events-action";
+  static const key = "get-file-action";
 
   FileAction({required super.actionKey});
 
   @override
-  FutureOr<AppState?> reduce() async {
+  Future<AppState> reduce() async {
     final file = await ApiService().itemCreateApi.getItem(offset: 0, limit: 25);
     return state.copyWith(extractFile: file);
   }
