@@ -61,10 +61,12 @@ class _CreateItemScreenState extends State<CreateItemScreen> {
                 isAddable: true,
                 inputText: _type,
                 headerText: typeTextHeader,
+                isNumerical: true,
               ),
               const Gap(gapTextFieldSeparator),
               TextFieldProfileWidget(
                 isAddable: true,
+                isNumerical: true,
                 inputText: _quantityOfBookletsToPrint,
                 headerText: quantityOfBookletsToPrintHeader,
               ),
@@ -72,20 +74,16 @@ class _CreateItemScreenState extends State<CreateItemScreen> {
               TextFieldProfileWidget(
                 isAddable: true,
                 inputText: _color,
-                headerText: colorHeader,
-              ),
-              const Gap(gapTextFieldSeparator),
-              TextFieldProfileWidget(
-                isAddable: true,
-                inputText: _color,
+                isNumerical: true,
                 headerText: colorHeader,
               ),
               const Gap(gapTextFieldSeparator),
               TextFieldProfileWidget(
                 isAddable: true,
                 inputText: _name,
-                headerText: colorHeader,
+                headerText: nameTextHeader,
               ),
+              const Gap(gapTextFieldSeparator),
               TagFormWidget(
                 textInput: _label,
                 header: labelItemHeader,
@@ -100,31 +98,19 @@ class _CreateItemScreenState extends State<CreateItemScreen> {
               const Gap(gapTextFieldSeparator),
               TagFormWidget(
                 textInput: _lyrics,
-                header: tagsItemHeader,
+                header: lyricsTextHeader,
                 inputValues: _lyricsList,
-              ),
-              const Gap(gapTextFieldSeparator),
-              TagFormWidget(
-                textInput: _lyrics,
-                header: tagsItemHeader,
-                inputValues: _lyricsList,
-              ),
-              const Gap(gapTextFieldSeparator),
-              TagFormWidget(
-                textInput: _tags,
-                header: tagsItemHeader,
-                inputValues: _tagList,
               ),
               const Gap(gapTextFieldSeparator),
               TagFormWidget(
                 textInput: _arranger,
-                header: tagsItemHeader,
+                header: arrangerTextHeader,
                 inputValues: _arrangerList,
               ),
               const Gap(gapTextFieldSeparator),
               TagFormWidget(
                 textInput: _composer,
-                header: tagsItemHeader,
+                header: composerTextHeader,
                 inputValues: _composerList,
               ),
               TextFieldProfileWidget(
@@ -143,10 +129,10 @@ class _CreateItemScreenState extends State<CreateItemScreen> {
                     text: saveText,
                     function: () {
                       ApiService().itemCreateApi.itemCreate(
-                            type: _type.toString(),
+                            type: int.parse(_type.toString().trim()),
                             name: _name.toString(),
-                            color: 1,
-                            bookletsQty:1,
+                            color: int.parse(_color.toString()),
+                            bookletsQty: int.parse(_quantityOfBookletsToPrint.toString()),
                             title: _title.toString(),
                             lyrics: _lyricsList,
                             description: _description.toString(),
@@ -156,8 +142,8 @@ class _CreateItemScreenState extends State<CreateItemScreen> {
                             composer: _composerList,
                             arranger: _arrangerList,
                           );
-                    },
-                  ),
+                      },
+                   ),
                 ],
               ),
             ],
