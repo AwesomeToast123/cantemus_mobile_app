@@ -10,12 +10,9 @@ import 'package:gap/gap.dart';
 
 class CreateItemScreen extends StatefulWidget {
   const CreateItemScreen({
-    required this.uuid,
     super.key,
   });
-
-  final String uuid;
-
+  
   @override
   State<CreateItemScreen> createState() => _CreateItemScreenState();
 }
@@ -129,25 +126,24 @@ class _CreateItemScreenState extends State<CreateItemScreen> {
                     text: saveText,
                     function: () {
                       ApiService().itemCreateApi.itemCreate(
-                            type: int.parse(_type.toString().trim()),
-                            name: _name.toString(),
-                            color: int.parse(_color.toString()),
-                            bookletsQty: int.parse(_quantityOfBookletsToPrint.toString()),
-                            title: _title.toString(),
+                            type: int.parse(_type.text),
+                            name: _name.text,
+                            color: int.parse(_color.text),
+                            bookletsQty: int.parse(_quantityOfBookletsToPrint.text),
+                            title: _title.text,
                             lyrics: _lyricsList,
-                            description: _description.toString(),
-                            uuid: widget.uuid,
+                            description: _description.text,
                             tag: _tagList,
                             label: _labelsList,
                             composer: _composerList,
                             arranger: _arrangerList,
                           );
-                      },
-                   ),
-                ],
-              ),
-            ],
-          ),
+                       },
+                    ),
+                 ],
+               ),
+             ],
+           ),
         ),
       ),
     );

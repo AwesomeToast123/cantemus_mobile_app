@@ -12,7 +12,7 @@ class CreateItemScreenBody extends StatelessWidget {
     return const Scaffold(
       backgroundColor: gold,
       appBar: AppBarWidget(headerText: createItemAppBar),
-      body: CreateItemScreen(uuid: '',),
+      body: CreateItemScreen(),
     );
   }
 }
