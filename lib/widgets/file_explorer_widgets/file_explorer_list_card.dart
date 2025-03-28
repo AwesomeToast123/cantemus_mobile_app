@@ -13,10 +13,10 @@ class FileExplorerListCard extends StatelessWidget {
     required this.eventUuid,
     this.title = "Choir Rehearsal",
     this.dateModified = "13-02-2023",
-    this.owner = "Me",
+    this.owner = "00000000-0000-0000-0000-000000000000",
     this.isFolder = false,
     this.fileExtension = ".pdf",
-    this.eventTitle = "wae?",
+    this.name = "Name",
     super.key,
   });
 
@@ -24,8 +24,8 @@ class FileExplorerListCard extends StatelessWidget {
   final String dateModified;
   final String owner;
   final String fileExtension;
+  final String name;
   final bool isFolder;
-  final String eventTitle;
   final String eventUuid;
 
   @override
@@ -42,11 +42,11 @@ class FileExplorerListCard extends StatelessWidget {
                 context,
                 isFolder
                     ? MaterialPageRoute(
-                  builder: (context) => FolderContentScreen(title: title),
-                )
+                        builder: (context) => FolderContentScreen(title: title),
+                      )
                     : MaterialPageRoute(
-                  builder: (context) => Container(),
-                ),
+                        builder: (context) => Container(),
+                      ),
               ),
               child: Container(
                 height: containerHeight,
@@ -62,14 +62,14 @@ class FileExplorerListCard extends StatelessWidget {
                         const Gap(gapFavoriteCardSeparator),
                         isFolder
                             ? const Icon(
-                          FontAwesomeIcons.solidFolder,
-                          size: iconSizeItemCard,
-                          color: brown,
-                        )
+                                FontAwesomeIcons.solidFolder,
+                                size: iconSizeItemCard,
+                                color: brown,
+                              )
                             : fileTypeIcon(
-                          mark: fileExtension,
-                          size: iconSizeItemCard,
-                        ),
+                                mark: fileExtension,
+                                size: iconSizeItemCard,
+                              ),
                         const Gap(gapFavoriteCardSeparator),
                         Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -78,7 +78,7 @@ class FileExplorerListCard extends StatelessWidget {
                             SizedBox(
                               width: sizedBoxWidth,
                               child: Text(
-                                eventTitle,
+                                title,
                                 style: const TextStyle(
                                   fontSize: eventNameFont,
                                   color: brown,
@@ -101,15 +101,10 @@ class FileExplorerListCard extends StatelessWidget {
                                       color: brown,
                                       fontWeight: FontWeight.bold,
                                     ),
-                                    text: addedAtText,
+                                    text: nameOfAddText,
                                     children: [
-                                      const TextSpan(
-                                        text: stringSpacer,
-                                      ),
-                                      TextSpan(
-                                        text: context
-                                            .cutDate(dateModified.toString()),
-                                      ),
+                                      const TextSpan(text: stringSpacer),
+                                      TextSpan(text: name),
                                     ],
                                   ),
                                 ),
@@ -119,8 +114,8 @@ class FileExplorerListCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const Gap(
-                        gapItemListCardSeparator * gapItemFileExplorerMultiplier),
+                    const Gap(gapItemListCardSeparator *
+                        gapItemFileExplorerMultiplier),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
@@ -128,7 +123,7 @@ class FileExplorerListCard extends StatelessWidget {
                           onPressed: () {
                             showDialog(
                               context: context,
-                              builder: (context) =>  DialogShareWidget(
+                              builder: (context) => DialogShareWidget(
                                 title: upcomingEventNamePlaceHolder,
                                 eventUuid: eventUuid,
                               ),

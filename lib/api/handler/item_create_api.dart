@@ -15,6 +15,7 @@ class ItemCreateApi {
   SharedPreferences? sharedPreferences;
   int idNumbers = 1;
 
+
   Future<void> itemCreate({
     required int type,
     required String name,
@@ -23,12 +24,14 @@ class ItemCreateApi {
     required String title,
     required List<String> lyrics,
     required String description,
-    required String uuid,
     required List<String> tag,
     required List<String> label,
     required List<String> composer,
     required List<String> arranger,
   }) async {
+
+    int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
+
     await apiClient.dio.post(
       "http://54.37.227.143:4000/rpc",
       data: {
@@ -36,9 +39,9 @@ class ItemCreateApi {
         "method": "items.Create",
         "params": [
           {
+            "container":"Binted",
             "profile": {
               "type": type,
-              "uid": uuid,
               "name": name,
               "tags": tag,
               "labels": label,
@@ -52,7 +55,7 @@ class ItemCreateApi {
             }
           }
         ],
-        "id": 1
+        "id": idIncrement
       },
     );
   }
@@ -101,6 +104,9 @@ class ItemCreateApi {
     required List<String> composer,
     required List<String> arranger,
   }) async {
+
+    int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
+
     await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
       "jsonrpc": "2.0",
       "method": "items.Update",
@@ -121,20 +127,23 @@ class ItemCreateApi {
           }
         }
       ],
-      "id": 1
+      "id": idIncrement
     });
   }
 
-  Future<void> itemDelete() async {
+  Future<void> itemDelete(String itemUuid) async {
+
+    int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
+
     await apiClient.dio.post("http://54.37.227.143:4000/rpc", data: {
       "jsonrpc": "2.0",
       "method": "items.Delete",
       "params": [
         {
-          "item": "item uuid",
+          "item": itemUuid,
         }
       ],
-      "id": 1
+      "id": idIncrement,
     });
   }
 }

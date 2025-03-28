@@ -23,11 +23,11 @@ class FileExplorerScreenWindow extends StatefulWidget {
 }
 
 class _FileExplorerScreenWindowState extends State<FileExplorerScreenWindow> {
-  final data = ItemCardData();
 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
       child: SizedBox(
         height: context.screenHeight,
         child: widget.fileResult?.when(

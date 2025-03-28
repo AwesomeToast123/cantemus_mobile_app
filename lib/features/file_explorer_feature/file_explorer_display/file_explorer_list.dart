@@ -1,4 +1,4 @@
-import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
+import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_empty.dart';
 import 'package:cantemus_mobile/api/models/file/file_extract_model.dart';
 import 'package:cantemus_mobile/misc/async.dart';
@@ -17,18 +17,19 @@ class FileExplorerList extends StatefulWidget {
   final Async<List<FileExtractModel>>? fileResult;
   final bool isSearching;
 
-
   @override
   State<FileExplorerList> createState() => _FileExplorerListState();
 }
 
 class _FileExplorerListState extends State<FileExplorerList> {
+
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
       child: SizedBox(
-        height: sizedBoxListHeight,
+        height: context.screenHeight,
         child: widget.fileResult?.when(
           (data) {
             if(data.isEmpty){
@@ -43,23 +44,27 @@ class _FileExplorerListState extends State<FileExplorerList> {
             }
             return ListView.builder(
               shrinkWrap: true,
-              itemCount: data.length ?? 0,
+              itemCount: data.length,
               itemBuilder: (context, index) {
                 return SizedBox(
                   height: sizedBoxListCardHeight,
+                  width: sizedBoxHeightWindow,
                   child: FileExplorerListCard(
-                    eventTitle: data[index].fileTitle,
-                    dateModified: data[index].name,
-                    eventUuid: data[index].uuid,
-                  ),
-                );
-              },
+                     dateModified: data[index].name,
+                     fileExtension: ".pdf",
+                     isFolder: true,
+                     owner: data[index].owner,
+                     title: data[index].fileTitle,
+                     eventUuid: data[index].uuid,
+                     name: data[index].name,
+                    ),
+                  );
+               },
             );
           },
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (errorMessage) {
-            WidgetsBinding.instance.addPostFrameCallback(
-                (_) => _showErrorMessageSnackBar(context, errorMessage));
+            WidgetsBinding.instance.addPostFrameCallback((_) => _showErrorMessageSnackBar(context, errorMessage));
             return const Center(child: Text(blankText));
           },
         ),
