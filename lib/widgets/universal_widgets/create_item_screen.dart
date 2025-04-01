@@ -1,7 +1,7 @@
 import 'package:cantemus_mobile/api/api_service.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
-import 'package:cantemus_mobile/widgets/universal_widgets/dialog_success_create_item_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/dialog_outcome_create_item_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/image_picker_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/tag_form_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/text_field_widget.dart';
