@@ -2,8 +2,10 @@ import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:flutter/material.dart';
 
-class DialogSuccessCreateItemWidget extends StatelessWidget {
-  const DialogSuccessCreateItemWidget({super.key});
+class DialogOutcomeCreateItemWidget extends StatelessWidget {
+  const DialogOutcomeCreateItemWidget({ required this.outcome,});
+
+  final bool outcome;
 
   @override
   Widget build(BuildContext context) {
@@ -27,9 +29,9 @@ class DialogSuccessCreateItemWidget extends StatelessWidget {
             ),
           ),
           height: heightDialogCreateEvents,
-          child: const Text(
-            itemCreateSuccessText,
-            style: TextStyle(
+          child: Text(
+            outcome ? itemCreateSuccessText : itemCreateFailureText,
+            style: const TextStyle(
               color: boldGray,
               fontWeight: FontWeight.bold,
             ),
@@ -37,7 +39,7 @@ class DialogSuccessCreateItemWidget extends StatelessWidget {
         ),
         actions: <Widget>[
           GestureDetector(
-            onTap: () {},
+            onTap: () => Navigator.pop(context),
             child: const Text(
               okConfirmationText,
               style: TextStyle(
