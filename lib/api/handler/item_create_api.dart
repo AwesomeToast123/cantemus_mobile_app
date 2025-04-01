@@ -15,8 +15,7 @@ class ItemCreateApi {
   SharedPreferences? sharedPreferences;
   int idNumbers = 1;
 
-
-  Future<void> itemCreate({
+  Future<bool> itemCreate({
     required int type,
     required String name,
     required int color,
@@ -32,7 +31,7 @@ class ItemCreateApi {
 
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
 
-    await apiClient.dio.post(
+    final response = await apiClient.dio.post(
       "http://54.37.227.143:4000/rpc",
       data: {
         "jsonrpc": "2.0",
@@ -58,6 +57,12 @@ class ItemCreateApi {
         "id": idIncrement
       },
     );
+    
+    if(response.statusCode == 200){
+      return true;
+    } else {
+      return false;
+    }
   }
 
   Future<List<FileExtractModel>> getItem(

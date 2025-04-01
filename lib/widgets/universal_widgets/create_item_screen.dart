@@ -1,6 +1,7 @@
 import 'package:cantemus_mobile/api/api_service.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/dialog_success_create_item_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/image_picker_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/tag_form_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/text_field_widget.dart';
@@ -12,7 +13,7 @@ class CreateItemScreen extends StatefulWidget {
   const CreateItemScreen({
     super.key,
   });
-  
+
   @override
   State<CreateItemScreen> createState() => _CreateItemScreenState();
 }
@@ -124,26 +125,43 @@ class _CreateItemScreenState extends State<CreateItemScreen> {
                 children: [
                   UniversalButton(
                     text: saveText,
-                    function: () {
-                      ApiService().itemCreateApi.itemCreate(
-                            type: int.parse(_type.text),
-                            name: _name.text,
-                            color: int.parse(_color.text),
-                            bookletsQty: int.parse(_quantityOfBookletsToPrint.text),
-                            title: _title.text,
-                            lyrics: _lyricsList,
-                            description: _description.text,
-                            tag: _tagList,
-                            label: _labelsList,
-                            composer: _composerList,
-                            arranger: _arrangerList,
-                          );
-                       },
-                    ),
-                 ],
-               ),
-             ],
-           ),
+                    function: () async {
+                      final bool isPosted =
+                          await ApiService().itemCreateApi.itemCreate(
+                                type: int.parse(_type.text),
+                                name: _name.text,
+                                color: int.parse(_color.text),
+                                bookletsQty:
+                                    int.parse(_quantityOfBookletsToPrint.text),
+                                title: _title.text,
+                                lyrics: _lyricsList,
+                                description: _description.text,
+                                tag: _tagList,
+                                label: _labelsList,
+                                composer: _composerList,
+                                arranger: _arrangerList,
+                              );
+                      if (isPosted == true) {
+                        showDialog(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return const DialogOutcomeCreateItemWidget(outcome: true);
+                          }
+                        );
+                      } else {
+                        showDialog(
+                            context: context,
+                            builder: (BuildContext context) {
+                              return const DialogOutcomeCreateItemWidget(outcome: false);
+                            }
+                        );
+                      }
+                    },
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
