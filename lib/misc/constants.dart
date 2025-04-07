@@ -691,7 +691,5 @@ const double chatRoomSelectWidth = 200;
 const double chatAddMemberHeight = 200;
 const double chatAddMemberWidth = 200;
 
-//Todays Event Widget
-
-
-//Tag List
+//share_dialog widget
+const int maxLinesShareDialog = 1;

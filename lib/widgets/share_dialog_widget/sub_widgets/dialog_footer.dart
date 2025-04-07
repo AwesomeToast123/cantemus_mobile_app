@@ -1,3 +1,5 @@
+import 'package:cantemus_mobile/api/api_service.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/dialog_outcome_create_item_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
@@ -37,9 +39,26 @@ class _DialogFooterState extends State<DialogFooter> {
           ),
         ),
         UniversalButton(
-          text: saveText,
-          function: () {},
-        ),
+            text: saveText,
+            function: () async {
+              final bool isShared = await ApiService().sharedApi.shareItem(
+                    items: widget.eventId,
+                    users: widget.users,
+                  );
+              if (isShared == true) {
+                showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return const DialogOutcomeCreateItemWidget(outcome: true);
+                    });
+              } else {
+                showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return const DialogOutcomeCreateItemWidget(outcome: true);
+                    });
+              }
+            }),
       ],
     );
   }

@@ -15,7 +15,7 @@ class ScreenBodyDialogWidget extends StatelessWidget {
     return const SingleChildScrollView(
       child: Column(
         children: [
-          DialogForm(),
+          DialogForm(inputValues: [],),
           Gap(gapDialogSeparator),
           SizedBox(
             width: widgetWidth,

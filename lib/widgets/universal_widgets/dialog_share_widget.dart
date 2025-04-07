@@ -17,11 +17,13 @@ class DialogShareWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FittedBox(
-      child:  AlertDialog(
+      child: AlertDialog(
         backgroundColor: white,
         surfaceTintColor: Colors.transparent,
         title: Text(
           '$shareDialogString' '$title',
+          maxLines: maxLinesShareDialog,
+          overflow: TextOverflow.ellipsis,
           style: const TextStyle(
             color: brown,
             fontWeight: FontWeight.w500,
@@ -31,8 +33,8 @@ class DialogShareWidget extends StatelessWidget {
         content: const ScreenBodyDialogWidget(),
         actions: const <Widget>[
           DialogFooter(
-            eventId: "",
-            users: "",
+            eventId: blankText,
+            users: blankText,
           ),
         ],
       ),

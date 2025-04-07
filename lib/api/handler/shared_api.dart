@@ -53,6 +53,24 @@ class SharedApi {
     }
   }
 
+  Future<bool> shareItem ({required String items, required String users}) async  {
+    final response = await apiClient.dio.post("http://54.37.227.143:4000/rpc",
+        data: {
+          "jsonrpc": "2.0",
+          "method": "items.FolderShare",
+          "params": [{
+            "items": items,
+            "users": users,
+          }]
+        });
+    
+    if(response.statusCode == 200){
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   Future<List<SharedExtractModel>> sharedToMe(
       {required int offset, required int count}) async {
     int idIncrement = IntegerFactoryId.getNextValue(idNumbers);
