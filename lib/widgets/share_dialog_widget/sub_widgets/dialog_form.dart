@@ -32,52 +32,45 @@ class _DialogFormState extends State<DialogForm> {
     super.initState();
     _addPeopleGroupText = TextEditingController(text: emptyLabel);
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       reverse: true,
-      child: Container(
-        decoration: BoxDecoration(
-          color: white,
-          borderRadius: BorderRadius.circular(formCircularBorder),
-        ),
-        height: searchBarHeight,
-        child: TagEditor(
-          hasAddButton: true,
-          controller: _addPeopleGroupText,
-          length: _valuesGuest.length,
-          keyboardType: TextInputType.multiline,
-          inputDecoration: InputDecoration(
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(radiusOfSearchBar),
-              borderSide: const BorderSide(color: brown, width: borderWidth),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderSide:
-                  const BorderSide(width: enabledBorderSideWidth, color: brown),
-              borderRadius: BorderRadius.circular(radiusOfSearchBar),
-            ),
-            enabledBorder:  OutlineInputBorder(
-              borderSide:
-              const BorderSide(width: enabledBorderSideWidth, color: brown),
-              borderRadius: BorderRadius.circular(radiusOfSearchBar),
-            ),
-            errorBorder: InputBorder.none,
-            disabledBorder: InputBorder.none,
-            iconColor: brown,
+      child: TagEditor(
+        hasAddButton: true,
+        controller: _addPeopleGroupText,
+        length: _valuesGuest.length,
+        keyboardType: TextInputType.multiline,
+        inputDecoration: InputDecoration(
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(radiusOfSearchBar),
+            borderSide: const BorderSide(color: white, width: borderWidth),
           ),
-          tagBuilder: (context, index) => ChipWidget(
-            index: index,
-            onDeleted: _onDelete,
-            label: _valuesGuest[index],
+          focusedBorder: OutlineInputBorder(
+            borderSide:
+                const BorderSide(width: enabledBorderSideWidth, color: brown),
+            borderRadius: BorderRadius.circular(radiusOfSearchBar),
           ),
-          onTagChanged: (String newValue) {
-            setState(() {
-              _valuesGuest.add(newValue);
-            });
-          },
+          enabledBorder: OutlineInputBorder(
+            borderSide:
+                const BorderSide(width: enabledBorderSideWidth, color: brown),
+            borderRadius: BorderRadius.circular(radiusOfSearchBar),
+          ),
+          errorBorder: InputBorder.none,
+          disabledBorder: InputBorder.none,
+          iconColor: brown,
         ),
+        tagBuilder: (context, index) => ChipWidget(
+          index: index,
+          onDeleted: _onDelete,
+          label: _valuesGuest[index],
+        ),
+        onTagChanged: (String newValue) {
+          setState(() {
+            _valuesGuest.add(newValue);
+          });
+        },
       ),
     );
   }

@@ -4,7 +4,18 @@ import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 
 class DialogShowPeopleAccess extends StatefulWidget {
-  const DialogShowPeopleAccess({super.key});
+  const DialogShowPeopleAccess({
+    this.personName,
+    this.emailId,
+    this.statusOwner,
+    this.image,
+    super.key,
+  });
+  
+  final String? personName;
+  final String? emailId;
+  final String? statusOwner;
+  final String? image;
 
   @override
   State<DialogShowPeopleAccess> createState() => _DialogShowPeopleAccessState();
