@@ -1,3 +1,4 @@
+import 'package:cantemus_mobile/api/api_service.dart';
 import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_empty.dart';
 import 'package:cantemus_mobile/api/models/file/file_extract_model.dart';
@@ -8,13 +9,13 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class FileExplorerList extends StatefulWidget {
-  const FileExplorerList({
+   FileExplorerList({
     required this.isSearching,
     this.fileResult,
     super.key,
   });
 
-  final Async<List<FileExtractModel>>? fileResult;
+  Async<List<FileExtractModel>>? fileResult;
   final bool isSearching;
 
   @override
@@ -22,8 +23,6 @@ class FileExplorerList extends StatefulWidget {
 }
 
 class _FileExplorerListState extends State<FileExplorerList> {
-
-
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -32,7 +31,7 @@ class _FileExplorerListState extends State<FileExplorerList> {
         height: context.screenHeight,
         child: widget.fileResult?.when(
           (data) {
-            if(data.isEmpty){
+            if (data.isEmpty) {
               return const Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -42,34 +41,45 @@ class _FileExplorerListState extends State<FileExplorerList> {
                 ],
               );
             }
-            return ListView.builder(
-              shrinkWrap: true,
-              itemCount: data.length,
-              itemBuilder: (context, index) {
-                return SizedBox(
-                  height: sizedBoxListCardHeight,
-                  width: sizedBoxHeightWindow,
-                  child: FileExplorerListCard(
-                     dateModified: data[index].name,
-                     fileExtension: ".pdf",
-                     isFolder: true,
-                     owner: data[index].owner,
-                     title: data[index].fileTitle,
-                     eventUuid: data[index].uuid,
-                     name: data[index].name,
+            return RefreshIndicator(
+              onRefresh: _pullRefresh,
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: data.length,
+                itemBuilder: (context, index) {
+                  return SizedBox(
+                    height: sizedBoxListCardHeight,
+                    width: sizedBoxHeightWindow,
+                    child: FileExplorerListCard(
+                      dateModified: data[index].name,
+                      fileExtension: ".pdf",
+                      isFolder: true,
+                      owner: data[index].owner,
+                      title: data[index].fileTitle,
+                      eventUuid: data[index].uuid,
+                      name: data[index].name,
                     ),
                   );
-               },
+                },
+              ),
             );
           },
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (errorMessage) {
-            WidgetsBinding.instance.addPostFrameCallback((_) => _showErrorMessageSnackBar(context, errorMessage));
+            WidgetsBinding.instance.addPostFrameCallback(
+                (_) => _showErrorMessageSnackBar(context, errorMessage));
             return const Center(child: Text(blankText));
           },
         ),
       ),
     );
+  }
+
+  Future<void> _pullRefresh() async {
+    List<FileExtractModel> freshList = await ApiService().itemCreateApi.getItem(offset: 0, limit: 20);
+    setState(() {
+      widget.fileResult = freshList;
+    });
   }
 
   void _showErrorMessageSnackBar(BuildContext context, String? errorMessage) {
