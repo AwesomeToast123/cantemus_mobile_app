@@ -1,4 +1,4 @@
-import 'package:cantemus_mobile/extension/extension_events.dart';
+import 'package:cantemus_mobile/api/api_service.dart';
 import 'package:cantemus_mobile/features/folder_content_screen/folder_content_screen.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/dialog_share_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/icon_file_type_widget.dart';
@@ -8,7 +8,7 @@ import 'package:gap/gap.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 
-class FileExplorerListCard extends StatelessWidget {
+class FileExplorerListCard extends StatefulWidget {
   const FileExplorerListCard({
     required this.eventUuid,
     this.title = "Choir Rehearsal",
@@ -29,120 +29,147 @@ class FileExplorerListCard extends StatelessWidget {
   final String eventUuid;
 
   @override
+  State<FileExplorerListCard> createState() => _FileExplorerListCardState();
+}
+
+class _FileExplorerListCardState extends State<FileExplorerListCard>
+{
+  bool isClicked = true;
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: gold,
-      body: FittedBox(
-        fit: BoxFit.fitWidth,
-        child: Column(
-          children: [
-            const Gap(gapFavoriteCardSeparator),
-            GestureDetector(
-              onTap: () => Navigator.push(
-                context,
-                isFolder
-                    ? MaterialPageRoute(
-                        builder: (context) => FolderContentScreen(title: title),
-                      )
-                    : MaterialPageRoute(
-                        builder: (context) => Container(),
+      body: Flexible(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: SizedBox(
+              child: Column(
+                children: [
+                  //const Gap(gapFavoriteCardSeparator),
+                  GestureDetector(
+                    onTap: () => Navigator.push(
+                      context,
+                      widget.isFolder
+                          ? MaterialPageRoute(
+                            builder: (context) => FolderContentScreen(title: widget.title),
+                          ) : MaterialPageRoute(
+                           builder: (context) => Container(),
+                         ),
+                    ),
+                    child: Container(
+                      height: containerHeight,
+                      decoration: const BoxDecoration(
+                        color: white,
+                        borderRadius: BorderRadius.all(Radius.circular(radiusOfCard)),
                       ),
-              ),
-              child: Container(
-                height: containerHeight,
-                decoration: const BoxDecoration(
-                  color: white,
-                  borderRadius: BorderRadius.all(Radius.circular(radiusOfCard)),
-                ),
-                child: Row(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        const Gap(gapFavoriteCardSeparator),
-                        isFolder
-                            ? const Icon(
+                      child: Row(
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              const Gap(gapFavoriteCardSeparator),
+                              widget.isFolder
+                                  ? const Icon(
                                 FontAwesomeIcons.solidFolder,
                                 size: iconSizeItemCard,
                                 color: brown,
-                              )
-                            : fileTypeIcon(
-                                mark: fileExtension,
+                              ) : fileTypeIcon(
+                                mark: widget.fileExtension,
                                 size: iconSizeItemCard,
                               ),
-                        const Gap(gapFavoriteCardSeparator),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(
-                              width: sizedBoxWidth,
-                              child: Text(
-                                title,
-                                style: const TextStyle(
-                                  fontSize: eventNameFont,
-                                  color: brown,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                            Row(
-                              children: [
-                                const Icon(
-                                  FontAwesomeIcons.solidUser,
-                                  color: brown,
-                                  size: iconSizeModified,
-                                ),
-                                const Gap(gapModifiedSeparatorIcon),
-                                RichText(
-                                  text: TextSpan(
-                                    style: const TextStyle(
-                                      fontSize: eventNameFont,
-                                      color: brown,
-                                      fontWeight: FontWeight.bold,
+                              const Gap(gapFavoriteCardSeparator),
+                              Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  SizedBox(
+                                    width: sizedBoxWidth,
+                                    child: Text(
+                                      widget.title,
+                                      style: const TextStyle(
+                                        fontSize: eventNameFont,
+                                        color: brown,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                      softWrap: false,
                                     ),
-                                    text: nameOfAddText,
+                                  ),
+                                  Row(
                                     children: [
-                                      const TextSpan(text: stringSpacer),
-                                      TextSpan(text: name),
+                                      const Icon(
+                                        FontAwesomeIcons.solidUser,
+                                        color: brown,
+                                        size: iconSizeModified,
+                                      ),
+                                      const Gap(gapModifiedSeparatorIcon),
+                                      RichText(
+                                        text: TextSpan(
+                                          style: const TextStyle(
+                                            fontSize: eventNameFont,
+                                            color: brown,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                          text: nameOfAddText,
+                                          children: [
+                                            const TextSpan(text: stringSpacer),
+                                            TextSpan(text: widget.name),
+                                          ],
+                                        ),
+                                      ),
                                     ],
                                   ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    const Gap(gapItemListCardSeparator *
-                        gapItemFileExplorerMultiplier),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        IconButton(
-                          onPressed: () {
-                            showDialog(
-                              context: context,
-                              builder: (context) => DialogShareWidget(
-                                title: upcomingEventNamePlaceHolder,
-                                eventUuid: eventUuid,
+                                ],
                               ),
-                            );
-                          },
-                          icon: const Icon(
-                            FontAwesomeIcons.ellipsisVertical,
-                            color: brown,
+                            ],
                           ),
-                        ),
-                      ],
+                          const Gap(gapItemListCardSeparator * gapItemFileExplorerMultiplier),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              IconButton(
+                                onPressed: () async {
+                                  await ApiService().favoriteApi.addFavorite();
+                                  setState(() {
+                                    isClicked = !isClicked;
+                                  });
+                                },
+                                icon: isClicked == true ?
+                                const FaIcon(
+                                  FontAwesomeIcons.star,
+                                  size: iconSizeEventHeader,
+                                ) : const FaIcon(
+                                  FontAwesomeIcons.solidStar,
+                                  size: iconSizeEventHeader,
+                                ),
+                              ),
+                              IconButton(
+                                onPressed: () {
+                                  showDialog(
+                                    context: context,
+                                    builder: (context) => DialogShareWidget(
+                                      title: widget.title,
+                                      eventUuid: widget.eventUuid,
+                                    ),
+                                  );
+                                },
+                                icon: const Icon(
+                                  FontAwesomeIcons.ellipsisVertical,
+                                  color: brown,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
-      ),
+          ),
+       ),
     );
   }
 }

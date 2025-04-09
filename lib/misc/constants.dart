@@ -203,7 +203,7 @@ const double fontSizeProfile = 16;
 const double textAreaHeightProfile = 100;
 
 //Search bar widget
-const double searchBarHeight = 38;
+const double searchBarHeight = 55;
 const double radiusOfSearchBar = 10;
 const double fontSizeFilterOrSort = 15;
 const double sizeBoxWidthToggle = 160;
