@@ -3,13 +3,13 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class FloatingActionButtonWidget extends StatelessWidget {
   const FloatingActionButtonWidget({
-    required this.function,
+    required this.widget,
     required this.innerColor,
     required this.icon,
     super.key,
   });
 
-  final Widget function;
+  final Widget widget;
   final Color innerColor;
   final IconData icon;
 
@@ -19,7 +19,7 @@ class FloatingActionButtonWidget extends StatelessWidget {
       onPressed: () => Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => function,
+          builder: (context) => widget,
         ),
       ),
       child: Icon(

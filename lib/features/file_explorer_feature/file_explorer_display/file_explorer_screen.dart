@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:cantemus_mobile/api/models/file/file_extract_model.dart';
 import 'package:cantemus_mobile/extension/extension_events.dart';
-import 'package:cantemus_mobile/features/creation_feature/create_folder_screen/create_folder_screen.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_empty.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_explorer_list.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_explorer_window.dart';
@@ -10,7 +9,7 @@ import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/app_bar_widgets/search_bar_widget.dart';
 import 'package:cantemus_mobile/widgets/button_sort_widget/button_sort.dart';
-import 'package:cantemus_mobile/widgets/universal_widgets/floating_action_button.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/bottom_modal_sheet.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/offline_notification_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -142,11 +141,23 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
                 ),
               ),
             ),
-      floatingActionButton: const FloatingActionButtonWidget(
-        icon: FontAwesomeIcons.squarePlus,
-        function: CreateFolderScreen(),
-        innerColor: gold,
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => _displayBottomSheet(context),
+        child: const Icon(
+          FontAwesomeIcons.squarePlus,
+          color: gold,
+        ),
       ),
+    );
+  }
+
+  Future _displayBottomSheet(BuildContext context) {
+    return showModalBottomSheet(
+      backgroundColor: white,
+      context: context,
+      builder: (context) {
+        return const Expanded(child: BottomModalSheet());
+      }
     );
   }
 

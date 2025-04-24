@@ -74,7 +74,8 @@ const tagsItemHeader = "Tags";
 const labelItemHeader = "Label";
 const descriptionHeader = "Description";
 const colorHeader = "Color";
-const createFolderAppBar = "Create Folder";
+const createFolderText = "Create Folder";
+const uploadFileText = "Upload File";
 const createItemAppBar = "Create Item";
 const typeTextHeader = "Type";
 const createPieceAppBar = "Create Piece";
@@ -693,3 +694,7 @@ const double chatAddMemberWidth = 200;
 
 //share_dialog widget
 const int maxLinesShareDialog = 1;
+
+
+//Bottom_Modal_Sheet
+const double paddingBottomModalSheet = 20;
