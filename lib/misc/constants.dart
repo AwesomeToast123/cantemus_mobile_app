@@ -196,6 +196,8 @@ const fileSharedText = "File has been shared";
 const fileUnsharedText = "File has been unshared";
 const itemCreateSuccessText = "Item Created";
 const itemCreateFailureText = "Item could not be created";
+const downloadText = "Download";
+
 
 
 //profile screen
