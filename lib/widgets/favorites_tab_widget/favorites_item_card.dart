@@ -108,7 +108,7 @@ class FavoritesItemCard extends StatelessWidget {
                                       color: brown,
                                       fontWeight: FontWeight.bold,
                                     ),
-                                    text: addedAtText,
+                                    text: dateAddedAtText,
                                     children: [
                                       const TextSpan(
                                         text: stringSpacer,

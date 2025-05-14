@@ -145,7 +145,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
             ),
       floatingActionButton: const FloatingActionButtonWidget(
         icon: FontAwesomeIcons.squarePlus,
-        function: CreateFolderScreen(),
+        widget: CreateFolderScreen(),
         innerColor: gold,
       ),
     );

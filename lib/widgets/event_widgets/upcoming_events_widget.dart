@@ -34,30 +34,28 @@ class _UpcomingEventsWidgetState extends State<UpcomingEventsWidget> {
       },
     );
 
-    return Material(
-      child: Column(
-        children: [
-          HeaderCardWidget(
-            title: upcomingEventsText,
-            navigateScreen: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const EventsScreenConnector(),
-              ),
+    return Column(
+      children: [
+        HeaderCardWidget(
+          title: upcomingEventsText,
+          navigateScreen: () => Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const EventsScreenConnector(),
             ),
           ),
-          isEmpty
-              ? const EmptyWidget()
-              : UpcomingEventsCardDisplay(
-                  eventTitle: widget.eventDetails!.eventTitle,
-                  eventComment: widget.eventDetails!.eventComment,
-                  eventDescription: widget.eventDetails!.eventLocation,
-                  eventImage: widget.eventDetails!.uriImage,
-                  eventBegins: widget.eventDetails!.beginAtEvent,
-                  eventId: widget.eventDetails!.uuid,
-                ),
-           ],
-       ),
-    );
+        ),
+        isEmpty
+            ? const EmptyWidget()
+            : UpcomingEventsCardDisplay(
+                eventTitle: widget.eventDetails!.eventTitle,
+                eventComment: widget.eventDetails!.eventComment,
+                eventDescription: widget.eventDetails!.eventLocation,
+                eventImage: widget.eventDetails!.uriImage,
+                eventBegins: widget.eventDetails!.beginAtEvent,
+                eventId: widget.eventDetails!.uuid,
+              ),
+         ],
+     );
   }
 }

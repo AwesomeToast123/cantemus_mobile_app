@@ -20,7 +20,7 @@ class EventList extends StatelessWidget {
     return Scaffold(
       floatingActionButton: const FloatingActionButtonWidget(
         icon: FontAwesomeIcons.squarePlus,
-        function: CreateEventsBody(),
+        widget: CreateEventsBody(),
         innerColor: gold,
       ),
       body: EventsScreen(eventResult: eventResult),

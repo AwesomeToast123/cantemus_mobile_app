@@ -134,7 +134,7 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
       ),
       floatingActionButton: const FloatingActionButtonWidget(
         icon: FontAwesomeIcons.squarePlus,
-        function: CreateItemScreenBody(),
+        widget: CreateItemScreenBody(),
         innerColor: gold,
       ),
     );

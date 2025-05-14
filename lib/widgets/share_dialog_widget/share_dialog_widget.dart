@@ -9,13 +9,14 @@ import 'package:cantemus_mobile/widgets/share_dialog_widget/sub_widgets/dialog_t
 
 class ScreenBodyDialogWidget extends StatelessWidget {
   const ScreenBodyDialogWidget({super.key});
-
+  
   @override
   Widget build(BuildContext context) {
     return const SingleChildScrollView(
+      reverse: true,
       child: Column(
         children: [
-          DialogForm(inputValues: [],),
+          DialogForm(inputValues: []),
           Gap(gapDialogSeparator),
           SizedBox(
             width: widgetWidth,
@@ -50,5 +51,6 @@ class ScreenBodyDialogWidget extends StatelessWidget {
         ],
       ),
     );
+
   }
 }

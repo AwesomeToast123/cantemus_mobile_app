@@ -148,7 +148,7 @@ class _SharedScreenState extends State<SharedScreen> {
             ),
       floatingActionButton: const FloatingActionButtonWidget(
         icon: FontAwesomeIcons.squarePlus,
-        function: CreateFolderScreen(),
+        widget: CreateFolderScreen(),
         innerColor: gold,
       ),
     );

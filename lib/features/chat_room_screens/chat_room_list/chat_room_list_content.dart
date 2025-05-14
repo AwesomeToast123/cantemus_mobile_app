@@ -48,7 +48,7 @@ class _ChatRoomListContentState extends State<ChatRoomListContent> {
       ),
       floatingActionButton: const FloatingActionButtonWidget(
         icon: FontAwesomeIcons.squarePlus,
-        function: ChatCreationScreen(),
+        widget: ChatCreationScreen(),
         innerColor: gold,
       ),
     );
