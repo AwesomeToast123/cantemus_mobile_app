@@ -38,16 +38,7 @@ class ItemScreenWindowFolder extends StatelessWidget {
             children: [
               const Gap(gapWindowTopSeparator),
               GestureDetector(
-                onTap: () => Navigator.push(
-                  context,
-                  isFolder
-                      ? MaterialPageRoute(
-                    builder: (context) => FolderContentScreen(title: title),
-                  )
-                      : MaterialPageRoute(
-                    builder: (context) => const PdfViewerWidget(),
-                  ),
-                ),
+                onTap: () => {},
                 child: Stack(
                   children: [
                     Center(

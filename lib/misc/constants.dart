@@ -197,6 +197,7 @@ const fileUnsharedText = "File has been unshared";
 const itemCreateSuccessText = "Item Created";
 const itemCreateFailureText = "Item could not be created";
 const downloadText = "Download";
+const createFolderAppBar = "Create Folder";
 
 
 

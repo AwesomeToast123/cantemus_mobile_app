@@ -78,7 +78,7 @@ class _FileExplorerListState extends State<FileExplorerList> {
   Future<void> _pullRefresh() async {
     List<FileExtractModel> freshList = await ApiService().itemCreateApi.getItem(offset: 0, limit: 20);
     setState(() {
-      widget.fileResult = freshList;
+      //widget.fileResult = freshList;
     });
   }
 

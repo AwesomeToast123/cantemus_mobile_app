@@ -1,8 +1,7 @@
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
-import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
-
+/*
 class PdfViewerWidget extends StatefulWidget {
   const PdfViewerWidget({
     this.pdfLink = 'pdf/Zum.pdf',
@@ -27,3 +26,6 @@ class _PdfViewerWidgetState extends State<PdfViewerWidget> {
         body: SfPdfViewer.asset(widget.pdfLink));
   }
 }
+
+
+ */

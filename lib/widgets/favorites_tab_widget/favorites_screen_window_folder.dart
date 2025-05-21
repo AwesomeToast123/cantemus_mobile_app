@@ -43,12 +43,7 @@ class _FavoritesScreenWindowFolderState
                 children: [
                   const Gap(gapWindowTopSeparator),
                   GestureDetector(
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const PdfViewerWidget(),
-                      ),
-                    ),
+                    onTap: () => {},
                     child: const Center(
                       child: Icon(
                         FontAwesomeIcons.solidFolder,
