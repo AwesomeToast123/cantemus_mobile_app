@@ -8,13 +8,11 @@ class FileExtractModel with _$FileExtractModel {
 
   factory FileExtractModel({
     @JsonKey(name: "uid") required String uuid,
+    @JsonKey(name: "type") required int type,
     @JsonKey(name: "title") required String fileTitle,
     @JsonKey(name: "name") required String name,
     @JsonKey(name: "owner") required String owner,
-    @JsonKey(name: "type") required int type,
     @JsonKey(name: "description") required String description,
-    @JsonKey(name: "bookletsQty") int? bookletsQty,
-    @JsonKey(name: "color") int? color,
     @JsonKey(name: "lyrics") required List<String> lyrics,
     @JsonKey(name: "composer") required List<String> composer,
     @JsonKey(name: "arranger") required List<String> arranger,

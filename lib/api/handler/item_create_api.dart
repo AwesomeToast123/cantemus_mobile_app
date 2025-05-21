@@ -79,10 +79,12 @@ class ItemCreateApi {
       "method": "items.Read",
       "params": [
         {
-          "page": {
-            "offset": offset,
-            "count": limit,
-          },
+          "page":{
+            // offset
+            "offset": 0,
+            // count records for display
+            "count":10
+          }
         }
       ],
       "id": idIncrement,
