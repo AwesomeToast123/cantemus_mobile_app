@@ -8,16 +8,16 @@ class FileExtractModel with _$FileExtractModel {
 
   factory FileExtractModel({
     @JsonKey(name: "uid") required String uuid,
-    @JsonKey(name: "type") required int type,
-    @JsonKey(name: "title") required String fileTitle,
-    @JsonKey(name: "name") required String name,
-    @JsonKey(name: "owner") required String owner,
-    @JsonKey(name: "description") required String description,
-    @JsonKey(name: "lyrics") required List<String> lyrics,
-    @JsonKey(name: "composer") required List<String> composer,
-    @JsonKey(name: "arranger") required List<String> arranger,
-    @JsonKey(name: "labels") required List<String> labels,
-    @JsonKey(name: "tags") required List<String> tags,
+    @JsonKey(name: "type") int? type,
+    @JsonKey(name: "title") String? fileTitle,
+    @JsonKey(name: "name") String? name,
+    @JsonKey(name: "owner") String? owner,
+    @JsonKey(name: "description") String? description,
+    @JsonKey(name: "lyrics") List<String>? lyrics,
+    @JsonKey(name: "composer")  List<String>? composer,
+    @JsonKey(name: "arranger") List<String>? arranger,
+    @JsonKey(name: "labels") List<String>? labels,
+    @JsonKey(name: "tags") List<String>? tags,
   }) = _FileExtractModel;
 
   factory FileExtractModel.fromJson(Map<String, dynamic> json) => _$FileExtractModelFromJson(json);
