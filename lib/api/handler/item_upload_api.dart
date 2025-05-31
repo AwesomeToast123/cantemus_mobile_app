@@ -21,7 +21,7 @@ class ItemUploadApi {
 
     Map<String, dynamic> meta = {
       'container': null,
-      'title': 'new upload file',
+      'title': fileName,
       'description': 'fike for test upload',
       'tags': ['new'],
     };
