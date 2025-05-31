@@ -196,6 +196,8 @@ const fileSharedText = "File has been shared";
 const fileUnsharedText = "File has been unshared";
 const itemCreateSuccessText = "Item Created";
 const itemCreateFailureText = "Item could not be created";
+const successMessageUpload = "File successfully uploaded";
+const failedMessageUpload = "File failed to upload";
 const downloadText = "Download";
 const createFolderAppBar = "Create Folder";
 
