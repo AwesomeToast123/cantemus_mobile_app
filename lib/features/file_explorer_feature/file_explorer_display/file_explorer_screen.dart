@@ -156,11 +156,11 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
       backgroundColor: white,
       context: context,
       builder: (context) {
-        return const Expanded(child: BottomModalSheet());
+        return Expanded(child: BottomModalSheet(context: context));
       }
     );
   }
-
+  
   void _searchEvent(String text) {
     _debounce = Timer(const Duration(milliseconds: 1000), () {
       widget.onSearchFile!(text);

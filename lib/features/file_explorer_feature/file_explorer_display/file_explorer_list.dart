@@ -51,13 +51,13 @@ class _FileExplorerListState extends State<FileExplorerList> {
                     height: sizedBoxListCardHeight,
                     width: sizedBoxHeightWindow,
                     child: FileExplorerListCard(
-                      dateModified: data[index].name,
+                      dateModified: data[index].name ?? "Modified",
                       fileExtension: ".pdf",
                       isFolder: true,
-                      owner: data[index].owner,
-                      title: data[index].fileTitle,
+                      owner: data[index].owner ?? "Owner",
+                      title: data[index].fileTitle ?? "Title",
                       eventUuid: data[index].uuid,
-                      name: data[index].name,
+                      name: data[index].name ?? "Name",
                     ),
                   );
                 },

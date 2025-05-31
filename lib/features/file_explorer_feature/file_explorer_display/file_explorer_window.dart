@@ -55,10 +55,10 @@ class _FileExplorerScreenWindowState extends State<FileExplorerScreenWindow> {
                   width: sizedBoxHeightWindow,
                   child: ItemScreenWindow(
                     isFolder: true,
-                    title: data[index].fileTitle,
+                    title: data[index].fileTitle ?? "File Title",
                     fileExtension: "pdf",
-                    modified: data[index].name,
-                    owner: data[index].name,
+                    modified: data[index].name ?? "Modified",
+                    owner: data[index].name ?? "Owner",
                     eventUuid: data[index].uuid,
                   ),
                 );

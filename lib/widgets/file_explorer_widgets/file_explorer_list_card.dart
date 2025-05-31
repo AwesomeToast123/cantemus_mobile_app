@@ -159,12 +159,10 @@ class _FileExplorerListCardState extends State<FileExplorerListCard> {
                                 return [
                                   PopupMenuItem(
                                     child: const Text(downloadText),
-                                    onTap: () {
-
-                                    },
+                                    onTap: () {},
                                   ),
                                   PopupMenuItem(
-                                    child: Text(shareDialogString),
+                                    child: const Text(shareDialogString),
                                     onTap: () {
                                       showDialog(
                                         context: context,
