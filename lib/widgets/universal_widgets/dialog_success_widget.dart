@@ -2,13 +2,17 @@ import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:flutter/material.dart';
 
-class DialogSuccessShared extends StatelessWidget {
-  const DialogSuccessShared({
-    required this.isShared,
+class DialogSuccessWidget extends StatelessWidget {
+   DialogSuccessWidget({
+    required this.isSuccess,
+    this.successMessage,
+    this.failedMessage,
     super.key,
   });
 
-  final bool isShared;
+  final bool isSuccess;
+  String? successMessage;
+  String? failedMessage;
 
   @override
   Widget build(BuildContext context) {
@@ -42,9 +46,11 @@ class DialogSuccessShared extends StatelessWidget {
         ),
         actions: <Widget>[
           GestureDetector(
-            onTap: () {},
+            onTap: () {
+              Navigator.pop(context);
+            },
             child: Text(
-              isShared ? fileSharedText : fileUnsharedText,
+              isSuccess ? successMessage! : failedMessage!,
               style: const TextStyle(
                 color: brown,
                 fontWeight: FontWeight.bold,
