@@ -200,7 +200,8 @@ const successMessageUpload = "File successfully uploaded";
 const failedMessageUpload = "File failed to upload";
 const downloadText = "Download";
 const createFolderAppBar = "Create Folder";
-
+const fileTitleText = "File Title";
+const pdfText = "pdf";
 
 
 //profile screen

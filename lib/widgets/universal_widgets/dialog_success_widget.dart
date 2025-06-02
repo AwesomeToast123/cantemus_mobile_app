@@ -36,9 +36,9 @@ class DialogSuccessWidget extends StatelessWidget {
             ),
           ),
           height: heightDialogCreateEvents,
-          child: const Text(
-            folderUploadSuccessText,
-            style: TextStyle(
+          child: Text(
+            isSuccess ? successMessage! : failedMessage!,
+            style: const TextStyle(
               color: boldGray,
               fontWeight: FontWeight.bold,
             ),
@@ -49,9 +49,9 @@ class DialogSuccessWidget extends StatelessWidget {
             onTap: () {
               Navigator.pop(context);
             },
-            child: Text(
-              isSuccess ? successMessage! : failedMessage!,
-              style: const TextStyle(
+            child: const Text(
+              okConfirmationText,
+              style: TextStyle(
                 color: brown,
                 fontWeight: FontWeight.bold,
               ),
