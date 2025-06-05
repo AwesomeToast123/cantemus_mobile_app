@@ -1,5 +1,4 @@
 import 'package:cantemus_mobile/api/models/file/file_extract_model.dart';
-import 'package:cantemus_mobile/data/item_card_data.dart';
 import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_empty.dart';
 import 'package:cantemus_mobile/misc/async.dart';
@@ -55,10 +54,10 @@ class _FileExplorerScreenWindowState extends State<FileExplorerScreenWindow> {
                   width: sizedBoxHeightWindow,
                   child: ItemScreenWindow(
                     isFolder: true,
-                    title: data[index].fileTitle ?? "File Title",
-                    fileExtension: "pdf",
-                    modified: data[index].name ?? "Modified",
-                    owner: data[index].name ?? "Owner",
+                    title: data[index].fileTitle ?? fileTitleText,
+                    fileExtension: pdfText,
+                    modified: data[index].name ?? modifiedText,
+                    owner: data[index].name ?? ownerPlaceHolder,
                     eventUuid: data[index].uuid,
                   ),
                 );

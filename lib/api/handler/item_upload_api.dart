@@ -40,8 +40,7 @@ class ItemUploadApi {
         sendTimeout: const Duration(seconds: 30),
         receiveTimeout: const Duration(seconds: 30),
       ),
-    )
-        .then((response) {
+    ).then((response) {
       if (response.statusCode == 200) {
         print(response);
         return true;
