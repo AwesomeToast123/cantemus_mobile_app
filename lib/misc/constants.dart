@@ -202,6 +202,8 @@ const downloadText = "Download";
 const createFolderAppBar = "Create Folder";
 const fileTitleText = "File Title";
 const pdfText = "pdf";
+const filesText = "Files";
+const foldersText = "Folders";
 
 
 //profile screen
@@ -317,6 +319,7 @@ const double rememberMeFont = 13;
 const double defaultButtonFont = 25;
 
 //Gap constants
+const double gapFileExplorerWindow = 10;
 const double gapTopOfTitle = 15;
 const double gapBetweenHeader = 25;
 const double gapForgotPasswordHeader = 40;
@@ -661,6 +664,12 @@ const double signUpButtonGuest = 25;
 //file_explorer_list
 const double sizedBoxListCardHeight = 75;
 const double sizedBoxListHeight = 1000;
+
+//file_explorer_window
+const double fontSizeFileExplorerWindow = 20;
+
+//file_explorer_home
+const double folderTabHeight = 100;
 
 //offline_notification_widget
 const double offlineIconSize = 110;
