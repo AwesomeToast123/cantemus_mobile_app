@@ -380,6 +380,8 @@ const double gapEmptyScreenWindows = 300;
 const double gapSpacingTags = 10;
 const double gapChatCreateButtonSeparator = 40;
 const double gapRoomCreateTextFieldVertical = 5;
+const double gapFileExplorerFolderWindow = 20;
+
 //Form Constants
 const double paddingInsetsVertical = 5.0;
 const double paddingInsetsHorizontal = 20.0;
@@ -667,12 +669,16 @@ const double sizedBoxListHeight = 1000;
 
 //file_explorer_window
 const double fontSizeFileExplorerWindow = 20;
+const double widthSizeFileExplorerWindow = 200;
+const double heightSizeFileExplorerWindow = 500;
+
 
 //file_explorer_home
-const double folderTabHeight = 100;
+const double folderTabHeight = 150;
 
 //offline_notification_widget
 const double offlineIconSize = 110;
+
 
 //screen_body_portrait
 const int itemCountScreenBody = 1;
@@ -710,6 +716,7 @@ const double chatAddMemberWidth = 200;
 //share_dialog widget
 const int maxLinesShareDialog = 1;
 
-
 //Bottom_Modal_Sheet
 const double paddingBottomModalSheet = 20;
+
+//
