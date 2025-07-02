@@ -91,6 +91,7 @@ class ItemScreenWindow extends StatelessWidget {
                             fontSize: fontSizeWindow,
                             color: brown,
                             fontWeight: FontWeight.w500,
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ),
