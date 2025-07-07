@@ -381,7 +381,7 @@ const double gapSpacingTags = 10;
 const double gapChatCreateButtonSeparator = 40;
 const double gapRoomCreateTextFieldVertical = 5;
 const double gapFileExplorerFolderWindow = 20;
-const double gapFolderCardWindow = 10;
+const double gapFolderCardWindow = 20;
 
 //Form Constants
 const double paddingInsetsVertical = 5.0;
@@ -670,14 +670,14 @@ const double sizedBoxListHeight = 1000;
 
 //file_explorer_window
 const double fontSizeFileExplorerWindow = 20;
-const double widthSizeFileExplorerWindow = 200;
+const double widthSizeFileExplorerWindow = 600;
 const double heightSizeFileExplorerWindow = 500;
-const double itemFolderCardWidth = 140;
+const double itemFolderCardWidth = 200;
 const double itemFolderCardHeight = 50;
 const double itemFolderCardPadding = 12;
 
 //file_explorer_home
-const double folderTabHeight = 150;
+const double folderTabHeight = 170;
 
 //offline_notification_widget
 const double offlineIconSize = 110;
