@@ -1,12 +1,9 @@
-import 'dart:async';
-
 import 'package:cantemus_mobile/api/models/file/file_extract_model.dart';
 import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_explorer_folder_window.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_explorer_window.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
-import 'package:cantemus_mobile/widgets/file_explorer_widgets/file_explorer_item_screen_window_folder.dart';
 import 'package:flutter/material.dart';
 
 class FileExplorerHomeWindow extends StatefulWidget {
@@ -33,34 +30,38 @@ class _FileExplorerHomeWindowState extends State<FileExplorerHomeWindow> {
   List<bool> isSelect = [true, false];
   bool isEmpty = false;
   late bool isSearching = false;
-  late Timer _debounce;
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child:Column(
-        children: [
-          SizedBox(
-            height: folderTabHeight,
-            child: FileExplorerFolderList(
-              fileResult: widget.fileResult,
-            ),
+    return Column(
+      children: [
+        SizedBox(
+          height: folderTabHeight,
+          width: context.screenWidth,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                foldersText,
+                style: TextStyle(
+                  fontSize: fontSizeFileExplorerWindow,
+                ),
+              ),
+              FileExplorerFolderList(
+                fileResult: widget.fileResult,
+              ),
+            ],
           ),
-          SizedBox(
-            height: context.screenHeight,
-            child: FileExplorerScreenWindow(
-              isSearching: widget.isSearching,
-              fileResult: widget.fileResult,
-            ),
+        ),
+        Expanded(
+          //height: context.screenHeight,
+          child: FileExplorerScreenWindow(
+            isSearching: widget.isSearching,
+            fileResult: widget.fileResult,
           ),
-        ],
-      ),
-    );
-  }
-
-  void _showErrorMessageSnackBar(BuildContext context, String? errorMessage) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(errorMessage ?? blankText)),
+        ),
+      ],
     );
   }
 }

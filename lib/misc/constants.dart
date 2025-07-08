@@ -677,7 +677,7 @@ const double itemFolderCardHeight = 50;
 const double itemFolderCardPadding = 12;
 
 //file_explorer_home
-const double folderTabHeight = 170;
+const double folderTabHeight = 180;
 
 //offline_notification_widget
 const double offlineIconSize = 110;
