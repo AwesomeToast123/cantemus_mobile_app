@@ -1,15 +1,16 @@
 import 'package:cantemus_mobile/api/models/file/file_extract_model.dart';
 import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/file_explorer_feature/file_explorer_display/file_empty.dart';
+import 'package:cantemus_mobile/features/folder_content_screen/folder_content_screen.dart';
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
+import 'package:cantemus_mobile/widgets/folder_content_widgets/folder_card_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 
 class FileExplorerFolderList extends StatefulWidget {
-  FileExplorerFolderList({
+  const FileExplorerFolderList({
     this.fileResult,
     super.key,
   });
@@ -23,60 +24,85 @@ class FileExplorerFolderList extends StatefulWidget {
 class _FileExplorerFolderListState extends State<FileExplorerFolderList> {
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: context.screenWidth,
-      child: widget.fileResult?.when(
-        (data) {
-          if (data.isEmpty) {
-            return const Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                FileEmptyScreen(),
-                Gap(gapEmptyScreenAbove),
-              ],
-            );
-          }
-          return ListView.builder(
-            shrinkWrap: true,
-            itemCount: 1,
-            itemBuilder: (context, index) {
-              return SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: InkWell(
-                  onTap: () {},
-                  child: Container(
-                    padding: const EdgeInsets.only(left: itemFolderCardPadding),
-                    width: itemFolderCardWidth,
-                    height: itemFolderCardHeight,
-                    decoration: const BoxDecoration(
-                      color: white,
-                      borderRadius:
-                          BorderRadius.all(Radius.circular(radiusOfCard)),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        const Text(
+          foldersText,
+          style: TextStyle(
+            fontSize: fontSizeFileExplorerWindow,
+          ),
+        ),
+        SizedBox(
+          width: context.screenWidth,
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: widget.fileResult?.when(
+              (data) {
+                if (data.isEmpty) {
+                  return const Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      FileEmptyScreen(),
+                      Gap(gapEmptyScreenAbove),
+                    ],
+                  );
+                }
+                return Row(
+                  children: [
+                    SizedBox(
+                      height: fileExplorerFolderWindowHeight,
+                      width: context.screenWidth,
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        shrinkWrap: true,
+                        itemCount: data.length,
+                        itemBuilder: (context, index) {
+                          return InkWell(
+                            onTap: ()  => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => FolderContentScreen(title: data[index].fileTitle!)
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                const Gap(gapFolderCardWindow),
+                                Container(
+                                  padding: const EdgeInsets.only(
+                                      left: itemFolderCardPadding),
+                                  width: itemFolderCardWidth,
+                                  height: itemFolderCardHeight,
+                                  decoration: const BoxDecoration(
+                                    color: white,
+                                    borderRadius: BorderRadius.all(
+                                        Radius.circular(radiusOfCard)),
+                                  ),
+                                  child: FolderCardWidget(
+                                      folderTitle:
+                                          data[index].fileTitle ?? "Tags"),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
                     ),
-                    child: const Row(
-                      children: [
-                        Icon(FontAwesomeIcons.solidFolder, color: brown),
-                        Gap(gapFolderCardWindow),
-                        Text(
-                          tagsItemHeader,
-                          style: TextStyle(color: brown),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            },
-          );
-        },
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (errorMessage) {
-          WidgetsBinding.instance.addPostFrameCallback(
-              (_) => _showErrorMessageSnackBar(context, errorMessage));
-          return const Center(child: Text(blankText));
-        },
-      ),
+                  ],
+                );
+              },
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (errorMessage) {
+                WidgetsBinding.instance.addPostFrameCallback(
+                    (_) => _showErrorMessageSnackBar(context, errorMessage));
+                return const Center(child: Text(blankText));
+              },
+            ),
+          ),
+        ),
+      ],
     );
   }
 

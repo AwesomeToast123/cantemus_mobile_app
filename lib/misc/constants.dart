@@ -578,6 +578,8 @@ const double profileIconAppBarSize = 30;
 //folder_content_screen
 const double paddingFolderContent = 20;
 
+
+
 //Item Screen window folder
 const double sizeBoxWindowWidth = 70;
 const double fontSizeWindow = 13;
@@ -676,8 +678,11 @@ const double itemFolderCardWidth = 200;
 const double itemFolderCardHeight = 50;
 const double itemFolderCardPadding = 12;
 
+//file_explorer_folder_window
+const double fileExplorerFolderWindowHeight = 100;
+
 //file_explorer_home
-const double folderTabHeight = 180;
+const double folderTabHeight = 130;
 
 //offline_notification_widget
 const double offlineIconSize = 110;

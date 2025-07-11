@@ -2,6 +2,6 @@ import 'package:cantemus_mobile/widgets/folder_content_widgets/folder_card_widge
 
 extension ExtensionFolderCard on  FolderCardWidget {
   String truncateWithEllipsis(String text){
-    return '${text.substring(0, 15)}...';
+    return  text.length > 10 ? '${text.substring(0, 15)}...' : '${text}...';
   }
 }
