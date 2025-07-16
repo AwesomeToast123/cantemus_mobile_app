@@ -24,12 +24,12 @@ class FileExplorerHomeWindow extends StatefulWidget {
   State<FileExplorerHomeWindow> createState() => _FileExplorerHomeWindowState();
 }
 
-class _FileExplorerHomeWindowState extends State<FileExplorerHomeWindow> {
+class _FileExplorerHomeWindowState extends State<FileExplorerHomeWindow>
+{
   TextEditingController sharedSearch = TextEditingController();
-
-  List<bool> isSelect = [true, false];
   bool isEmpty = false;
   late bool isSearching = false;
+
 
   @override
   Widget build(BuildContext context) {
@@ -38,20 +38,8 @@ class _FileExplorerHomeWindowState extends State<FileExplorerHomeWindow> {
         SizedBox(
           height: folderTabHeight,
           width: context.screenWidth,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                foldersText,
-                style: TextStyle(
-                  fontSize: fontSizeFileExplorerWindow,
-                ),
-              ),
-              FileExplorerFolderList(
-                fileResult: widget.fileResult,
-              ),
-            ],
+          child: FileExplorerFolderList(
+            fileResult: widget.fileResult,
           ),
         ),
         Expanded(
