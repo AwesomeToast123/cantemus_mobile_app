@@ -282,7 +282,7 @@ const double groupAlignmentValue = 0.0;
 
 //home screen
 const double fontSizeHeaderWelcome = 32;
-const double paddingHomeScreen = 20;
+const double paddingHomeScreen = 30;
 
 //appbar
 const double fontSizeHeader = 23;
