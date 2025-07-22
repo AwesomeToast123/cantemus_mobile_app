@@ -45,7 +45,6 @@ class _FileExplorerListCardState extends State<FileExplorerListCard> {
           child: SizedBox(
             child: Column(
               children: [
-                //const Gap(gapFavoriteCardSeparator),
                 GestureDetector(
                   onTap: () => Navigator.push(
                     context,
@@ -159,7 +158,20 @@ class _FileExplorerListCardState extends State<FileExplorerListCard> {
                                 return [
                                   PopupMenuItem(
                                     child: const Text(downloadText),
-                                    onTap: () {},
+                                    onTap: () async {
+                                      final snackBarDownload = SnackBar(
+                                        content: const Text(downloadingText,
+                                          style: TextStyle(
+                                            color: white
+                                          ),
+                                        ),
+                                        action: SnackBarAction(
+                                          label: undoText,
+                                          onPressed: () {},
+                                        ),
+                                      );
+                                      ScaffoldMessenger.of(context).showSnackBar(snackBarDownload);
+                                    },
                                   ),
                                   PopupMenuItem(
                                     child: const Text(shareDialogString),

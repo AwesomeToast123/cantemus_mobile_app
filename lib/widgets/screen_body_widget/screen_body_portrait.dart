@@ -34,71 +34,74 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
   int _selectedIndex = 0;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: gold,
-      bottomNavigationBar: Theme(
-        data: Theme.of(context).copyWith(canvasColor: brown),
-        child: BottomNavWidget(
-          screenIndex: _selectedIndex,
-          onItemTapped: _onItemTapped,
-        ),
-      ),
-      appBar: AppBarWidget(
-        headerText: headerTexts[_selectedIndex],
-        isGuest: widget.isGuest,
-      ),
-      body: widget.eventResult.when(
-        (data) {
-          if (data.isEmpty) {
-            final screens = [
-              HomeScreenConnector(
-                isGuest: widget.isGuest,
-              ),
-              const SharedScreenConnector(),
-              const FavoriteScreenConnector(),
-              const EventsScreenConnector(),
-              const FileExplorerConnector(),
-            ];
-            
-            return SizedBox(
-              height: context.screenHeight * screenHeightValue,
-              child: GestureDetector(
-                child: screens[_selectedIndex],
-              ),
-            );
-          }
+    return PopScope(
+        canPop: false,
+        child:  Scaffold(
+          backgroundColor: gold,
+          bottomNavigationBar: Theme(
+            data: Theme.of(context).copyWith(canvasColor: brown),
+            child: BottomNavWidget(
+              screenIndex: _selectedIndex,
+              onItemTapped: _onItemTapped,
+            ),
+          ),
+          appBar: AppBarWidget(
+            headerText: headerTexts[_selectedIndex],
+            isGuest: widget.isGuest,
+          ),
+          body: widget.eventResult.when(
+                (data) {
+              if (data.isEmpty) {
+                final screens = [
+                  HomeScreenConnector(
+                    isGuest: widget.isGuest,
+                  ),
+                  const SharedScreenConnector(),
+                  const FavoriteScreenConnector(),
+                  const EventsScreenConnector(),
+                  const FileExplorerConnector(),
+                ];
 
-          return ListView.builder(
-            itemCount: itemCountScreenBody,
-            itemBuilder: (context, index) {
-              final screens = [
-                HomeScreenConnector(
-                  isGuest: widget.isGuest,
-                ),
-                const SharedScreenConnector(),
-                const FavoriteScreenConnector(),
-                const EventsScreenConnector(),
-                const FileExplorerConnector(),
-              ];
+                return SizedBox(
+                  height: context.screenHeight * screenHeightValue,
+                  child: GestureDetector(
+                    child: screens[_selectedIndex],
+                  ),
+                );
+              }
 
-              return SizedBox(
-                height: context.screenHeight * screenHeightValue,
-                child: GestureDetector(
-                  child: screens[_selectedIndex],
-                ),
+              return ListView.builder(
+                itemCount: itemCountScreenBody,
+                itemBuilder: (context, index) {
+                  final screens = [
+                    HomeScreenConnector(
+                      isGuest: widget.isGuest,
+                    ),
+                    const SharedScreenConnector(),
+                    const FavoriteScreenConnector(),
+                    const EventsScreenConnector(),
+                    const FileExplorerConnector(),
+                  ];
+
+                  return SizedBox(
+                    height: context.screenHeight * screenHeightValue,
+                    child: GestureDetector(
+                      child: screens[_selectedIndex],
+                    ),
+                  );
+                },
               );
             },
-          );
-        },
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (errorMessage) {
-          WidgetsBinding.instance.addPostFrameCallback(
-              (_) => _showErrorMessageSnackBar(context, errorMessage));
-          return const Center(
-            child: Text(appIsOfflineText),
-          );
-        },
-      ),
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (errorMessage) {
+              WidgetsBinding.instance.addPostFrameCallback(
+                      (_) => _showErrorMessageSnackBar(context, errorMessage));
+              return const Center(
+                child: Text(appIsOfflineText),
+              );
+            },
+          ),
+        ),
     );
   }
 

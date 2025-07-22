@@ -204,6 +204,8 @@ const fileTitleText = "File Title";
 const pdfText = "pdf";
 const filesText = "Files";
 const foldersText = "Folders";
+const downloadingText = "Downloading...";
+const undoText = 'Undo';
 
 
 //profile screen

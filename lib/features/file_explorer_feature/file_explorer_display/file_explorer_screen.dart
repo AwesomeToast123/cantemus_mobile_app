@@ -75,7 +75,7 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
           ? const OfflineNotificationWidget()
           : SingleChildScrollView(
               child: Container(
-                height: context.screenHeight,
+                height: context.screenHeight * 1.2,
                 decoration: const BoxDecoration(color: gold),
                 padding: const EdgeInsets.all(paddingHomeScreen),
                 child: Column(
@@ -141,26 +141,9 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
                 ),
               ),
             ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _displayBottomSheet(context),
-        child: const Icon(
-          FontAwesomeIcons.squarePlus,
-          color: gold,
-        ),
-      ),
     );
   }
 
-  Future _displayBottomSheet(BuildContext context) {
-    return showModalBottomSheet(
-      backgroundColor: white,
-      context: context,
-      builder: (context) {
-        return Expanded(child: BottomModalSheet(context: context));
-      }
-    );
-  }
-  
   void _searchEvent(String text) {
     _debounce = Timer(const Duration(milliseconds: 1000), () {
       widget.onSearchFile!(text);
