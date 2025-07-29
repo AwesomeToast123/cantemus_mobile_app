@@ -205,6 +205,7 @@ const pdfText = "pdf";
 const filesText = "Files";
 const foldersText = "Folders";
 const downloadingText = "Downloading...";
+const downloadFailedText = "Download Failed";
 const undoText = 'Undo';
 
 

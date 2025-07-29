@@ -30,6 +30,9 @@ dependencies:
   flutter_offline: ^4.0.0
   file_picker: ^10.2.0
   path_provider: ^2.1.5
+  connectivity_plus: ^6.1.4
+  internet_connectivity_checker: ^1.0.2
+
 
 
 dev_dependencies:

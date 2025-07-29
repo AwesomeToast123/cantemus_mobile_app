@@ -12,16 +12,16 @@ class ScreenBodyConnector extends StatelessWidget {
   }) : super(key: key);
 
   final bool isGuest;
-
+  
   @override
   Widget build(BuildContext context) {
     return StoreConnector<AppState, ScreenBodyVm>(
       vm: () => ScreenBodyVmFactory(),
       onInit: (store) => store.dispatchAndWait(GetEventAction(actionKey: '')),
       builder: (context, vm) => ScreenBodyPortrait(
-        key: key,
         eventResult: vm.extractEvents,
         isGuest: isGuest,
+        key: key,
       ),
     );
   }

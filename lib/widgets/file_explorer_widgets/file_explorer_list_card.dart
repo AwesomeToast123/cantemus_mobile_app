@@ -11,6 +11,7 @@ import 'package:cantemus_mobile/misc/themes.dart';
 class FileExplorerListCard extends StatefulWidget {
   const FileExplorerListCard({
     required this.eventUuid,
+    this.isConnected = false,
     this.title = "Choir Rehearsal",
     this.dateModified = "13-02-2023",
     this.owner = "00000000-0000-0000-0000-000000000000",
@@ -26,6 +27,7 @@ class FileExplorerListCard extends StatefulWidget {
   final String fileExtension;
   final String name;
   final bool isFolder;
+  final bool isConnected;
   final String eventUuid;
 
   @override
@@ -159,18 +161,33 @@ class _FileExplorerListCardState extends State<FileExplorerListCard> {
                                   PopupMenuItem(
                                     child: const Text(downloadText),
                                     onTap: () async {
-                                      final snackBarDownload = SnackBar(
-                                        content: const Text(downloadingText,
-                                          style: TextStyle(
-                                            color: white
+                                      if (widget.isConnected) {
+                                        final snackBarDownload = SnackBar(
+                                          content: const Text(
+                                            downloadingText,
+                                            style: TextStyle(color: white),
                                           ),
-                                        ),
-                                        action: SnackBarAction(
-                                          label: undoText,
-                                          onPressed: () {},
-                                        ),
-                                      );
-                                      ScaffoldMessenger.of(context).showSnackBar(snackBarDownload);
+                                          action: SnackBarAction(
+                                            label: undoText,
+                                            onPressed: () {},
+                                          ),
+                                        );
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(snackBarDownload);
+                                      } else {
+                                        final snackBarDownload = SnackBar(
+                                          content: const Text(
+                                            downloadFailedText,
+                                            style: TextStyle(color: white),
+                                          ),
+                                          action: SnackBarAction(
+                                            label: undoText,
+                                            onPressed: () {},
+                                          ),
+                                        );
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(snackBarDownload);
+                                      }
                                     },
                                   ),
                                   PopupMenuItem(

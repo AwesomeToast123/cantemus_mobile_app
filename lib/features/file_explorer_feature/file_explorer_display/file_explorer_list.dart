@@ -12,14 +12,16 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 
 class FileExplorerList extends StatefulWidget {
-   FileExplorerList({
+  FileExplorerList({
     required this.isSearching,
+    required this.isConnected,
     this.fileResult,
     super.key,
   });
 
   Async<List<FileExtractModel>>? fileResult;
   final bool isSearching;
+  final bool isConnected;
 
   @override
   State<FileExplorerList> createState() => _FileExplorerListState();
@@ -36,12 +38,12 @@ class _FileExplorerListState extends State<FileExplorerList> {
           color: gold,
         ),
       ),
-      body:     SingleChildScrollView(
+      body: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         child: SizedBox(
           height: context.screenHeight,
           child: widget.fileResult?.when(
-                (data) {
+            (data) {
               if (data.isEmpty) {
                 return const Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -58,8 +60,7 @@ class _FileExplorerListState extends State<FileExplorerList> {
                   shrinkWrap: true,
                   itemCount: data.length,
                   itemBuilder: (context, index) {
-                    return Container(
-                      //padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                    return SizedBox(
                       height: sizedBoxListCardHeight,
                       width: sizedBoxHeightWindow,
                       child: FileExplorerListCard(
@@ -70,6 +71,7 @@ class _FileExplorerListState extends State<FileExplorerList> {
                         title: data[index].fileTitle ?? "Title",
                         eventUuid: data[index].uuid,
                         name: data[index].name ?? "Name",
+                        isConnected: widget.isConnected,
                       ),
                     );
                   },
@@ -79,7 +81,7 @@ class _FileExplorerListState extends State<FileExplorerList> {
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (errorMessage) {
               WidgetsBinding.instance.addPostFrameCallback(
-                      (_) => _showErrorMessageSnackBar(context, errorMessage));
+                  (_) => _showErrorMessageSnackBar(context, errorMessage));
               return const Center(child: Text(blankText));
             },
           ),
@@ -89,9 +91,10 @@ class _FileExplorerListState extends State<FileExplorerList> {
   }
 
   Future<void> _pullRefresh() async {
-    List<FileExtractModel> freshList = await ApiService().itemCreateApi.getItem(offset: 0, limit: 20);
-    setState(() {
-      //widget.fileResult = freshList;
+    List<FileExtractModel> freshList =
+        await ApiService().itemCreateApi.getItem(offset: 0, limit: 20);
+     setState(() {
+       //widget.fileResult = freshList;
     });
   }
 
@@ -107,7 +110,6 @@ class _FileExplorerListState extends State<FileExplorerList> {
         context: context,
         builder: (context) {
           return Expanded(child: BottomModalSheet(context: context));
-        }
-    );
+        });
   }
 }

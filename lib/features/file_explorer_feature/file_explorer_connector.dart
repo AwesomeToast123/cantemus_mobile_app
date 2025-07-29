@@ -6,7 +6,12 @@ import 'package:cantemus_mobile/state/app_state.dart';
 import 'package:flutter/material.dart';
 
 class FileExplorerConnector extends StatelessWidget {
-  const FileExplorerConnector({super.key});
+  const FileExplorerConnector({
+    required this.isConnected,
+    super.key,
+  });
+
+  final bool isConnected;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +23,7 @@ class FileExplorerConnector extends StatelessWidget {
         onDeleteInput: vm.onDelete,
         onSearchFile: vm.onSearch,
         searchedFile: vm.fileSearch,
-        isConnected: true,
+        isConnected: isConnected,
         key: key,
       ),
     );

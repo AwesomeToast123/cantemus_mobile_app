@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cantemus_mobile/api/models/events/event_extract_model.dart';
 import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/events_screen_feature/events_screen_connector.dart';
@@ -8,6 +10,7 @@ import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_con
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/appbar_widget.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/bottom_nav_widget.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
@@ -32,6 +35,43 @@ class ScreenBodyPortrait extends StatefulWidget {
 
 class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
   int _selectedIndex = 0;
+  String status = "";
+  late bool isConnected;
+  late StreamSubscription connSub;
+  late StreamSubscription internetSub;
+
+  void checkConnectivity(List<ConnectivityResult> result) {
+     switch(result){
+       case ConnectivityResult.mobile:
+         setState(() {
+            isConnected = true;
+         });
+         break;
+       case ConnectivityResult.wifi:
+          setState(() {
+             isConnected = true;
+          });
+          break;
+       default:
+         setState(() {
+             isConnected  = false;
+         });
+     }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    connSub = Connectivity().onConnectivityChanged.listen(checkConnectivity);
+  }
+
+
+  @override
+  void dispose() {
+    connSub.cancel();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return PopScope(
@@ -59,7 +99,7 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
                   const SharedScreenConnector(),
                   const FavoriteScreenConnector(),
                   const EventsScreenConnector(),
-                  const FileExplorerConnector(),
+                  FileExplorerConnector(isConnected: isConnected),
                 ];
 
                 return SizedBox(
@@ -80,14 +120,15 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
                     const SharedScreenConnector(),
                     const FavoriteScreenConnector(),
                     const EventsScreenConnector(),
-                    const FileExplorerConnector(),
+                    FileExplorerConnector(isConnected: isConnected),
                   ];
 
                   return SizedBox(
                     height: context.screenHeight * screenHeightValue,
-                    child: GestureDetector(
-                      child: screens[_selectedIndex],
-                    ),
+                      child: IndexedStack(
+                        index: _selectedIndex,
+                        children: screens,
+                      ),
                   );
                 },
               );

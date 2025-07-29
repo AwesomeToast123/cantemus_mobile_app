@@ -18,10 +18,10 @@ import 'package:gap/gap.dart';
 class FileExplorerScreen extends StatefulWidget {
   const FileExplorerScreen({
     this.fileResult,
-    this.isConnected,
     this.searchedFile,
     this.onSearchFile,
     this.onDeleteInput,
+    required this.isConnected,
     super.key,
   });
 
@@ -29,7 +29,7 @@ class FileExplorerScreen extends StatefulWidget {
   final List<FileExtractModel>? searchedFile;
   final Function(String)? onSearchFile;
   final VoidCallback? onDeleteInput;
-  final bool? isConnected;
+  final bool isConnected;
 
   @override
   State<FileExplorerScreen> createState() => _FileExplorerScreenState();
@@ -62,6 +62,7 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
       FileExplorerList(
         fileResult: widget.fileResult,
         isSearching: isSearching,
+        isConnected: widget.isConnected,
       ),
       FileExplorerScreenWindow(
         fileResult: widget.fileResult,
