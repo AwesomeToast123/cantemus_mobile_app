@@ -31,13 +31,6 @@ class _FileExplorerListState extends State<FileExplorerList> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _displayBottomSheet(context),
-        child: const Icon(
-          FontAwesomeIcons.squarePlus,
-          color: gold,
-        ),
-      ),
       body: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         child: SizedBox(
@@ -102,14 +95,5 @@ class _FileExplorerListState extends State<FileExplorerList> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(errorMessage ?? blankText)),
     );
-  }
-
-  Future _displayBottomSheet(BuildContext context) {
-    return showModalBottomSheet(
-        backgroundColor: white,
-        context: context,
-        builder: (context) {
-          return Expanded(child: BottomModalSheet(context: context));
-        });
   }
 }

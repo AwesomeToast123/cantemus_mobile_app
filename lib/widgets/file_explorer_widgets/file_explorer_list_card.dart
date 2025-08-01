@@ -63,8 +63,7 @@ class _FileExplorerListCardState extends State<FileExplorerListCard> {
                     height: containerHeight,
                     decoration: const BoxDecoration(
                       color: white,
-                      borderRadius:
-                          BorderRadius.all(Radius.circular(radiusOfCard)),
+                      borderRadius: BorderRadius.all(Radius.circular(radiusOfCard)),
                     ),
                     child: Row(
                       children: [

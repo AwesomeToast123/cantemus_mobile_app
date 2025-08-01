@@ -10,10 +10,12 @@ import 'package:cantemus_mobile/features/shared_screen_feature/shared_screen_con
 import 'package:cantemus_mobile/misc/async.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/appbar_widget.dart';
 import 'package:cantemus_mobile/widgets/bottom_nav_widgets/bottom_nav_widget.dart';
+import 'package:cantemus_mobile/widgets/universal_widgets/bottom_modal_sheet.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class ScreenBodyPortrait extends StatefulWidget {
   const ScreenBodyPortrait({
@@ -36,26 +38,26 @@ class ScreenBodyPortrait extends StatefulWidget {
 class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
   int _selectedIndex = 0;
   String status = "";
-  late bool isConnected;
+  bool isConnected = true;
   late StreamSubscription connSub;
   late StreamSubscription internetSub;
 
   void checkConnectivity(List<ConnectivityResult> result) {
-     switch(result){
-       case ConnectivityResult.mobile:
-         setState(() {
-            isConnected = true;
-         });
-         break;
-       case ConnectivityResult.wifi:
-          setState(() {
-             isConnected = true;
-          });
-          break;
-       default:
-         setState(() {
-             isConnected  = false;
-         });
+    switch (result) {
+      case ConnectivityResult.mobile:
+        setState(() {
+          isConnected = true;
+        });
+        break;
+      case ConnectivityResult.wifi:
+        setState(() {
+          isConnected = true;
+        });
+        break;
+      default:
+        setState(() {
+          isConnected = false;
+        });
      }
   }
 
@@ -64,7 +66,6 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
     super.initState();
     connSub = Connectivity().onConnectivityChanged.listen(checkConnectivity);
   }
-
 
   @override
   void dispose() {
@@ -75,23 +76,45 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-        canPop: false,
-        child:  Scaffold(
-          backgroundColor: gold,
-          bottomNavigationBar: Theme(
-            data: Theme.of(context).copyWith(canvasColor: brown),
-            child: BottomNavWidget(
-              screenIndex: _selectedIndex,
-              onItemTapped: _onItemTapped,
-            ),
+      canPop: false,
+      child: Scaffold(
+
+        backgroundColor: gold,
+        bottomNavigationBar: Theme(
+          data: Theme.of(context).copyWith(canvasColor: brown),
+          child: BottomNavWidget(
+            screenIndex: _selectedIndex,
+            onItemTapped: _onItemTapped,
           ),
-          appBar: AppBarWidget(
-            headerText: headerTexts[_selectedIndex],
-            isGuest: widget.isGuest,
-          ),
-          body: widget.eventResult.when(
-                (data) {
-              if (data.isEmpty) {
+        ),
+        appBar: AppBarWidget(
+          headerText: headerTexts[_selectedIndex],
+          isGuest: widget.isGuest,
+        ),
+        body: widget.eventResult.when(
+          (data) {
+            if (data.isEmpty) {
+              final screens = [
+                HomeScreenConnector(
+                  isGuest: widget.isGuest,
+                ),
+                const SharedScreenConnector(),
+                const FavoriteScreenConnector(),
+                const EventsScreenConnector(),
+                FileExplorerConnector(isConnected: isConnected),
+              ];
+
+              return SizedBox(
+                height: context.screenHeight * screenHeightValue,
+                child: GestureDetector(
+                  child: screens[_selectedIndex],
+                ),
+              );
+            }
+
+            return ListView.builder(
+              itemCount: itemCountScreenBody,
+              itemBuilder: (context, index) {
                 final screens = [
                   HomeScreenConnector(
                     isGuest: widget.isGuest,
@@ -104,45 +127,31 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
 
                 return SizedBox(
                   height: context.screenHeight * screenHeightValue,
-                  child: GestureDetector(
-                    child: screens[_selectedIndex],
+                  child: IndexedStack(
+                    index: _selectedIndex,
+                    children: screens,
                   ),
                 );
-              }
-
-              return ListView.builder(
-                itemCount: itemCountScreenBody,
-                itemBuilder: (context, index) {
-                  final screens = [
-                    HomeScreenConnector(
-                      isGuest: widget.isGuest,
-                    ),
-                    const SharedScreenConnector(),
-                    const FavoriteScreenConnector(),
-                    const EventsScreenConnector(),
-                    FileExplorerConnector(isConnected: isConnected),
-                  ];
-
-                  return SizedBox(
-                    height: context.screenHeight * screenHeightValue,
-                      child: IndexedStack(
-                        index: _selectedIndex,
-                        children: screens,
-                      ),
-                  );
-                },
-              );
-            },
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (errorMessage) {
-              WidgetsBinding.instance.addPostFrameCallback(
-                      (_) => _showErrorMessageSnackBar(context, errorMessage));
-              return const Center(
-                child: Text(appIsOfflineText),
-              );
-            },
+              },
+            );
+          },
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (errorMessage) {
+            WidgetsBinding.instance.addPostFrameCallback(
+                (_) => _showErrorMessageSnackBar(context, errorMessage));
+            return const Center(
+              child: Text(appIsOfflineText),
+            );
+          },
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () => _displayBottomSheet(context),
+          child: const Icon(
+            FontAwesomeIcons.squarePlus,
+            color: gold,
           ),
         ),
+      ),
     );
   }
 
@@ -158,6 +167,15 @@ class _ScreenBodyPortraitState extends State<ScreenBodyPortrait> {
     setState(() {
       _selectedIndex = index;
     });
+  }
+
+  Future _displayBottomSheet(BuildContext context) {
+    return showModalBottomSheet(
+        backgroundColor: white,
+        context: context,
+        builder: (context) {
+          return Expanded(child: BottomModalSheet(context: context));
+        });
   }
 }
 

@@ -39,7 +39,7 @@ class _FolderContentScreenState extends State<FolderContentScreen> {
     const SharedScreen(),
     const FavoriteScreenConnector(),
     const EventsScreen(),
-    const FileExplorerScreen(),
+    const FileExplorerScreen(isConnected: false), //deal with this later
   ];
 
   final headerTexts = [
