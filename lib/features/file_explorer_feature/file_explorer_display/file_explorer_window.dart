@@ -10,12 +10,15 @@ import 'package:gap/gap.dart';
 class FileExplorerScreenWindow extends StatefulWidget {
   const FileExplorerScreenWindow({
     required this.isSearching,
+    required this.isConnected,
     this.fileResult,
     super.key,
   });
 
   final Async<List<FileExtractModel>>? fileResult;
   final bool isSearching;
+  final bool isConnected;
+
 
   @override
   State<FileExplorerScreenWindow> createState() =>

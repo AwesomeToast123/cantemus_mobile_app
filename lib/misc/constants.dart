@@ -207,7 +207,8 @@ const foldersText = "Folders";
 const downloadingText = "Downloading...";
 const downloadFailedText = "Download Failed";
 const undoText = 'Undo';
-
+const favoriteAddedText = "Favorite Added";
+const favoriteRemovedText = "Favorite Removed";
 
 //profile screen
 const double paddingProfileScreen = 45;

@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/api/api_service.dart';
+import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/features/folder_content_screen/folder_content_screen.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/dialog_share_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/icon_file_type_widget.dart';
@@ -36,6 +37,7 @@ class FileExplorerListCard extends StatefulWidget {
 
 class _FileExplorerListCardState extends State<FileExplorerListCard> {
   bool isClicked = true;
+
 
   @override
   Widget build(BuildContext context) {
@@ -138,6 +140,12 @@ class _FileExplorerListCardState extends State<FileExplorerListCard> {
                                 setState(() {
                                   isClicked = !isClicked;
                                 });
+
+                                if (!isClicked) {
+                                  context.showCustomSnackBar(context, favoriteAddedText);
+                                } else {
+                                  context.showCustomSnackBar(context, favoriteRemovedText);
+                                }
                               },
                               icon: isClicked == true
                                   ? const FaIcon(
@@ -161,31 +169,9 @@ class _FileExplorerListCardState extends State<FileExplorerListCard> {
                                     child: const Text(downloadText),
                                     onTap: () async {
                                       if (widget.isConnected) {
-                                        final snackBarDownload = SnackBar(
-                                          content: const Text(
-                                            downloadingText,
-                                            style: TextStyle(color: white),
-                                          ),
-                                          action: SnackBarAction(
-                                            label: undoText,
-                                            onPressed: () {},
-                                          ),
-                                        );
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(snackBarDownload);
+                                        context.showCustomSnackBar(context, downloadingText);
                                       } else {
-                                        final snackBarDownload = SnackBar(
-                                          content: const Text(
-                                            downloadFailedText,
-                                            style: TextStyle(color: white),
-                                          ),
-                                          action: SnackBarAction(
-                                            label: undoText,
-                                            onPressed: () {},
-                                          ),
-                                        );
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(snackBarDownload);
+                                        context.showCustomSnackBar(context, downloadFailedText);
                                       }
                                     },
                                   ),
@@ -218,3 +204,4 @@ class _FileExplorerListCardState extends State<FileExplorerListCard> {
     );
   }
 }
+

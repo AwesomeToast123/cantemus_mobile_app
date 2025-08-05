@@ -67,6 +67,7 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
       FileExplorerScreenWindow(
         fileResult: widget.fileResult,
         isSearching: isSearching,
+        isConnected: widget.isConnected,
       ),
     ];
 

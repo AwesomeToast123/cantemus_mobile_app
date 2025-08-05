@@ -1,16 +1,16 @@
-import 'package:cantemus_mobile/features/folder_content_screen/folder_content_screen.dart';
+import 'package:cantemus_mobile/extension/extension_events.dart';
 import 'package:cantemus_mobile/misc/constants.dart';
 import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/dialog_share_widget.dart';
 import 'package:cantemus_mobile/widgets/universal_widgets/icon_file_type_widget.dart';
-import 'package:cantemus_mobile/widgets/universal_widgets/pdf_viewer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 
-class ItemScreenWindow extends StatelessWidget {
+class ItemScreenWindow extends StatefulWidget {
   const ItemScreenWindow({
     required this.eventUuid,
+    this.isConnected = false,
     this.owner = ownerPlaceHolder,
     this.title = upcomingEventNamePlaceHolder,
     this.modified = placeHolderDate,
@@ -25,7 +25,14 @@ class ItemScreenWindow extends StatelessWidget {
   final String fileExtension;
   final String eventUuid;
   final bool isFolder;
+  final bool isConnected;
 
+
+  @override
+  State<ItemScreenWindow> createState() => _ItemScreenWindowState();
+}
+
+class _ItemScreenWindowState extends State<ItemScreenWindow> {
   @override
   Widget build(BuildContext context) {
     return FittedBox(
@@ -43,14 +50,14 @@ class ItemScreenWindow extends StatelessWidget {
                 child: Stack(
                   children: [
                     Center(
-                      child: isFolder
+                      child: widget.isFolder
                           ? const Icon(
                         FontAwesomeIcons.solidFolder,
                         size: iconSizeWindow,
                         color: brown,
                       )
                           : fileTypeIcon(
-                        mark: fileExtension,
+                        mark: widget.fileExtension,
                         size: iconSizeWindow,
                       ),
                     ),
@@ -78,7 +85,7 @@ class ItemScreenWindow extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     fileTypeIcon(
-                      mark: fileExtension,
+                      mark: widget.fileExtension,
                       size: iconFileTypeWindowSize,
                     ),
                     const Gap(gapIconSetsWindowSeparator),
@@ -86,7 +93,7 @@ class ItemScreenWindow extends StatelessWidget {
                       width: sizeBoxWindowWidth,
                       child: Center(
                         child: Text(
-                          title,
+                          widget.title,
                           style: const TextStyle(
                             fontSize: fontSizeWindow,
                             color: brown,
@@ -96,20 +103,38 @@ class ItemScreenWindow extends StatelessWidget {
                         ),
                       ),
                     ),
-                    IconButton(
-                      onPressed: () {
-                        showDialog(
-                          context: context,
-                          builder: (context) => DialogShareWidget(
-                            title: upcomingEventNamePlaceHolder,
-                            eventUuid: eventUuid,
-                          ),
-                        );
-                      },
+                    PopupMenuButton(
+                      color: white,
                       icon: const Icon(
                         FontAwesomeIcons.ellipsisVertical,
                         color: brown,
                       ),
+                      itemBuilder: (BuildContext context) {
+                        return [
+                          PopupMenuItem(
+                            child: const Text(downloadText),
+                            onTap: () async {
+                              if (widget.isConnected) {
+                                context.showCustomSnackBar(context, downloadingText);
+                              } else {
+                                context.showCustomSnackBar(context, downloadFailedText);
+                              }
+                            },
+                          ),
+                          PopupMenuItem(
+                            child: const Text(shareDialogString),
+                            onTap: () {
+                              showDialog(
+                                context: context,
+                                builder: (context) => DialogShareWidget(
+                                  title: widget.title,
+                                  eventUuid: widget.eventUuid,
+                                ),
+                              );
+                            },
+                          ),
+                        ];
+                      },
                     ),
                   ],
                 ),

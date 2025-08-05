@@ -1,4 +1,5 @@
 import 'package:cantemus_mobile/misc/constants.dart';
+import 'package:cantemus_mobile/misc/themes.dart';
 import 'package:flutter/material.dart';
 
 extension ExtensionEvents on BuildContext {
@@ -7,5 +8,23 @@ extension ExtensionEvents on BuildContext {
 
   String cutDate(String text, {String? additionalText}) {
     return text.substring(0, 10) ?? placeHolderDate;
+  }
+
+  showCustomSnackBar(BuildContext context, String notificationText) {
+    final snackBar = SnackBar(
+      content: Text(
+        notificationText,
+        style: const TextStyle(color: white),
+      ),
+      action: SnackBarAction(
+        label: undoText,
+        onPressed: () {},
+      ),
+      duration: const Duration(seconds: 2),
+    );
+
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(snackBar);
   }
 }
