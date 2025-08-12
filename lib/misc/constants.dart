@@ -209,6 +209,7 @@ const downloadFailedText = "Download Failed";
 const undoText = 'Undo';
 const favoriteAddedText = "Favorite Added";
 const favoriteRemovedText = "Favorite Removed";
+const dialogShowPeopleAccessEmpty = "List is Empty";
 
 //profile screen
 const double paddingProfileScreen = 45;
