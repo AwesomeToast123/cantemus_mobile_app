@@ -1,4 +1,3 @@
-
 const titleText = "Cantemus";
 const signInText = "Sign In";
 const signUpTextHeader = "Sign Up";
@@ -178,7 +177,7 @@ const nameOfAddText = "Name of Creator:";
 const stringSpacer = " ";
 const alertTextExpired = "Session expired please login to back";
 const okConfirmationText = "OK";
-const piecesToBePlayedText =  "Pieces to be played";
+const piecesToBePlayedText = "Pieces to be played";
 const newPasswordHintText = "New password";
 const notificationEmpty = "Please complete one of the textfields";
 const chatCreationTextChoirName = "Choir Name";
@@ -210,6 +209,9 @@ const undoText = 'Undo';
 const favoriteAddedText = "Favorite Added";
 const favoriteRemovedText = "Favorite Removed";
 const dialogShowPeopleAccessEmpty = "List is Empty";
+
+//dialog_show_people_access
+const double fontSizeDialogShowEmpty = 16;
 
 //profile screen
 const double paddingProfileScreen = 45;
@@ -583,8 +585,6 @@ const double profileIconAppBarSize = 30;
 //folder_content_screen
 const double paddingFolderContent = 20;
 
-
-
 //Item Screen window folder
 const double sizeBoxWindowWidth = 70;
 const double fontSizeWindow = 13;
@@ -692,7 +692,6 @@ const double folderTabHeight = 130;
 //offline_notification_widget
 const double offlineIconSize = 110;
 
-
 //screen_body_portrait
 const int itemCountScreenBody = 1;
 const double paddingOfflineScreen = 20;
@@ -732,4 +731,7 @@ const int maxLinesShareDialog = 1;
 //Bottom_Modal_Sheet
 const double paddingBottomModalSheet = 20;
 
-//
+//dialog_show_people_access
+
+const double dialogShowPeopleAccessHeight = 100;
+const double dialogShowPeopleAccessWidth = 300;

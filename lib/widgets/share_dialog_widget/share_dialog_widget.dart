@@ -9,7 +9,7 @@ import 'package:cantemus_mobile/widgets/share_dialog_widget/sub_widgets/dialog_t
 
 class ScreenBodyDialogWidget extends StatelessWidget {
   const ScreenBodyDialogWidget({super.key});
-  
+
   @override
   Widget build(BuildContext context) {
     return const SingleChildScrollView(
@@ -18,24 +18,26 @@ class ScreenBodyDialogWidget extends StatelessWidget {
         children: [
           DialogForm(inputValues: []),
           Gap(gapDialogSeparator),
-          SizedBox(
-            width: widgetWidth,
-            height: showPeopleAccessHeight,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  peopleWithAccessText,
-                  style: TextStyle(
-                    color: charcoal,
-                    fontSize: fontSizePeopleWithAccess,
-                    fontWeight: FontWeight.bold,
+          FittedBox(
+            fit: BoxFit.contain,
+            child: SizedBox(
+              width: widgetWidth,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    peopleWithAccessText,
+                    style: TextStyle(
+                      color: charcoal,
+                      fontSize: fontSizePeopleWithAccess,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-                Gap(gapPeopleWithAccess),
-                DialogShowPeopleAccess(),
-              ],
+                  Gap(gapPeopleWithAccess),
+                  DialogShowPeopleAccess(),
+                ],
+              ),
             ),
           ),
           Divider(),
@@ -51,6 +53,5 @@ class ScreenBodyDialogWidget extends StatelessWidget {
         ],
       ),
     );
-
   }
 }
