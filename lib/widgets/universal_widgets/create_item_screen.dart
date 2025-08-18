@@ -143,18 +143,18 @@ class _CreateItemScreenState extends State<CreateItemScreen> {
                               );
                       if (isPosted == true) {
                         showDialog(
-                          context: context,
-                          builder: (BuildContext context) {
-                            return const DialogOutcomeCreateItemWidget(outcome: true);
-                          }
-                        );
+                            context: context,
+                            builder: (BuildContext context) {
+                              return const DialogOutcomeCreateItemWidget(
+                                  outcome: true);
+                            });
                       } else {
                         showDialog(
                             context: context,
                             builder: (BuildContext context) {
-                              return const DialogOutcomeCreateItemWidget(outcome: false);
-                            }
-                        );
+                              return const DialogOutcomeCreateItemWidget(
+                                  outcome: false);
+                            });
                       }
                     },
                   ),
