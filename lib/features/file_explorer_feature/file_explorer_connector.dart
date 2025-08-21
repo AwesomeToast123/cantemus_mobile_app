@@ -24,7 +24,6 @@ class FileExplorerConnector extends StatelessWidget {
         onSearchFile: vm.onSearch,
         searchedFile: vm.fileSearch,
         isConnected: isConnected,
-        key: key,
       ),
     );
   }

@@ -33,7 +33,12 @@ class AppState with _$AppState {
     @Default(null) SignInModel? signIn,
     @Default(null) SignUpModel? signUp,
     @Default(Wait.empty) @JsonKey(ignore: true) Wait wait,
+    bool? isConnected,
   }) = _AppState;
+
+  factory AppState.initial() => AppState(
+    isConnected: true,
+  );
 
   factory AppState.fromJson(Map<String, dynamic> json) =>
       _$AppStateFromJson(json);
