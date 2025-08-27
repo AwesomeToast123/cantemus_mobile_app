@@ -1,5 +1,6 @@
 
 import 'dart:async';
+import 'dart:io';
 
 import 'package:async_redux/async_redux.dart';
 import 'package:cantemus_mobile/api/api_service.dart';
@@ -15,14 +16,38 @@ class FileAction extends LoadingAction {
 
   @override
   Future<AppState> reduce() async {
+    final file = await ApiService().itemCreateApi.getItem(offset: 0, limit: 25);
+    return state.copyWith(extractFile: file);
+  }
+}
 
+class CheckConnectionAction extends ReduxAction<AppState> {
+  @override
+  Future<AppState> reduce() async {
+    // TODO: implement reduce
     var result = await Connectivity().checkConnectivity();
+    bool connected;
 
+    if(ConnectivityResult.mobile != false){
+      connected = true;
+    } else if(ConnectivityResult.wifi != false){
+      connected = true;
+    } else if(ConnectivityResult.ethernet != false) {
+      connected = true;
+    } else {
+      print("Could not connect to internet");
+      connected = false;
+    }
+
+    /*
     bool connected = result == ConnectivityResult.mobile ||
         result == ConnectivityResult.wifi;
+     */
 
-    final file = await ApiService().itemCreateApi.getItem(offset: 0, limit: 25);
-    return state.copyWith(extractFile: file, isConnected: connected);
+
+    print(connected);
+
+    return state.copyWith(isConnected: connected);
   }
 }
 

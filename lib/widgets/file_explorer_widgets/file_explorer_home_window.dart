@@ -47,6 +47,7 @@ class _FileExplorerHomeWindowState extends State<FileExplorerHomeWindow>
           child: FileExplorerScreenWindow(
             isSearching: widget.isSearching,
             fileResult: widget.fileResult,
+            isConnected: true,
           ),
         ),
       ],

@@ -38,7 +38,6 @@ class FileExplorerListCard extends StatefulWidget {
 class _FileExplorerListCardState extends State<FileExplorerListCard> {
   bool isClicked = true;
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -140,7 +139,6 @@ class _FileExplorerListCardState extends State<FileExplorerListCard> {
                                 setState(() {
                                   isClicked = !isClicked;
                                 });
-
                                 if (!isClicked) {
                                   context.showCustomSnackBar(context, favoriteAddedText);
                                 } else {

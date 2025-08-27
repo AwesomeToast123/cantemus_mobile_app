@@ -33,7 +33,7 @@ class AppState with _$AppState {
     @Default(null) SignInModel? signIn,
     @Default(null) SignUpModel? signUp,
     @Default(Wait.empty) @JsonKey(ignore: true) Wait wait,
-    bool? isConnected,
+    @Default(false) bool isConnected,
   }) = _AppState;
 
   factory AppState.initial() => AppState(
