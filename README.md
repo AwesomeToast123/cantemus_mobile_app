@@ -121,6 +121,9 @@ dio - https://pub.dev/packages/dio
 
 async_redux - https://pub.dev/packages/async_redux
 
+internet_connectivity_checker - https://pub.dev/packages/internet_connection_checker
+
+
 ## Fonts Used
 
 TheNautigal-Regular.ttf
@@ -138,7 +141,10 @@ TheNautigal-Bold.ttf
 
  - verify your connected device by typing "flutter devices"
 
+ - type in "dart run build_runner build --delete-conflicting-outputs"
+
  - once verified, type flutter run
+
 
 ## lib used in this project 
 #### (note that everything within the file mentioned are all important) 
