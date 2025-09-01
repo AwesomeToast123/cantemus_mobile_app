@@ -23,7 +23,7 @@ class FileExplorerConnector extends StatelessWidget {
         onDeleteInput: vm.onDelete,
         onSearchFile: vm.onSearch,
         searchedFile: vm.fileSearch,
-        isConnected: isConnected,
+        isConnected: true,
       ),
     );
   }

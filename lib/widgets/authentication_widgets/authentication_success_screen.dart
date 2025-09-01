@@ -9,15 +9,15 @@ import 'package:gap/gap.dart';
 
 class AuthenticationSuccessWidget extends StatefulWidget {
   const AuthenticationSuccessWidget({
-    required this.email,
-    required this.password,
+    this.email,
+    this.password,
     required this.isSuccess,
     this.action,
     super.key,
   });
 
-  final String email;
-  final String password;
+  final String? email;
+  final String? password;
   final bool isSuccess;
   final VoidCallback? action;
 

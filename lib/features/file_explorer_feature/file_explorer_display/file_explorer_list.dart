@@ -31,6 +31,7 @@ class _FileExplorerListState extends State<FileExplorerList> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: gold,
       body: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         child: SizedBox(
